@@ -1,5 +1,5 @@
 {
-  "name": "HowDoYouSay",
+  "name": "how-do-you-say",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
