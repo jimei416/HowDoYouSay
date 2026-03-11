@@ -1,11 +1,12 @@
 import { Prisma, PrismaClient } from "@prisma/client";
 import "dotenv/config";
-import { pronunciationEntries } from "../src/data/pronunciations.js";
+import process from "node:process";
+import { seedPronunciationEntries } from "./seed-data.js";
 
 const prisma = new PrismaClient();
 
 async function main(): Promise<void> {
-  for (const entry of pronunciationEntries) {
+  for (const entry of seedPronunciationEntries) {
     await prisma.pronunciation.upsert({
       where: { term: entry.term },
       update: {
@@ -28,7 +29,7 @@ async function main(): Promise<void> {
     });
   }
 
-  console.log(`Seeded ${pronunciationEntries.length} pronunciation rows.`);
+  console.log(`Seeded ${seedPronunciationEntries.length} pronunciation rows.`);
 }
 
 main()
