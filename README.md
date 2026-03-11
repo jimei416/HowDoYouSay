@@ -10,8 +10,10 @@
 ## 启动
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm db:up
+pnpm db:setup
+pnpm dev
 ```
 
 打开 `http://localhost:3000`
@@ -39,6 +41,18 @@ curl "http://localhost:3000/api/pronunciations?q=typescript"
 {
   "status": "ok"
 }
+
+### `GET /readyz`
+
+就绪检查接口（会检测 PostgreSQL 和 Redis 连接），成功返回：
+
+```json
+{
+  "status": "ok",
+  "db": "ok",
+  "redis": "PONG"
+}
+```
 ```
 
 返回结构：
@@ -66,6 +80,6 @@ curl "http://localhost:3000/api/pronunciations?q=typescript"
 
 ## 下一步建议
 
-- 将 `pronunciationEntries` 迁移到数据库（如 SQLite/PostgreSQL）
 - 增加管理后台，支持词条增删改
+- 根据查询热点优化 Redis 缓存策略（TTL、预热）
 - 对接 TTS 或词典音频源，填充 `audioUrl`
