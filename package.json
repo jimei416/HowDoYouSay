@@ -1,29 +1,22 @@
 {
-  "name": "how-do-you-say",
-  "type": "module",
+  "name": "how-do-you-say-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo for HowDoYouSay - Pronunciation Query Service",
+  "keywords": [
+    "pronunciation",
+    "ipa",
+    "howdoyousay"
+  ],
+  "license": "MIT",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "db:up": "docker compose up -d",
-    "db:down": "docker compose down",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev --name init",
-    "prisma:seed": "tsx prisma/seed.ts",
-    "db:setup": "pnpm prisma:generate && pnpm prisma:migrate && pnpm prisma:seed"
-  },
-  "dependencies": {
-    "@hono/node-server": "^1.19.11",
-    "@prisma/client": "^6.16.3",
-    "dotenv": "^17.3.1",
-    "hono": "^4.12.5",
-    "ioredis": "^5.10.0",
-    "zod": "^4.3.6"
-  },
-  "devDependencies": {
-    "@types/node": "^20.11.17",
-    "prisma": "^6.16.3",
-    "tsx": "^4.7.1",
-    "typescript": "^5.8.3"
+    "install-all": "pnpm install",
+    "dev": "pnpm -C packages/backend dev",
+    "build": "pnpm -C packages/backend build",
+    "start": "pnpm -C packages/backend start",
+    "db:up": "pnpm -C packages/backend db:up",
+    "db:down": "pnpm -C packages/backend db:down",
+    "db:setup": "pnpm -C packages/backend db:setup",
+    "prisma:generate": "pnpm -C packages/backend prisma:generate"
   }
 }

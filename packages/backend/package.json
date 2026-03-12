@@ -1,0 +1,30 @@
+{
+  "name": "how-do-you-say-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:up": "docker compose -f ../../docker-compose.yml up -d",
+    "db:down": "docker compose -f ../../docker-compose.yml down",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "db:setup": "pnpm prisma:generate && pnpm prisma:migrate && pnpm prisma:seed"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "@prisma/client": "^6.16.3",
+    "dotenv": "^17.3.1",
+    "hono": "^4.12.5",
+    "ioredis": "^5.10.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.17",
+    "prisma": "^6.16.3",
+    "tsx": "^4.7.1",
+    "typescript": "^5.8.3"
+  }
+}
