@@ -1,14 +1,16 @@
 import { serve } from "@hono/node-server";
 import "dotenv/config";
 import { Hono } from "hono";
-import {
-  getHotTerms,
-  recordHotTermEvent,
-  type HotTermEventType,
-} from "./lib/hot-terms-service.js";
+import { getHotTerms, recordHotTermEvent } from "./lib/hot-terms-service.js";
 import { prisma } from "./lib/prisma.js";
 import { queryPronunciations } from "./lib/pronunciation-repository.js";
 import { ensureRedisConnected, redis } from "./lib/redis.js";
+import {
+  formatZodIssues,
+  hotTermEventBodySchema,
+  hotTermsQuerySchema,
+  pronunciationsQuerySchema,
+} from "./lib/request-schemas.js";
 
 const app = new Hono();
 
@@ -53,7 +55,15 @@ app.get("/readyz", async (c) => {
 });
 
 app.get("/api/pronunciations", async (c) => {
-  const query = c.req.query("q") ?? "";
+  const parsedQuery = pronunciationsQuerySchema.safeParse({
+    q: c.req.query("q"),
+  });
+
+  if (!parsedQuery.success) {
+    return c.json({ message: formatZodIssues(parsedQuery.error.issues) }, 400);
+  }
+
+  const query = parsedQuery.data.q;
   const results = await queryPronunciations(query);
 
   return c.json({
@@ -64,8 +74,15 @@ app.get("/api/pronunciations", async (c) => {
 });
 
 app.get("/api/hot-terms", async (c) => {
-  const limitQuery = c.req.query("limit");
-  const limit = limitQuery ? Number(limitQuery) : 10;
+  const parsedQuery = hotTermsQuerySchema.safeParse({
+    limit: c.req.query("limit"),
+  });
+
+  if (!parsedQuery.success) {
+    return c.json({ message: formatZodIssues(parsedQuery.error.issues) }, 400);
+  }
+
+  const { limit } = parsedQuery.data;
   const results = await getHotTerms(limit);
 
   return c.json({
@@ -75,47 +92,20 @@ app.get("/api/hot-terms", async (c) => {
 });
 
 app.post("/api/hot-terms/event", async (c) => {
-  let body: {
-    term?: unknown;
-    eventType?: unknown;
-  };
+  let body: unknown;
 
   try {
-    body = await c.req.json<{
-      term?: unknown;
-      eventType?: unknown;
-    }>();
+    body = await c.req.json();
   } catch {
     return c.json({ message: "invalid json payload" }, 400);
   }
 
-  const term = typeof body.term === "string" ? body.term : "";
-  const eventType = body.eventType;
-
-  const validEventTypes: HotTermEventType[] = [
-    "search",
-    "click",
-    "expose",
-    "play",
-  ];
-
-  if (!term.trim()) {
-    return c.json({ message: "term is required" }, 400);
+  const parsedBody = hotTermEventBodySchema.safeParse(body);
+  if (!parsedBody.success) {
+    return c.json({ message: formatZodIssues(parsedBody.error.issues) }, 400);
   }
 
-  if (
-    typeof eventType !== "string" ||
-    !validEventTypes.includes(eventType as HotTermEventType)
-  ) {
-    return c.json(
-      {
-        message: "eventType must be one of: search, click, expose, play",
-      },
-      400,
-    );
-  }
-
-  await recordHotTermEvent(term, eventType as HotTermEventType);
+  await recordHotTermEvent(parsedBody.data.term, parsedBody.data.eventType);
 
   return c.json({
     ok: true,
