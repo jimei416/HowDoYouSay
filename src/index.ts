@@ -6,6 +6,7 @@ import { prisma } from "./lib/prisma.js";
 import { queryPronunciations } from "./lib/pronunciation-repository.js";
 import { ensureRedisConnected, redis } from "./lib/redis.js";
 import {
+  formatZodIssueDetails,
   formatZodIssues,
   hotTermEventBodySchema,
   hotTermsQuerySchema,
@@ -13,6 +14,20 @@ import {
 } from "./lib/request-schemas.js";
 
 const app = new Hono();
+
+function jsonError(
+  code: number,
+  message: string,
+  details?: unknown,
+): { code: number; message: string; details?: unknown } {
+  return details === undefined ? { code, message } : { code, message, details };
+}
+
+const ERROR_CODES = {
+  SERVICE_UNAVAILABLE: 503001,
+  INVALID_JSON: 400001,
+  VALIDATION_ERROR: 400002,
+} as const;
 
 app.get("/", (c) => {
   return c.json({
@@ -45,10 +60,11 @@ app.get("/readyz", async (c) => {
     });
   } catch (error) {
     return c.json(
-      {
-        status: "error",
-        message: error instanceof Error ? error.message : "Unknown error",
-      },
+      jsonError(
+        ERROR_CODES.SERVICE_UNAVAILABLE,
+        "服务就绪检查失败",
+        error instanceof Error ? { cause: error.message } : undefined,
+      ),
       503,
     );
   }
@@ -60,7 +76,16 @@ app.get("/api/pronunciations", async (c) => {
   });
 
   if (!parsedQuery.success) {
-    return c.json({ message: formatZodIssues(parsedQuery.error.issues) }, 400);
+    return c.json(
+      jsonError(
+        ERROR_CODES.VALIDATION_ERROR,
+        formatZodIssues(parsedQuery.error.issues),
+        {
+          issues: formatZodIssueDetails(parsedQuery.error.issues),
+        },
+      ),
+      400,
+    );
   }
 
   const query = parsedQuery.data.q;
@@ -79,7 +104,16 @@ app.get("/api/hot-terms", async (c) => {
   });
 
   if (!parsedQuery.success) {
-    return c.json({ message: formatZodIssues(parsedQuery.error.issues) }, 400);
+    return c.json(
+      jsonError(
+        ERROR_CODES.VALIDATION_ERROR,
+        formatZodIssues(parsedQuery.error.issues),
+        {
+          issues: formatZodIssueDetails(parsedQuery.error.issues),
+        },
+      ),
+      400,
+    );
   }
 
   const { limit } = parsedQuery.data;
@@ -97,12 +131,24 @@ app.post("/api/hot-terms/event", async (c) => {
   try {
     body = await c.req.json();
   } catch {
-    return c.json({ message: "invalid json payload" }, 400);
+    return c.json(
+      jsonError(ERROR_CODES.INVALID_JSON, "请求体 JSON 格式无效"),
+      400,
+    );
   }
 
   const parsedBody = hotTermEventBodySchema.safeParse(body);
   if (!parsedBody.success) {
-    return c.json({ message: formatZodIssues(parsedBody.error.issues) }, 400);
+    return c.json(
+      jsonError(
+        ERROR_CODES.VALIDATION_ERROR,
+        formatZodIssues(parsedBody.error.issues),
+        {
+          issues: formatZodIssueDetails(parsedBody.error.issues),
+        },
+      ),
+      400,
+    );
   }
 
   await recordHotTermEvent(parsedBody.data.term, parsedBody.data.eventType);

@@ -8,30 +8,44 @@ export const pronunciationsQuerySchema = z.object({
 });
 
 export const hotTermsQuerySchema = z.object({
-  limit: z.coerce.number().int().min(1).max(50).default(10),
+  limit: z.coerce
+    .number({ error: "limit 必须是数字" })
+    .int("limit 必须是整数")
+    .min(1, "limit 不能小于 1")
+    .max(50, "limit 不能大于 50")
+    .default(10),
 });
 
-export const hotTermEventTypeSchema = z.enum([
-  "search",
-  "click",
-  "expose",
-  "play",
-]);
+export const hotTermEventTypeSchema = z.enum(
+  ["search", "click", "expose", "play"],
+  {
+    error: "eventType 必须是 search、click、expose、play 之一",
+  },
+);
 
 export const hotTermEventBodySchema = z.object({
   term: z
-    .string({ error: "term is required" })
+    .string({ error: "term 必填" })
     .trim()
-    .min(1, "term is required")
-    .max(120, "term is too long"),
+    .min(1, "term 必填")
+    .max(120, "term 长度不能超过 120"),
   eventType: hotTermEventTypeSchema,
 });
 
 export function formatZodIssues(issues: z.core.$ZodIssue[]): string {
   const firstIssue = issues[0];
   if (!firstIssue) {
-    return "invalid request";
+    return "请求参数不合法";
   }
 
   return firstIssue.message;
+}
+
+export function formatZodIssueDetails(
+  issues: z.core.$ZodIssue[],
+): Array<{ path: string; message: string }> {
+  return issues.map((issue) => ({
+    path: issue.path.length > 0 ? issue.path.join(".") : "root",
+    message: issue.message,
+  }));
 }
