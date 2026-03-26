@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 100% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 30 40% 98%;
+    --secondary: 35 100% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 32 33% 95%;
+    --muted-foreground: 215 16% 38%;
+    --accent: 42 100% 91%;
+    --accent-foreground: 222 47% 11%;
+    --border: 35 45% 88%;
+    --input: 35 45% 88%;
+    --ring: 24 95% 53%;
+    --radius: 1.25rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Space Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-image:
+      radial-gradient(circle at top, rgba(251, 191, 36, 0.2), transparent 24%),
+      linear-gradient(180deg, rgba(255, 251, 235, 0.95), rgba(255, 255, 255, 1));
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}

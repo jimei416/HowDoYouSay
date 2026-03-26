@@ -1,6 +1,11 @@
 # HowDoYouSay
 
-一个面向技术名词的发音查询后端服务，提供 API 给前端调用，支持：
+一个面向技术名词的发音查询项目，目前包含：
+
+- `packages/backend`：Hono + Prisma + Redis 的后端 API
+- `packages/frontend`：React + React Router + Tailwind CSS + shadcn/ui + Vite 的前端基础结构
+
+后端 API 支持：
 
 - IPA 音标
 - 中文近似读音
@@ -16,9 +21,29 @@ pnpm db:setup
 pnpm dev
 ```
 
-打开 `http://localhost:3000`
+打开：
 
-根路径会返回服务信息 JSON，不提供前端页面。
+- 后端：`http://localhost:3000`
+- 前端：`http://localhost:5173`
+
+当前根路径的后端服务仍然返回 JSON，前端页面在独立的 Vite 应用中运行。
+
+## 前端启动
+
+```bash
+pnpm install
+pnpm dev:frontend
+```
+
+## 前后端常用命令
+
+```bash
+pnpm dev:backend
+pnpm dev:frontend
+pnpm build:backend
+pnpm build:frontend
+pnpm preview:frontend
+```
 
 ## API
 
@@ -136,8 +161,11 @@ dailyScore_d = 3*click + 2*search + 1.5*play + 1*expose
 
 ## 目录
 
-- `src/index.ts`: Hono 服务入口，仅提供 API
-- `src/data/pronunciations.ts`: 词条数据结构、示例词库、搜索逻辑
+- `packages/backend/src/index.ts`: Hono 服务入口，仅提供 API
+- `packages/backend/src/data/pronunciations.ts`: 词条数据结构、示例词库、搜索逻辑
+- `packages/frontend/src/app/router.tsx`: React Router 路由入口
+- `packages/frontend/src/components/ui/*`: shadcn 风格基础组件
+- `packages/frontend/src/pages/*`: 页面骨架示例
 
 ## 下一步建议
 
