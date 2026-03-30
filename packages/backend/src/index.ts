@@ -1,6 +1,7 @@
-import { serve } from "@hono/node-server";
+﻿import { serve } from "@hono/node-server";
 import "dotenv/config";
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import { getHotTerms, recordHotTermEvent } from "./lib/hot-terms-service.js";
 import { prisma } from "./lib/prisma.js";
 import { queryPronunciations } from "./lib/pronunciation-repository.js";
@@ -14,6 +15,15 @@ import {
 } from "./lib/request-schemas.js";
 
 const app = new Hono();
+
+app.use(
+  "*",
+  cors({
+    origin: "*",
+    allowMethods: ["GET", "POST", "OPTIONS"],
+    allowHeaders: ["Content-Type"],
+  }),
+);
 
 function jsonError(
   code: number,

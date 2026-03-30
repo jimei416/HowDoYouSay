@@ -1,6 +1,5 @@
-import { Languages, Sparkles } from "lucide-react";
+﻿import { Languages } from "lucide-react";
 import { NavLink } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -24,29 +23,22 @@ export function SiteHeader() {
           </div>
         </NavLink>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <nav className="flex items-center gap-2 rounded-full border border-border/70 bg-background/80 p-1">
-            {links.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  cn(
-                    "rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors",
-                    isActive && "bg-primary text-primary-foreground",
-                  )
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <Button className="rounded-full">
-            <Sparkles className="mr-2 h-4 w-4" />
-            开始搭页面
-          </Button>
-        </div>
+        <nav className="flex items-center gap-2 rounded-full border border-border/70 bg-background/80 p-1">
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) =>
+                cn(
+                  "rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors",
+                  isActive && "bg-primary text-primary-foreground",
+                )
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
       </div>
     </header>
   );
