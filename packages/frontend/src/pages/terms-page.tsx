@@ -1,4 +1,4 @@
-﻿import { SearchCode } from "lucide-react";
+import { SearchCode, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { HotTermsList } from "@/components/hot-terms-list";
@@ -12,8 +12,18 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getHotTerms, getPronunciations, recordHotTermEvent } from "@/lib/api";
-import type { HotTermScore, PronunciationEntry } from "@/lib/types";
+import {
+  getHotTerms,
+  getPronunciations,
+  recordHotTermEvent,
+  streamPronunciationGeneration,
+} from "@/lib/api";
+import type { HotTermScore, PronunciationEntry, PronunciationStreamStatus } from "@/lib/types";
+
+const generationStatusText: Record<PronunciationStreamStatus, string> = {
+  generating: "AI 正在生成发音信息",
+  saving: "结果已生成，正在写入数据库",
+};
 
 export function TermsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -26,6 +36,11 @@ export function TermsPage() {
   const [resultsError, setResultsError] = useState<string | null>(null);
   const [hotTermsError, setHotTermsError] = useState<string | null>(null);
   const [expandedTerm, setExpandedTerm] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generationStatus, setGenerationStatus] =
+    useState<PronunciationStreamStatus>("generating");
+  const [generationPreview, setGenerationPreview] = useState("");
+  const [generationError, setGenerationError] = useState<string | null>(null);
   const searchRecordedRef = useRef<string | null>(null);
 
   const activeQuery = useMemo(() => searchParams.get("q") ?? "", [searchParams]);
@@ -39,6 +54,10 @@ export function TermsPage() {
 
     setLoadingResults(true);
     setResultsError(null);
+    setGenerationError(null);
+    setGenerationPreview("");
+    setGenerationStatus("generating");
+    setIsGenerating(false);
 
     void (async () => {
       try {
@@ -47,8 +66,47 @@ export function TermsPage() {
           return;
         }
 
-        setItems(response.data);
-        setExpandedTerm(response.data[0]?.term ?? null);
+        if (response.data.length > 0 || !activeQuery.trim()) {
+          setItems(response.data);
+          setExpandedTerm(response.data[0]?.term ?? null);
+        } else {
+          setItems([]);
+          setExpandedTerm(null);
+          setIsGenerating(true);
+          setLoadingResults(false);
+
+          await streamPronunciationGeneration(activeQuery, {
+            onEvent(event) {
+              if (!active) {
+                return;
+              }
+
+              switch (event.event) {
+                case "status":
+                  setGenerationStatus(event.data.step);
+                  break;
+                case "partial":
+                  setGenerationPreview(event.data.text);
+                  break;
+                case "result":
+                  setItems([event.data.entry]);
+                  setExpandedTerm(event.data.entry.term);
+                  setResultsError(null);
+                  if (event.data.source === "db") {
+                    setIsGenerating(false);
+                  }
+                  break;
+                case "saved":
+                  setIsGenerating(false);
+                  break;
+                case "error":
+                  setGenerationError(event.data.message);
+                  setIsGenerating(false);
+                  break;
+              }
+            },
+          });
+        }
 
         if (activeQuery.trim() && searchRecordedRef.current !== activeQuery.trim()) {
           searchRecordedRef.current = activeQuery.trim();
@@ -62,6 +120,7 @@ export function TermsPage() {
         setResultsError(error instanceof Error ? error.message : "加载词条失败");
         setItems([]);
         setExpandedTerm(null);
+        setIsGenerating(false);
       } finally {
         if (active) {
           setLoadingResults(false);
@@ -141,7 +200,7 @@ export function TermsPage() {
           <div className="space-y-2">
             <CardTitle className="text-3xl">词条查询</CardTitle>
             <CardDescription>
-              输入技术词、IPA 或中文近似读音，前端会直接请求后端接口返回匹配结果。
+              输入技术词、IPA 或中文近似读音，前端会优先查询数据库，未命中时自动补全 AI 生成结果。
             </CardDescription>
           </div>
           <div className="w-full max-w-xl">
@@ -150,7 +209,7 @@ export function TermsPage() {
               onValueChange={setQueryInput}
               onSubmit={() => runSearch(queryInput)}
               buttonLabel="立即查询"
-              busy={loadingResults}
+              busy={loadingResults || isGenerating}
             />
           </div>
         </CardHeader>
@@ -190,7 +249,44 @@ export function TermsPage() {
             </Card>
           ) : null}
 
-          {!loadingResults && !resultsError && items.length === 0 ? (
+          {isGenerating || generationError ? (
+            <Card className="border-primary/30 bg-primary/5">
+              <CardContent className="grid gap-4 p-6">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <Sparkles className="h-5 w-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-semibold text-foreground">
+                      {generationError ? "AI 自动补全失败" : generationStatusText[generationStatus]}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {generationError
+                        ? "数据库里暂时没有这个词条，你可以稍后重试。"
+                        : "当前词条未收录，系统正在生成并准备写入数据库。"}
+                    </p>
+                  </div>
+                </div>
+
+                {generationPreview ? (
+                  <div className="rounded-3xl border border-border/70 bg-background p-4">
+                    <p className="mb-3 text-sm font-semibold text-foreground">流式预览</p>
+                    <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words text-xs leading-6 text-muted-foreground">
+                      {generationPreview}
+                    </pre>
+                  </div>
+                ) : null}
+
+                {generationError ? (
+                  <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    {generationError}
+                  </div>
+                ) : null}
+              </CardContent>
+            </Card>
+          ) : null}
+
+          {!loadingResults && !resultsError && !isGenerating && !generationError && items.length === 0 ? (
             <Card>
               <CardContent className="space-y-3 p-6">
                 <p className="text-lg font-semibold">没有找到匹配词条</p>
@@ -235,7 +331,7 @@ export function TermsPage() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm text-muted-foreground">
               <div className="rounded-2xl bg-secondary p-4">支持按词条、IPA、中文近似读音和备注内容搜索。</div>
-              <div className="rounded-2xl bg-secondary p-4">点击“查看拆解”可以快速展开分段发音提示。</div>
+              <div className="rounded-2xl bg-secondary p-4">未收录词条会自动触发 AI 补全，并在成功后写入数据库。</div>
               <div className="rounded-2xl bg-secondary p-4">点击“朗读词条”会优先打开音频链接，否则使用浏览器语音朗读。</div>
             </CardContent>
           </Card>

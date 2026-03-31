@@ -1,6 +1,7 @@
-﻿import type {
+import type {
   HotTermEventType,
   HotTermsResponse,
+  PronunciationStreamEvent,
   PronunciationsResponse,
 } from "@/lib/types";
 
@@ -53,4 +54,80 @@ export function recordHotTermEvent(term: string, eventType: HotTermEventType): P
     method: "POST",
     body: JSON.stringify({ term, eventType }),
   });
+}
+
+type StreamPronunciationHandlers = {
+  onEvent: (event: PronunciationStreamEvent) => void;
+};
+
+export async function streamPronunciationGeneration(
+  query: string,
+  handlers: StreamPronunciationHandlers,
+): Promise<void> {
+  const search = new URLSearchParams({ q: query.trim() });
+  const response = await fetch(`${API_BASE_URL}/api/pronunciations/stream?${search.toString()}`, {
+    headers: {
+      Accept: "text/event-stream",
+    },
+  });
+
+  if (!response.ok) {
+    let message = `Request failed with status ${response.status}`;
+
+    try {
+      const payload = (await response.json()) as { message?: string };
+      if (payload.message) {
+        message = payload.message;
+      }
+    } catch {
+      // Ignore JSON parsing errors and keep the fallback message.
+    }
+
+    throw new Error(message);
+  }
+
+  if (!response.body) {
+    throw new Error("浏览器未返回可读取的流");
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  const emitBlocks = () => {
+    const blocks = buffer.split("\n\n");
+    buffer = blocks.pop() ?? "";
+
+    for (const block of blocks) {
+      const lines = block.split("\n");
+      const eventLine = lines.find((line) => line.startsWith("event: "));
+      const dataLine = lines.find((line) => line.startsWith("data: "));
+
+      if (!eventLine || !dataLine) {
+        continue;
+      }
+
+      handlers.onEvent({
+        event: eventLine.slice("event: ".length) as PronunciationStreamEvent["event"],
+        data: JSON.parse(dataLine.slice("data: ".length)) as PronunciationStreamEvent["data"],
+      } as PronunciationStreamEvent);
+    }
+  };
+
+  while (true) {
+    const { done, value } = await reader.read();
+
+    if (done) {
+      break;
+    }
+
+    buffer += decoder.decode(value, { stream: true });
+    emitBlocks();
+  }
+
+  buffer += decoder.decode();
+  if (buffer.trim()) {
+    buffer = `${buffer}\n\n`;
+    emitBlocks();
+  }
 }

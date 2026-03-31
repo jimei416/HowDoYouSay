@@ -7,6 +7,14 @@ export const pronunciationsQuerySchema = z.object({
     .transform((value) => value ?? ""),
 });
 
+export const pronunciationGenerationQuerySchema = z.object({
+  q: z
+    .string({ error: "q 必填" })
+    .trim()
+    .min(1, "q 必填")
+    .max(120, "q 长度不能超过 120"),
+});
+
 export const hotTermsQuerySchema = z.object({
   limit: z.coerce
     .number({ error: "limit 必须是数字" })

@@ -30,6 +30,20 @@ function toEntry(row: {
   };
 }
 
+async function clearQueryCache(queries: string[]): Promise<void> {
+  const keys = queries
+    .map((query) => query.trim().toLowerCase())
+    .filter(Boolean)
+    .map((query) => `${CACHE_PREFIX}${query}`);
+
+  if (keys.length === 0) {
+    return;
+  }
+
+  await ensureRedisConnected();
+  await redis.del(...keys);
+}
+
 export async function queryPronunciations(
   query: string,
 ): Promise<PronunciationEntry[]> {
@@ -66,4 +80,66 @@ export async function queryPronunciations(
   }
 
   return results;
+}
+
+export async function findPronunciationByExactTerm(
+  term: string,
+): Promise<PronunciationEntry | null> {
+  const normalizedTerm = term.trim();
+  if (!normalizedTerm) {
+    return null;
+  }
+
+  const row = await prisma.pronunciation.findFirst({
+    where: {
+      term: {
+        equals: normalizedTerm,
+        mode: "insensitive",
+      },
+    },
+  });
+
+  return row ? toEntry(row) : null;
+}
+
+export async function savePronunciation(
+  entry: PronunciationEntry,
+): Promise<PronunciationEntry> {
+  const normalizedEntry: PronunciationEntry = {
+    term: entry.term.trim(),
+    ipa: entry.ipa.trim(),
+    zhApprox: entry.zhApprox.trim(),
+    breakdown: entry.breakdown.map((item) => item.trim()).filter(Boolean),
+    notes: entry.notes?.trim() || undefined,
+    audioUrl: entry.audioUrl?.trim() || undefined,
+    aliases: entry.aliases?.map((item) => item.trim()).filter(Boolean),
+  };
+
+  const saved = await prisma.pronunciation.upsert({
+    where: { term: normalizedEntry.term },
+    update: {
+      ipa: normalizedEntry.ipa,
+      zhApprox: normalizedEntry.zhApprox,
+      breakdown: normalizedEntry.breakdown,
+      notes: normalizedEntry.notes ?? null,
+      audioUrl: normalizedEntry.audioUrl ?? null,
+      aliases: normalizedEntry.aliases ?? Prisma.DbNull,
+    },
+    create: {
+      term: normalizedEntry.term,
+      ipa: normalizedEntry.ipa,
+      zhApprox: normalizedEntry.zhApprox,
+      breakdown: normalizedEntry.breakdown,
+      notes: normalizedEntry.notes ?? null,
+      audioUrl: normalizedEntry.audioUrl ?? null,
+      aliases: normalizedEntry.aliases ?? Prisma.DbNull,
+    },
+  });
+
+  await clearQueryCache([
+    normalizedEntry.term,
+    ...(normalizedEntry.aliases ?? []),
+  ]);
+
+  return toEntry(saved);
 }
