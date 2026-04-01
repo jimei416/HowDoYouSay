@@ -19,9 +19,8 @@
     "build": "pnpm -C packages/backend build",
     "start": "pnpm -C packages/backend start",
     "preview:frontend": "pnpm -C packages/frontend preview",
-    "db:up": "pnpm -C packages/backend db:up",
-    "db:down": "pnpm -C packages/backend db:down",
     "db:setup": "pnpm -C packages/backend db:setup",
-    "prisma:generate": "pnpm -C packages/backend prisma:generate"
+    "prisma:generate": "pnpm -C packages/backend prisma:generate",
+    "prisma:migrate:deploy": "pnpm -C packages/backend prisma:migrate:deploy"
   }
 }

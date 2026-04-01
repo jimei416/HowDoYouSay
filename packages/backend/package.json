@@ -6,12 +6,11 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "db:up": "docker compose -f ../../docker-compose.yml up -d",
-    "db:down": "docker compose -f ../../docker-compose.yml down",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:migrate:deploy": "prisma migrate deploy",
     "prisma:seed": "tsx prisma/seed.ts",
-    "db:setup": "pnpm prisma:generate && pnpm prisma:migrate && pnpm prisma:seed"
+    "db:setup": "pnpm prisma:generate && pnpm prisma:migrate:deploy && pnpm prisma:seed"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.11",

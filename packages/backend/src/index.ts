@@ -1,5 +1,6 @@
 ﻿import { serve } from "@hono/node-server";
 import "dotenv/config";
+import process from "node:process";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { generatePronunciationWithAI } from "./lib/ai-pronunciation-service.js";
@@ -47,6 +48,8 @@ const ERROR_CODES = {
   INVALID_JSON: 400001,
   VALIDATION_ERROR: 400002,
 } as const;
+
+const port = Number(process.env.PORT ?? 3000);
 
 app.get("/", (c) => {
   return c.json({
@@ -261,7 +264,7 @@ app.post("/api/hot-terms/event", async (c) => {
 serve(
   {
     fetch: app.fetch,
-    port: 3000,
+    port,
   },
   (info) => {
     console.log(`服务已启动：http://localhost:${info.port}`);
