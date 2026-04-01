@@ -1,0 +1,4 @@
+interface:
+  display_name: "HowDoYouSay Frontend"
+  short_description: "维护 HowDoYouSay 的 React 前端应用与交互"
+  default_prompt: "Use $howdoyousay-frontend 在 packages/frontend 中实现或优化前端功能。"

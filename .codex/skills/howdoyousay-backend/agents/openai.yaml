@@ -1,0 +1,4 @@
+interface:
+  display_name: "HowDoYouSay Backend"
+  short_description: "维护 HowDoYouSay 的 Hono 后端服务与数据逻辑"
+  default_prompt: "Use $howdoyousay-backend 在 packages/backend 中实现或优化后端功能。"
