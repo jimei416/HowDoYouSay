@@ -6,7 +6,7 @@ import { ensureRedisConnected, redis } from "./redis.js";
 const CACHE_PREFIX = "pronunciations:query:";
 const CACHE_TTL_SECONDS = 60;
 
-function toEntry(row: {
+const toEntry = (row: {
   term: string;
   ipa: string;
   zhApprox: string;
@@ -14,7 +14,7 @@ function toEntry(row: {
   notes: string | null;
   audioUrl: string | null;
   aliases: Prisma.JsonValue | null;
-}): PronunciationEntry {
+}): PronunciationEntry => {
   return {
     term: row.term,
     ipa: row.ipa,
@@ -28,9 +28,9 @@ function toEntry(row: {
       ? row.aliases.map((item) => String(item))
       : undefined,
   };
-}
+};
 
-async function clearQueryCache(queries: string[]): Promise<void> {
+const clearQueryCache = async (queries: string[]): Promise<void> => {
   const keys = queries
     .map((query) => query.trim().toLowerCase())
     .filter(Boolean)
@@ -42,11 +42,11 @@ async function clearQueryCache(queries: string[]): Promise<void> {
 
   await ensureRedisConnected();
   await redis.del(...keys);
-}
+};
 
-export async function queryPronunciations(
+export const queryPronunciations = async (
   query: string,
-): Promise<PronunciationEntry[]> {
+): Promise<PronunciationEntry[]> => {
   const normalizedQuery = query.trim().toLowerCase();
   const cacheKey = `${CACHE_PREFIX}${normalizedQuery}`;
 
@@ -80,11 +80,11 @@ export async function queryPronunciations(
   }
 
   return results;
-}
+};
 
-export async function findPronunciationByExactTerm(
+export const findPronunciationByExactTerm = async (
   term: string,
-): Promise<PronunciationEntry | null> {
+): Promise<PronunciationEntry | null> => {
   const normalizedTerm = term.trim();
   if (!normalizedTerm) {
     return null;
@@ -100,11 +100,11 @@ export async function findPronunciationByExactTerm(
   });
 
   return row ? toEntry(row) : null;
-}
+};
 
-export async function savePronunciation(
+export const savePronunciation = async (
   entry: PronunciationEntry,
-): Promise<PronunciationEntry> {
+): Promise<PronunciationEntry> => {
   const normalizedEntry: PronunciationEntry = {
     term: entry.term.trim(),
     ipa: entry.ipa.trim(),
@@ -142,4 +142,4 @@ export async function savePronunciation(
   ]);
 
   return toEntry(saved);
-}
+};

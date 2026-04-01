@@ -12,14 +12,14 @@ type HotTermsListProps = {
   description?: string;
 };
 
-export function HotTermsList({
+export const HotTermsList = ({
   items,
   loading = false,
   error = null,
   onPick,
   title = "热门词条",
   description = "根据近期搜索、点击和播放行为聚合得出。",
-}: HotTermsListProps) {
+}: HotTermsListProps) => {
   return (
     <Card>
       <CardHeader>
@@ -75,4 +75,4 @@ export function HotTermsList({
       </CardContent>
     </Card>
   );
-}
+};

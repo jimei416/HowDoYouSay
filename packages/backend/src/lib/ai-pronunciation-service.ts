@@ -35,12 +35,10 @@ type GeneratePronunciationOptions = {
 
 let openaiClient: OpenAI | null = null;
 
-function getOpenAIClient(): OpenAI {
+const getOpenAIClient = (): OpenAI => {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
-    throw new Error(
-      "Missing OPENAI_API_KEY, automatic generation is unavailable",
-    );
+    throw new Error("缺少 OPENAI_API_KEY，暂时无法自动生成发音数据");
   }
 
   const baseURL = process.env.OPENAI_BASE_URL?.trim();
@@ -53,11 +51,11 @@ function getOpenAIClient(): OpenAI {
   }
 
   return openaiClient;
-}
+};
 
-function normalizeGeneratedEntry(
+const normalizeGeneratedEntry = (
   entry: z.infer<typeof generatedPronunciationSchema>,
-): PronunciationEntry {
+): PronunciationEntry => {
   const aliases = entry.aliases
     .map((item) => item.trim())
     .filter(
@@ -91,15 +89,15 @@ function normalizeGeneratedEntry(
     audioUrl: safeAudioUrl,
     aliases: aliases && aliases.length > 0 ? aliases : undefined,
   };
-}
+};
 
-export async function generatePronunciationWithAI(
+export const generatePronunciationWithAI = async (
   query: string,
   options: GeneratePronunciationOptions = {},
-): Promise<PronunciationEntry> {
+): Promise<PronunciationEntry> => {
   const normalizedQuery = query.trim();
   if (!normalizedQuery) {
-    throw new Error("Query must not be empty");
+    throw new Error("查询词不能为空");
   }
 
   const client = getOpenAIClient();
@@ -138,10 +136,10 @@ export async function generatePronunciationWithAI(
   }
 
   if (!accumulatedText.trim()) {
-    throw new Error("AI returned an empty result");
+    throw new Error("AI 返回了空结果");
   }
 
   return normalizeGeneratedEntry(
     generatedPronunciationSchema.parse(JSON.parse(accumulatedText)),
   );
-}
+};

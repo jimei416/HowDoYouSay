@@ -7,7 +7,7 @@ const links = [
   { to: "/terms", label: "词条页" },
 ];
 
-export function SiteHeader() {
+export const SiteHeader = () => {
   return (
     <header className="rounded-3xl border border-white/60 bg-white/70 px-4 py-3 shadow-soft backdrop-blur sm:px-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -42,4 +42,4 @@ export function SiteHeader() {
       </div>
     </header>
   );
-}
+};

@@ -12,7 +12,7 @@ type SearchFormProps = {
   className?: string;
 };
 
-export function SearchForm({
+export const SearchForm = ({
   value,
   onValueChange,
   onSubmit,
@@ -20,7 +20,7 @@ export function SearchForm({
   buttonLabel = "搜索词条",
   busy = false,
   className,
-}: SearchFormProps) {
+}: SearchFormProps) => {
   return (
     <form
       className={className}
@@ -42,4 +42,4 @@ export function SearchForm({
       </div>
     </form>
   );
-}
+};

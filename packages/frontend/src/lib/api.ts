@@ -7,7 +7,7 @@ import type {
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
 
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+const requestJson = async <T>(path: string, init?: RequestInit): Promise<T> => {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...init,
     headers: {
@@ -17,7 +17,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    let message = `Request failed with status ${response.status}`;
+    let message = `请求失败，状态码：${response.status}`;
 
     try {
       const payload = (await response.json()) as { message?: string };
@@ -25,16 +25,18 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
         message = payload.message;
       }
     } catch {
-      // Ignore JSON parsing errors and keep the fallback message.
+      // 忽略 JSON 解析失败，保留兜底错误信息。
     }
 
     throw new Error(message);
   }
 
   return (await response.json()) as T;
-}
+};
 
-export function getPronunciations(query: string): Promise<PronunciationsResponse> {
+export const getPronunciations = (
+  query: string,
+): Promise<PronunciationsResponse> => {
   const search = new URLSearchParams();
 
   if (query.trim()) {
@@ -43,27 +45,29 @@ export function getPronunciations(query: string): Promise<PronunciationsResponse
 
   const path = search.size ? `/api/pronunciations?${search.toString()}` : "/api/pronunciations";
   return requestJson<PronunciationsResponse>(path);
-}
+};
 
-export function getHotTerms(limit = 10): Promise<HotTermsResponse> {
-  return requestJson<HotTermsResponse>(`/api/hot-terms?limit=${limit}`);
-}
+export const getHotTerms = (limit = 10): Promise<HotTermsResponse> =>
+  requestJson<HotTermsResponse>(`/api/hot-terms?limit=${limit}`);
 
-export function recordHotTermEvent(term: string, eventType: HotTermEventType): Promise<void> {
+export const recordHotTermEvent = (
+  term: string,
+  eventType: HotTermEventType,
+): Promise<void> => {
   return requestJson("/api/hot-terms/event", {
     method: "POST",
     body: JSON.stringify({ term, eventType }),
   });
-}
+};
 
 type StreamPronunciationHandlers = {
   onEvent: (event: PronunciationStreamEvent) => void;
 };
 
-export async function streamPronunciationGeneration(
+export const streamPronunciationGeneration = async (
   query: string,
   handlers: StreamPronunciationHandlers,
-): Promise<void> {
+): Promise<void> => {
   const search = new URLSearchParams({ q: query.trim() });
   const response = await fetch(`${API_BASE_URL}/api/pronunciations/stream?${search.toString()}`, {
     headers: {
@@ -72,7 +76,7 @@ export async function streamPronunciationGeneration(
   });
 
   if (!response.ok) {
-    let message = `Request failed with status ${response.status}`;
+    let message = `请求失败，状态码：${response.status}`;
 
     try {
       const payload = (await response.json()) as { message?: string };
@@ -80,7 +84,7 @@ export async function streamPronunciationGeneration(
         message = payload.message;
       }
     } catch {
-      // Ignore JSON parsing errors and keep the fallback message.
+      // 忽略 JSON 解析失败，保留兜底错误信息。
     }
 
     throw new Error(message);
@@ -130,4 +134,4 @@ export async function streamPronunciationGeneration(
     buffer = `${buffer}\n\n`;
     emitBlocks();
   }
-}
+};

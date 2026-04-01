@@ -10,12 +10,12 @@ type PronunciationResultCardProps = {
   onPlay: (entry: PronunciationEntry) => void;
 };
 
-export function PronunciationResultCard({
+export const PronunciationResultCard = ({
   entry,
   expanded,
   onToggleDetails,
   onPlay,
-}: PronunciationResultCardProps) {
+}: PronunciationResultCardProps) => {
   return (
     <Card>
       <CardContent className="grid gap-5 p-6">
@@ -87,4 +87,4 @@ export function PronunciationResultCard({
       </CardContent>
     </Card>
   );
-}
+};

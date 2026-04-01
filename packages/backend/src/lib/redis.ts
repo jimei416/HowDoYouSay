@@ -8,10 +8,10 @@ export const redis = new Redis(redisUrl, {
   lazyConnect: true,
 });
 
-export async function ensureRedisConnected(): Promise<void> {
+export const ensureRedisConnected = async (): Promise<void> => {
   if (redis.status === "ready" || redis.status === "connecting") {
     return;
   }
 
   await redis.connect();
-}
+};

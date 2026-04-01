@@ -40,20 +40,19 @@ export const hotTermEventBodySchema = z.object({
   eventType: hotTermEventTypeSchema,
 });
 
-export function formatZodIssues(issues: z.core.$ZodIssue[]): string {
+export const formatZodIssues = (issues: z.core.$ZodIssue[]): string => {
   const firstIssue = issues[0];
   if (!firstIssue) {
     return "请求参数不合法";
   }
 
   return firstIssue.message;
-}
+};
 
-export function formatZodIssueDetails(
+export const formatZodIssueDetails = (
   issues: z.core.$ZodIssue[],
-): Array<{ path: string; message: string }> {
-  return issues.map((issue) => ({
-    path: issue.path.length > 0 ? issue.path.join(".") : "root",
+): Array<{ path: string; message: string }> =>
+  issues.map((issue) => ({
+    path: issue.path.length > 0 ? issue.path.join(".") : "根节点",
     message: issue.message,
   }));
-}

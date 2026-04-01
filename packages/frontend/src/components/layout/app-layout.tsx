@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { SiteHeader } from "@/components/layout/site-header";
 
-export function AppLayout() {
+export const AppLayout = () => {
   return (
     <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-hero-glow" />
@@ -16,4 +16,4 @@ export function AppLayout() {
       </div>
     </div>
   );
-}
+};

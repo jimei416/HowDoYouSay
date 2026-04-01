@@ -19,7 +19,7 @@ export type HotTermScore = {
   score: number;
 };
 
-function getDateKeyByOffset(daysOffset: number): string {
+const getDateKeyByOffset = (daysOffset: number): string => {
   const date = new Date();
   date.setUTCDate(date.getUTCDate() - daysOffset);
 
@@ -28,15 +28,13 @@ function getDateKeyByOffset(daysOffset: number): string {
   const day = String(date.getUTCDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
-}
+};
 
-function toRedisKey(dateKey: string): string {
-  return `${HOT_TERMS_KEY_PREFIX}${dateKey}`;
-}
+const toRedisKey = (dateKey: string): string => `${HOT_TERMS_KEY_PREFIX}${dateKey}`;
 
-function parseRedisScorePairs(
+const parseRedisScorePairs = (
   entries: string[],
-): Array<{ term: string; score: number }> {
+): Array<{ term: string; score: number }> => {
   const parsed: Array<{ term: string; score: number }> = [];
 
   for (let index = 0; index < entries.length; index += 2) {
@@ -51,12 +49,12 @@ function parseRedisScorePairs(
   }
 
   return parsed;
-}
+};
 
-export async function recordHotTermEvent(
+export const recordHotTermEvent = async (
   term: string,
   eventType: HotTermEventType,
-): Promise<void> {
+): Promise<void> => {
   const normalizedTerm = term.trim().slice(0, 120);
   if (!normalizedTerm) {
     return;
@@ -68,9 +66,9 @@ export async function recordHotTermEvent(
   await ensureRedisConnected();
   await redis.zincrby(todayKey, weight, normalizedTerm);
   await redis.expire(todayKey, HOT_TERMS_KEY_TTL_SECONDS);
-}
+};
 
-export async function getHotTerms(limit = 10): Promise<HotTermScore[]> {
+export const getHotTerms = async (limit = 10): Promise<HotTermScore[]> => {
   const safeLimit = Number.isFinite(limit) ? Math.floor(limit) : 10;
   const normalizedLimit = Math.min(Math.max(safeLimit, 1), 50);
   const samplePerDay = Math.max(normalizedLimit * 10, 50);
@@ -100,4 +98,4 @@ export async function getHotTerms(limit = 10): Promise<HotTermScore[]> {
     .map(([term, score]) => ({ term, score: Number(score.toFixed(4)) }))
     .sort((left, right) => right.score - left.score)
     .slice(0, normalizedLimit);
-}
+};

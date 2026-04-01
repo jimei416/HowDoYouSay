@@ -31,13 +31,12 @@ app.use(
   }),
 );
 
-function jsonError(
+const jsonError = (
   code: number,
   message: string,
   details?: unknown,
-): { code: number; message: string; details?: unknown } {
-  return details === undefined ? { code, message } : { code, message, details };
-}
+): { code: number; message: string; details?: unknown } =>
+  details === undefined ? { code, message } : { code, message, details };
 
 const ERROR_CODES = {
   SERVICE_UNAVAILABLE: 503001,
@@ -49,6 +48,7 @@ app.get("/", (c) => {
   return c.json({
     service: "how-do-you-say-api",
     status: "ok",
+    message: "服务运行正常",
     endpoints: [
       "GET /api/pronunciations",
       "GET /api/hot-terms",
@@ -60,7 +60,7 @@ app.get("/", (c) => {
 });
 
 app.get("/healthz", (c) => {
-  return c.json({ status: "ok" });
+  return c.json({ status: "ok", message: "健康检查通过" });
 });
 
 app.get("/readyz", async (c) => {
@@ -73,6 +73,7 @@ app.get("/readyz", async (c) => {
       status: "ok",
       db: "ok",
       redis: redisPing,
+      message: "服务已就绪",
     });
   } catch (error) {
     return c.json(
@@ -111,6 +112,7 @@ app.get("/api/pronunciations", async (c) => {
     query,
     total: results.length,
     data: results,
+    message: query.trim() ? "词条查询成功" : "词条列表获取成功",
   });
 });
 
@@ -206,6 +208,7 @@ app.get("/api/hot-terms", async (c) => {
   return c.json({
     total: results.length,
     data: results,
+    message: "热门词获取成功",
   });
 });
 
@@ -239,6 +242,7 @@ app.post("/api/hot-terms/event", async (c) => {
 
   return c.json({
     ok: true,
+    message: "热词事件记录成功",
   });
 });
 
@@ -248,6 +252,6 @@ serve(
     port: 3000,
   },
   (info) => {
-    console.log(`Server is running on http://localhost:${info.port}`);
+    console.log(`服务已启动：http://localhost:${info.port}`);
   },
 );

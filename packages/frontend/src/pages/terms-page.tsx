@@ -25,7 +25,7 @@ const generationStatusText: Record<PronunciationStreamStatus, string> = {
   saving: "结果已生成，正在写入数据库",
 };
 
-export function TermsPage() {
+export const TermsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get("q") ?? "";
   const [queryInput, setQueryInput] = useState(initialQuery);
@@ -163,7 +163,7 @@ export function TermsPage() {
     };
   }, []);
 
-  function runSearch(nextQuery: string) {
+  const runSearch = (nextQuery: string) => {
     const normalized = nextQuery.trim();
 
     if (!normalized) {
@@ -172,14 +172,14 @@ export function TermsPage() {
     }
 
     setSearchParams({ q: normalized });
-  }
+  };
 
-  function handleToggleDetails(term: string) {
+  const handleToggleDetails = (term: string) => {
     setExpandedTerm((current) => (current === term ? null : term));
     void recordHotTermEvent(term, "click").catch(() => undefined);
-  }
+  };
 
-  function handlePlay(entry: PronunciationEntry) {
+  const handlePlay = (entry: PronunciationEntry) => {
     void recordHotTermEvent(entry.term, "play").catch(() => undefined);
 
     if (entry.audioUrl) {
@@ -191,7 +191,7 @@ export function TermsPage() {
     utterance.lang = "en-US";
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
-  }
+  };
 
   return (
     <div className="grid gap-6">
@@ -339,4 +339,4 @@ export function TermsPage() {
       </div>
     </div>
   );
-}
+};

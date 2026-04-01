@@ -5,7 +5,7 @@ import { seedPronunciationEntries } from "./seed-data.js";
 
 const prisma = new PrismaClient();
 
-async function main(): Promise<void> {
+const main = async (): Promise<void> => {
   for (const entry of seedPronunciationEntries) {
     await prisma.pronunciation.upsert({
       where: { term: entry.term },
@@ -29,12 +29,12 @@ async function main(): Promise<void> {
     });
   }
 
-  console.log(`Seeded ${seedPronunciationEntries.length} pronunciation rows.`);
-}
+  console.log(`已写入 ${seedPronunciationEntries.length} 条发音数据。`);
+};
 
 main()
   .catch((error) => {
-    console.error("Seed failed:", error);
+    console.error("种子数据写入失败：", error);
     process.exit(1);
   })
   .finally(async () => {

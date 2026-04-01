@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export function NotFoundPage() {
+export const NotFoundPage = () => {
   return (
     <Card className="mx-auto max-w-2xl">
       <CardHeader>
@@ -16,4 +16,4 @@ export function NotFoundPage() {
       </CardContent>
     </Card>
   );
-}
+};

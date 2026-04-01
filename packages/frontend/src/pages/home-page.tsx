@@ -31,7 +31,7 @@ const features = [
   },
 ];
 
-export function HomePage() {
+export const HomePage = () => {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [hotTerms, setHotTerms] = useState<HotTermScore[]>([]);
@@ -72,17 +72,17 @@ export function HomePage() {
     };
   }, []);
 
-  function submitSearch(nextQuery = query) {
+  const submitSearch = (nextQuery = query) => {
     const normalized = nextQuery.trim();
     navigate(`/terms${normalized ? `?q=${encodeURIComponent(normalized)}` : ""}`);
-  }
+  };
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
       <Card className="overflow-hidden">
         <CardHeader className="space-y-4 pb-8">
           <div className="inline-flex w-fit items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-amber-700">
-            Pronunciation Search
+            发音查询
           </div>
           <CardTitle className="max-w-2xl text-4xl leading-tight sm:text-5xl">
             把技术词发音查询从 demo 补成真正可用的前端入口。
@@ -149,4 +149,4 @@ export function HomePage() {
       </div>
     </div>
   );
-}
+};
