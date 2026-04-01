@@ -1,57 +1,27 @@
 import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 import { z } from "zod";
-import type { PronunciationEntry } from "../data/pronunciations.js";
-
-const GENERATED_NOTES_MAX_LENGTH = 400;
-const GENERATED_TERM_MAX_LENGTH = 120;
-const GENERATED_ALIAS_MAX_LENGTH = 120;
-const GENERATED_BREAKDOWN_ITEM_MAX_LENGTH = 80;
-const GENERATED_AUDIO_URL_MAX_LENGTH = 500;
+import type { ApiCoreEnv, PronunciationEntry } from "./types.js";
 
 const generatedPronunciationSchema = z.object({
-  term: z.string().trim().min(1).max(GENERATED_TERM_MAX_LENGTH),
+  term: z.string().trim().min(1).max(120),
   ipa: z.string().trim().min(1).max(120),
   zhApprox: z.string().trim().min(1).max(120),
-  breakdown: z
-    .array(z.string().trim().min(1).max(GENERATED_BREAKDOWN_ITEM_MAX_LENGTH))
-    .min(1)
-    .max(8),
-  notes: z.string().trim().min(1).max(GENERATED_NOTES_MAX_LENGTH).nullable(),
-  audioUrl: z
-    .string()
-    .trim()
-    .min(1)
-    .max(GENERATED_AUDIO_URL_MAX_LENGTH)
-    .nullable(),
-  aliases: z
-    .array(z.string().trim().min(1).max(GENERATED_ALIAS_MAX_LENGTH))
-    .max(8),
+  breakdown: z.array(z.string().trim().min(1).max(80)).min(1).max(8),
+  notes: z.string().trim().min(1).max(400).nullable(),
+  audioUrl: z.string().trim().min(1).max(500).nullable(),
+  aliases: z.array(z.string().trim().min(1).max(120)).max(8),
 });
 
 type GeneratePronunciationOptions = {
   onDelta?: (delta: string) => Promise<void> | void;
 };
 
-let openaiClient: OpenAI | null = null;
-
-const getOpenAIClient = (): OpenAI => {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    throw new Error("缺少 OPENAI_API_KEY，暂时无法自动生成发音数据");
-  }
-
-  const baseURL = process.env.OPENAI_BASE_URL?.trim();
-
-  if (!openaiClient) {
-    openaiClient = new OpenAI({
-      apiKey,
-      ...(baseURL ? { baseURL } : {}),
-    });
-  }
-
-  return openaiClient;
-};
+const toClient = (env: Pick<ApiCoreEnv, "OPENAI_API_KEY" | "OPENAI_BASE_URL">) =>
+  new OpenAI({
+    apiKey: env.OPENAI_API_KEY,
+    ...(env.OPENAI_BASE_URL?.trim() ? { baseURL: env.OPENAI_BASE_URL.trim() } : {}),
+  });
 
 const normalizeGeneratedEntry = (
   entry: z.infer<typeof generatedPronunciationSchema>,
@@ -87,11 +57,12 @@ const normalizeGeneratedEntry = (
     breakdown: entry.breakdown.map((item) => item.trim()),
     notes: entry.notes?.trim() || undefined,
     audioUrl: safeAudioUrl,
-    aliases: aliases && aliases.length > 0 ? aliases : undefined,
+    aliases: aliases.length > 0 ? aliases : undefined,
   };
 };
 
 export const generatePronunciationWithAI = async (
+  env: Pick<ApiCoreEnv, "OPENAI_API_KEY" | "OPENAI_BASE_URL" | "OPENAI_MODEL">,
   query: string,
   options: GeneratePronunciationOptions = {},
 ): Promise<PronunciationEntry> => {
@@ -99,17 +70,17 @@ export const generatePronunciationWithAI = async (
   if (!normalizedQuery) {
     throw new Error("查询词不能为空");
   }
+  if (!env.OPENAI_API_KEY) {
+    throw new Error("缺少 OPENAI_API_KEY，暂时无法自动生成发音数据");
+  }
 
-  const client = getOpenAIClient();
+  const client = toClient(env);
   const stream = await client.responses.create({
-    model: process.env.OPENAI_MODEL ?? "gpt-5.4",
+    model: env.OPENAI_MODEL ?? "gpt-5.4-mini",
     stream: true,
     temperature: 0.3,
     text: {
-      format: zodTextFormat(
-        generatedPronunciationSchema,
-        "pronunciation_entry",
-      ),
+      format: zodTextFormat(generatedPronunciationSchema, "pronunciation_entry"),
     },
     instructions: [
       "你是一个技术词发音助手，负责生成结构化的发音词条数据。",

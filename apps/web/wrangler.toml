@@ -1,0 +1,10 @@
+name = "howdoyousay-web"
+main = "src/worker.ts"
+compatibility_date = "2025-03-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+[vars]
+API_ORIGIN = "https://howdoyousay-api-edge.example.workers.dev"

@@ -34,7 +34,7 @@ const main = async (): Promise<void> => {
 
 main()
   .catch((error) => {
-    console.error("种子数据写入失败：", error);
+    console.error("种子数据写入失败。", error);
     process.exit(1);
   })
   .finally(async () => {

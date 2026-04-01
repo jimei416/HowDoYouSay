@@ -1,0 +1,28 @@
+{
+  "name": "@howdoyousay/api-core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "prisma:generate": "prisma generate --schema ./prisma/schema.prisma",
+    "prisma:migrate:deploy": "prisma migrate deploy --schema ./prisma/schema.prisma",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "db:setup": "pnpm prisma:generate && pnpm prisma:migrate:deploy && pnpm prisma:seed"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.1",
+    "@upstash/redis": "^1.35.6",
+    "openai": "^6.33.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@prisma/client": "^6.16.3",
+    "prisma": "^6.16.3",
+    "tsx": "^4.7.1",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@howdoyousay/api-edge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@howdoyousay/api-core": "workspace:*",
+    "hono": "^4.12.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250915.0",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.33.0"
+  }
+}

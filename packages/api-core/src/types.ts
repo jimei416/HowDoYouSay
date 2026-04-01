@@ -1,4 +1,4 @@
-﻿export type PronunciationEntry = {
+export type PronunciationEntry = {
   term: string;
   ipa: string;
   zhApprox: string;
@@ -12,6 +12,7 @@ export type PronunciationsResponse = {
   query: string;
   total: number;
   data: PronunciationEntry[];
+  message: string;
 };
 
 export type PronunciationStreamStatus = "generating" | "saving";
@@ -50,6 +51,8 @@ export type PronunciationStreamEvent =
       };
     };
 
+export type HotTermEventType = "search" | "click" | "expose" | "play";
+
 export type HotTermScore = {
   term: string;
   score: number;
@@ -58,6 +61,20 @@ export type HotTermScore = {
 export type HotTermsResponse = {
   total: number;
   data: HotTermScore[];
+  message: string;
 };
 
-export type HotTermEventType = "search" | "click" | "expose" | "play";
+export type JsonError = {
+  code: number;
+  message: string;
+  details?: unknown;
+};
+
+export type ApiCoreEnv = {
+  DATABASE_URL: string;
+  OPENAI_API_KEY: string;
+  OPENAI_MODEL?: string;
+  OPENAI_BASE_URL?: string;
+  UPSTASH_REDIS_REST_URL: string;
+  UPSTASH_REDIS_REST_TOKEN: string;
+};

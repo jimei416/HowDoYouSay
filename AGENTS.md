@@ -14,7 +14,7 @@ HowDoYouSay 是一个面向技术名词的发音查询项目，提供术语发�
 
 - 所有项目文档默认使用中文
 - 根目录 `AGENTS.md` 只保留项目概述与协作规则，不承载具体目录结构说明
-- 具体结构说明分别维护在 `packages/frontend/README.md` 与 `packages/backend/README.md`
+- 具体结构说明分别维护在 `apps/web/README.md`、`apps/api-edge/README.md` 与 `packages/api-core/README.md`
 - 前端相关约束与工作方式优先参考项目内前端 skill
 - 后端相关约束与工作方式优先参考项目内后端 skill
 - 新增文档时优先放在最接近实际代码的位置，避免所有信息堆积在根目录

@@ -43,7 +43,9 @@ export const getPronunciations = (
     search.set("q", query.trim());
   }
 
-  const path = search.size ? `/api/pronunciations?${search.toString()}` : "/api/pronunciations";
+  const path = search.size
+    ? `/api/pronunciations?${search.toString()}`
+    : "/api/pronunciations";
   return requestJson<PronunciationsResponse>(path);
 };
 
@@ -53,12 +55,11 @@ export const getHotTerms = (limit = 10): Promise<HotTermsResponse> =>
 export const recordHotTermEvent = (
   term: string,
   eventType: HotTermEventType,
-): Promise<void> => {
-  return requestJson("/api/hot-terms/event", {
+): Promise<void> =>
+  requestJson("/api/hot-terms/event", {
     method: "POST",
     body: JSON.stringify({ term, eventType }),
   });
-};
 
 type StreamPronunciationHandlers = {
   onEvent: (event: PronunciationStreamEvent) => void;
@@ -69,11 +70,14 @@ export const streamPronunciationGeneration = async (
   handlers: StreamPronunciationHandlers,
 ): Promise<void> => {
   const search = new URLSearchParams({ q: query.trim() });
-  const response = await fetch(`${API_BASE_URL}/api/pronunciations/stream?${search.toString()}`, {
-    headers: {
-      Accept: "text/event-stream",
+  const response = await fetch(
+    `${API_BASE_URL}/api/pronunciations/stream?${search.toString()}`,
+    {
+      headers: {
+        Accept: "text/event-stream",
+      },
     },
-  });
+  );
 
   if (!response.ok) {
     let message = `请求失败，状态码：${response.status}`;

@@ -1,40 +1,21 @@
-﻿import { serve } from "@hono/node-server";
-import "dotenv/config";
-import process from "node:process";
-import { Hono } from "hono";
-import { cors } from "hono/cors";
-import { generatePronunciationWithAI } from "./lib/ai-pronunciation-service.js";
 import {
-  getHotTerms,
-  recordHotTermEvent,
-  recordHotTermEvents,
-} from "./lib/hot-terms-service.js";
-import { prisma } from "./lib/prisma.js";
-import {
-  findPronunciationByExactTerm,
-  queryPronunciations,
-  savePronunciation,
-} from "./lib/pronunciation-repository.js";
-import { ensureRedisConnected, redis } from "./lib/redis.js";
-import {
+  createApiCoreServices,
   formatZodIssueDetails,
   formatZodIssues,
   hotTermEventBodySchema,
   hotTermsQuerySchema,
   pronunciationGenerationQuerySchema,
   pronunciationsQuerySchema,
-} from "./lib/request-schemas.js";
+  type ApiCoreEnv,
+} from "@howdoyousay/api-core";
+import { Hono } from "hono";
+import { cors } from "hono/cors";
 
-const app = new Hono();
+type Bindings = ApiCoreEnv & {
+  CORS_ALLOW_ORIGIN?: string;
+};
 
-app.use(
-  "*",
-  cors({
-    origin: "*",
-    allowMethods: ["GET", "POST", "OPTIONS"],
-    allowHeaders: ["Content-Type"],
-  }),
-);
+const app = new Hono<{ Bindings: Bindings }>();
 
 const jsonError = (
   code: number,
@@ -49,32 +30,49 @@ const ERROR_CODES = {
   VALIDATION_ERROR: 400002,
 } as const;
 
-const port = Number(process.env.PORT ?? 3000);
+const getServices = (env: Bindings) =>
+  createApiCoreServices({
+    DATABASE_URL: env.DATABASE_URL,
+    OPENAI_API_KEY: env.OPENAI_API_KEY,
+    OPENAI_BASE_URL: env.OPENAI_BASE_URL,
+    OPENAI_MODEL: env.OPENAI_MODEL,
+    UPSTASH_REDIS_REST_TOKEN: env.UPSTASH_REDIS_REST_TOKEN,
+    UPSTASH_REDIS_REST_URL: env.UPSTASH_REDIS_REST_URL,
+  });
 
-app.get("/", (c) => {
-  return c.json({
-    service: "how-do-you-say-api",
+app.use(
+  "*",
+  async (c, next) =>
+    cors({
+      origin: c.env.CORS_ALLOW_ORIGIN ?? "*",
+      allowMethods: ["GET", "POST", "OPTIONS"],
+      allowHeaders: ["Content-Type"],
+    })(c, next),
+);
+
+app.get("/", (c) =>
+  c.json({
+    service: "how-do-you-say-api-edge",
     status: "ok",
     message: "服务运行正常",
     endpoints: [
       "GET /api/pronunciations",
+      "GET /api/pronunciations/stream",
       "GET /api/hot-terms",
       "POST /api/hot-terms/event",
       "GET /healthz",
       "GET /readyz",
     ],
-  });
-});
+  }),
+);
 
-app.get("/healthz", (c) => {
-  return c.json({ status: "ok", message: "健康检查通过" });
-});
+app.get("/healthz", (c) => c.json({ status: "ok", message: "健康检查通过" }));
 
 app.get("/readyz", async (c) => {
   try {
-    await prisma.$queryRaw`SELECT 1`;
-    await ensureRedisConnected();
-    const redisPing = await redis.ping();
+    const services = getServices(c.env);
+    await services.repository.pingDatabase();
+    const redisPing = await services.hotTermsService.pingRedis();
 
     return c.json({
       status: "ok",
@@ -112,11 +110,12 @@ app.get("/api/pronunciations", async (c) => {
     );
   }
 
+  const services = getServices(c.env);
   const query = parsedQuery.data.q;
-  const results = await queryPronunciations(query);
+  const results = await services.repository.queryPronunciations(query);
 
   if (query.trim()) {
-    await recordHotTermEvent(query, "search");
+    await services.hotTermsService.recordHotTermEvent(query, "search");
   }
 
   return c.json({
@@ -145,8 +144,9 @@ app.get("/api/pronunciations/stream", async (c) => {
     );
   }
 
+  const services = getServices(c.env);
   const query = parsedQuery.data.q;
-  const existingEntry = await findPronunciationByExactTerm(query);
+  const existingEntry = await services.repository.findPronunciationByExactTerm(query);
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({
@@ -166,7 +166,7 @@ app.get("/api/pronunciations/stream", async (c) => {
         send("status", { step: "generating", query });
 
         let accumulatedText = "";
-        const generatedEntry = await generatePronunciationWithAI(query, {
+        const generatedEntry = await services.generatePronunciationWithAI(query, {
           onDelta(delta) {
             accumulatedText += delta;
             send("partial", { text: accumulatedText });
@@ -175,7 +175,7 @@ app.get("/api/pronunciations/stream", async (c) => {
 
         send("status", { step: "saving", query });
 
-        const savedEntry = await savePronunciation(generatedEntry);
+        const savedEntry = await services.repository.savePronunciation(generatedEntry);
         send("result", { entry: savedEntry, source: "ai" });
         send("saved", { term: savedEntry.term });
       } catch (error) {
@@ -213,9 +213,10 @@ app.get("/api/hot-terms", async (c) => {
     );
   }
 
+  const services = getServices(c.env);
   const { limit } = parsedQuery.data;
-  const results = await getHotTerms(limit);
-  await recordHotTermEvents(
+  const results = await services.hotTermsService.getHotTerms(limit);
+  await services.hotTermsService.recordHotTermEvents(
     results.map((item) => item.term),
     "expose",
   );
@@ -253,7 +254,11 @@ app.post("/api/hot-terms/event", async (c) => {
     );
   }
 
-  await recordHotTermEvent(parsedBody.data.term, parsedBody.data.eventType);
+  const services = getServices(c.env);
+  await services.hotTermsService.recordHotTermEvent(
+    parsedBody.data.term,
+    parsedBody.data.eventType,
+  );
 
   return c.json({
     ok: true,
@@ -261,12 +266,4 @@ app.post("/api/hot-terms/event", async (c) => {
   });
 });
 
-serve(
-  {
-    fetch: app.fetch,
-    port,
-  },
-  (info) => {
-    console.log(`服务已启动：http://localhost:${info.port}`);
-  },
-);
+export default app;
