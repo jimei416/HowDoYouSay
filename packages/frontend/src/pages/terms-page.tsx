@@ -1,5 +1,5 @@
 import { SearchCode, Sparkles } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { HotTermsList } from "@/components/hot-terms-list";
 import { PronunciationResultCard } from "@/components/pronunciation-result-card";
@@ -41,7 +41,6 @@ export const TermsPage = () => {
     useState<PronunciationStreamStatus>("generating");
   const [generationPreview, setGenerationPreview] = useState("");
   const [generationError, setGenerationError] = useState<string | null>(null);
-  const searchRecordedRef = useRef<string | null>(null);
 
   const activeQuery = useMemo(() => searchParams.get("q") ?? "", [searchParams]);
 
@@ -108,10 +107,6 @@ export const TermsPage = () => {
           });
         }
 
-        if (activeQuery.trim() && searchRecordedRef.current !== activeQuery.trim()) {
-          searchRecordedRef.current = activeQuery.trim();
-          void recordHotTermEvent(activeQuery.trim(), "search").catch(() => undefined);
-        }
       } catch (error) {
         if (!active) {
           return;

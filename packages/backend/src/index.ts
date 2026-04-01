@@ -3,7 +3,11 @@ import "dotenv/config";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { generatePronunciationWithAI } from "./lib/ai-pronunciation-service.js";
-import { getHotTerms, recordHotTermEvent } from "./lib/hot-terms-service.js";
+import {
+  getHotTerms,
+  recordHotTermEvent,
+  recordHotTermEvents,
+} from "./lib/hot-terms-service.js";
 import { prisma } from "./lib/prisma.js";
 import {
   findPronunciationByExactTerm,
@@ -108,6 +112,10 @@ app.get("/api/pronunciations", async (c) => {
   const query = parsedQuery.data.q;
   const results = await queryPronunciations(query);
 
+  if (query.trim()) {
+    await recordHotTermEvent(query, "search");
+  }
+
   return c.json({
     query,
     total: results.length,
@@ -204,6 +212,10 @@ app.get("/api/hot-terms", async (c) => {
 
   const { limit } = parsedQuery.data;
   const results = await getHotTerms(limit);
+  await recordHotTermEvents(
+    results.map((item) => item.term),
+    "expose",
+  );
 
   return c.json({
     total: results.length,

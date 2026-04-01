@@ -68,6 +68,30 @@ export const recordHotTermEvent = async (
   await redis.expire(todayKey, HOT_TERMS_KEY_TTL_SECONDS);
 };
 
+export const recordHotTermEvents = async (
+  terms: string[],
+  eventType: HotTermEventType,
+): Promise<void> => {
+  const normalizedTerms = [
+    ...new Set(terms.map((term) => term.trim().slice(0, 120)).filter(Boolean)),
+  ];
+  if (normalizedTerms.length === 0) {
+    return;
+  }
+
+  const weight = EVENT_WEIGHTS[eventType];
+  const todayKey = toRedisKey(getDateKeyByOffset(0));
+
+  await ensureRedisConnected();
+
+  const pipeline = redis.pipeline();
+  normalizedTerms.forEach((term) => {
+    pipeline.zincrby(todayKey, weight, term);
+  });
+  pipeline.expire(todayKey, HOT_TERMS_KEY_TTL_SECONDS);
+  await pipeline.exec();
+};
+
 export const getHotTerms = async (limit = 10): Promise<HotTermScore[]> => {
   const safeLimit = Number.isFinite(limit) ? Math.floor(limit) : 10;
   const normalizedLimit = Math.min(Math.max(safeLimit, 1), 50);

@@ -10,7 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getHotTerms, recordHotTermEvent } from "@/lib/api";
+import { getHotTerms } from "@/lib/api";
 import type { HotTermScore } from "@/lib/types";
 
 const features = [
@@ -50,10 +50,6 @@ export const HomePage = () => {
 
         setHotTerms(response.data);
         setHotTermsError(null);
-
-        response.data.forEach((item) => {
-          void recordHotTermEvent(item.term, "expose").catch(() => undefined);
-        });
       } catch (error) {
         if (!active) {
           return;
