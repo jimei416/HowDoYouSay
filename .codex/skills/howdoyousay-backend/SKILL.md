@@ -23,6 +23,8 @@ description: 维护 HowDoYouSay 后端服务。适用于在 packages/backend 下
 - Redis 访问保持在独立服务模块中，例如 `hot-terms-service.ts`
 - Prisma 访问优先放在 repository 或持久化辅助模块中，不直接塞入路由处理器
 - 保持 `/api/pronunciations/stream` 当前 SSE 输出格式稳定
+- 函数定义优先使用 `const` 形式，非必要不使用 `function` 声明
+- 接口返回值在不破坏既有调用逻辑的前提下，优先补充中文提示信息
 
 ## 常见任务
 
