@@ -66,6 +66,23 @@ app.get("/", (c) =>
   }),
 );
 
+const apiRootResponse = {
+  service: "how-do-you-say-api-edge",
+  status: "ok",
+  message: "API 服务运行正常",
+  endpoints: [
+    "GET /api/pronunciations",
+    "GET /api/pronunciations/stream",
+    "GET /api/hot-terms",
+    "POST /api/hot-terms/event",
+    "GET /healthz",
+    "GET /readyz",
+  ],
+} as const;
+
+app.get("/api", (c) => c.json(apiRootResponse));
+app.get("/api/", (c) => c.json(apiRootResponse));
+
 app.get("/healthz", (c) => c.json({ status: "ok", message: "健康检查通过" }));
 
 app.get("/readyz", async (c) => {

@@ -1,22 +1,40 @@
 # Web 结构说明
 
-## 定位
-
-`apps/web` 是部署到 Cloudflare Workers 的前端应用。
-
-它负责：
-
-- 构建 React 页面
-- 通过 Workers Assets 分发静态资源
-- 在 SPA 路由场景下回退到 `index.html`
-- 通过 Worker 运行时 `API_ORIGIN` 将 `/api` 代理到 `apps/api-edge`
+`apps/web` 是部署到 Cloudflare Workers 的前端应用，负责页面、静态资源和 `/api` 代理。
 
 ## 本地开发
-
-在仓库根目录执行：
 
 ```bash
 pnpm dev:web
 ```
 
-默认本地端口为 `5178`，开发环境会把 `/api`、`/healthz`、`/readyz` 代理到本地的 `apps/api-edge`。
+- 默认端口：`5178`
+- `pnpm dev:web` 启动的是 Vite，不读取 `apps/web/.dev.vars`
+- 本地 `/api`、`/healthz`、`/readyz` 代理目标由 [vite.config.ts](D:/Project/HowDoYouSay/apps/web/vite.config.ts) 配置，当前默认是 `http://127.0.0.1:8787`
+
+## Worker 运行时配置
+
+`apps/web/.dev.vars` 只给 `wrangler dev` 用：
+
+```env
+API_ORIGIN="http://127.0.0.1:8787"
+```
+
+线上配置写在 [apps/web/wrangler.toml](D:/Project/HowDoYouSay/apps/web/wrangler.toml)：
+
+```toml
+[assets]
+run_worker_first = true
+
+[vars]
+API_ORIGIN = "https://howdoyousay-api-edge.<your-subdomain>.workers.dev"
+
+[[services]]
+binding = "API_EDGE"
+service = "howdoyousay-api-edge"
+```
+
+- 浏览器始终请求相对路径 `/api/...`
+- 线上优先通过 `API_EDGE` 直连 `apps/api-edge`
+- `API_ORIGIN` 作为回退配置保留
+- 修改 `wrangler.toml` 后需要重新执行 `pnpm deploy:web`

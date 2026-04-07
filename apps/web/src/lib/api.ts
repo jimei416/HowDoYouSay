@@ -5,10 +5,8 @@ import type {
   PronunciationsResponse,
 } from "@/lib/types";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
-
 const requestJson = async <T>(path: string, init?: RequestInit): Promise<T> => {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(path, {
     ...init,
     headers: {
       "Content-Type": "application/json",
@@ -70,14 +68,11 @@ export const streamPronunciationGeneration = async (
   handlers: StreamPronunciationHandlers,
 ): Promise<void> => {
   const search = new URLSearchParams({ q: query.trim() });
-  const response = await fetch(
-    `${API_BASE_URL}/api/pronunciations/stream?${search.toString()}`,
-    {
-      headers: {
-        Accept: "text/event-stream",
-      },
+  const response = await fetch(`/api/pronunciations/stream?${search.toString()}`, {
+    headers: {
+      Accept: "text/event-stream",
     },
-  );
+  });
 
   if (!response.ok) {
     let message = `请求失败，状态码：${response.status}`;

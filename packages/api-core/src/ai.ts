@@ -17,10 +17,14 @@ type GeneratePronunciationOptions = {
   onDelta?: (delta: string) => Promise<void> | void;
 };
 
-const toClient = (env: Pick<ApiCoreEnv, "OPENAI_API_KEY" | "OPENAI_BASE_URL">) =>
+const toClient = (
+  env: Pick<ApiCoreEnv, "OPENAI_API_KEY" | "OPENAI_BASE_URL">,
+) =>
   new OpenAI({
     apiKey: env.OPENAI_API_KEY,
-    ...(env.OPENAI_BASE_URL?.trim() ? { baseURL: env.OPENAI_BASE_URL.trim() } : {}),
+    ...(env.OPENAI_BASE_URL?.trim()
+      ? { baseURL: env.OPENAI_BASE_URL.trim() }
+      : {}),
   });
 
 const normalizeGeneratedEntry = (
@@ -76,11 +80,14 @@ export const generatePronunciationWithAI = async (
 
   const client = toClient(env);
   const stream = await client.responses.create({
-    model: env.OPENAI_MODEL ?? "gpt-5.4-mini",
+    model: env.OPENAI_MODEL ?? "gpt-5.4",
     stream: true,
     temperature: 0.3,
     text: {
-      format: zodTextFormat(generatedPronunciationSchema, "pronunciation_entry"),
+      format: zodTextFormat(
+        generatedPronunciationSchema,
+        "pronunciation_entry",
+      ),
     },
     instructions: [
       "你是一个技术词发音助手，负责生成结构化的发音词条数据。",
