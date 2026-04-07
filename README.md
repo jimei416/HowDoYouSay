@@ -83,6 +83,33 @@ Web 运行时配置写在 [apps/web/wrangler.toml](D:/Project/HowDoYouSay/apps/w
 
 修改 `apps/web/wrangler.toml` 后，需要重新执行 `pnpm deploy:web`。
 
+## GitHub Actions 自动发版
+
+仓库已包含工作流文件 [`.github/workflows/deploy.yml`](D:/Project/HowDoYouSay/.github/workflows/deploy.yml)。
+
+- 触发方式：`push` 到 `main` 分支，或在 GitHub Actions 页面手动执行 `Run workflow`
+- 发布顺序：先部署 `apps/api-edge`，成功后再部署 `apps/web`
+- 并发策略：同一分支重复触发时，会自动取消仍在执行中的旧部署任务
+
+### GitHub 仓库 Secrets
+
+在 GitHub 仓库中进入 `Settings -> Secrets and variables -> Actions -> Repository secrets`，新增以下两个 Secret：
+
+- `CLOUDFLARE_API_TOKEN`：用于 GitHub Actions 调用 `wrangler deploy`
+- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 账户 ID
+
+### Cloudflare Worker Secrets
+
+GitHub Actions 只负责触发部署。API Worker 运行时依赖的敏感配置仍然保存在 Cloudflare Worker 自己的 Secret 中，不放在 GitHub Actions Secrets 里：
+
+- `DATABASE_URL`
+- `UPSTASH_REDIS_REST_URL`
+- `UPSTASH_REDIS_REST_TOKEN`
+- `OPENAI_API_KEY`
+- `OPENAI_BASE_URL`
+
+这些值需要先在 `apps/api-edge` 对应的 Worker 上配置完成，再触发自动发版。
+
 ## 常用命令
 
 ```bash
