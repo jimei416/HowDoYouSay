@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 import { z } from "zod";
-import type { ApiCoreEnv, PronunciationEntry } from "./types.js";
+import type { AiProvider, ApiCoreEnv, PronunciationEntry } from "./types.js";
 
 const generatedPronunciationSchema = z.object({
   term: z.string().trim().min(1).max(120),
@@ -17,53 +17,70 @@ type GeneratePronunciationOptions = {
   onDelta?: (delta: string) => Promise<void> | void;
 };
 
-type ResolvedAiConfig = {
-  provider: string;
-  apiKey?: string;
-  baseURL?: string;
-  model: string;
+type AiProviderConfig = {
+  label: string;
+  defaultModel: string;
+  defaultBaseURL?: string;
+  protocol: "responses" | "chat.completions";
 };
 
-const DEFAULT_OPENAI_MODEL = "gpt-5.4";
-const DEFAULT_NVIDIA_MODEL = "moonshotai/kimi-k2-instruct";
-const DEFAULT_GENERIC_MODEL = "gpt-4o-mini";
+type ResolvedAiConfig = {
+  provider: AiProvider;
+  apiKey: string;
+  baseURL?: string;
+  model: string;
+  protocol: AiProviderConfig["protocol"];
+};
+
+const AI_PROVIDER_CONFIGS: Record<AiProvider, AiProviderConfig> = {
+  openai: {
+    label: "OpenAI",
+    defaultModel: "gpt-5.4",
+    protocol: "responses",
+  },
+  zhipu: {
+    label: "智谱",
+    defaultModel: "glm-4.7-flash",
+    defaultBaseURL: "https://open.bigmodel.cn/api/paas/v4",
+    protocol: "chat.completions",
+  },
+  nvidia: {
+    label: "NVIDIA",
+    defaultModel: "moonshotai/kimi-k2-instruct",
+    defaultBaseURL: "https://integrate.api.nvidia.com/v1",
+    protocol: "chat.completions",
+  },
+};
 
 const trimToUndefined = (value?: string) => {
   const trimmed = value?.trim();
   return trimmed ? trimmed : undefined;
 };
 
-const resolveAiConfig = (
-  env: Pick<
-    ApiCoreEnv,
-    | "AI_PROVIDER"
-    | "AI_API_KEY"
-    | "AI_BASE_URL"
-    | "AI_MODEL"
-    | "OPENAI_API_KEY"
-    | "OPENAI_BASE_URL"
-    | "OPENAI_MODEL"
-  >,
-): ResolvedAiConfig => {
-  const provider = trimToUndefined(env.AI_PROVIDER)?.toLowerCase() ?? "openai";
-  const apiKey = trimToUndefined(env.AI_API_KEY) ?? trimToUndefined(env.OPENAI_API_KEY);
-  const baseURL =
-    trimToUndefined(env.AI_BASE_URL) ?? trimToUndefined(env.OPENAI_BASE_URL);
+const isAiProvider = (value: string): value is AiProvider => value in AI_PROVIDER_CONFIGS;
 
-  const model =
-    trimToUndefined(env.AI_MODEL) ??
-    trimToUndefined(env.OPENAI_MODEL) ??
-    (provider === "nvidia"
-      ? DEFAULT_NVIDIA_MODEL
-      : provider === "openai"
-        ? DEFAULT_OPENAI_MODEL
-        : DEFAULT_GENERIC_MODEL);
+const resolveAiConfig = (
+  env: Pick<ApiCoreEnv, "AI_PROVIDER" | "AI_API_KEY" | "AI_BASE_URL" | "AI_MODEL">,
+): ResolvedAiConfig => {
+  const rawProvider = trimToUndefined(env.AI_PROVIDER) ?? "zhipu";
+  if (!isAiProvider(rawProvider)) {
+    throw new Error(
+      `不支持的 AI_PROVIDER：${rawProvider}。当前仅支持 openai、zhipu、nvidia。`,
+    );
+  }
+
+  const providerConfig = AI_PROVIDER_CONFIGS[rawProvider];
+  const apiKey = trimToUndefined(env.AI_API_KEY);
+  if (!apiKey) {
+    throw new Error(`缺少 AI_API_KEY，暂时无法调用${providerConfig.label}生成发音数据`);
+  }
 
   return {
-    provider,
+    provider: rawProvider,
     apiKey,
-    baseURL,
-    model,
+    baseURL: trimToUndefined(env.AI_BASE_URL) ?? providerConfig.defaultBaseURL,
+    model: trimToUndefined(env.AI_MODEL) ?? providerConfig.defaultModel,
+    protocol: providerConfig.protocol,
   };
 };
 
@@ -228,16 +245,7 @@ const generateWithChatCompletionsApi = async (
 };
 
 export const generatePronunciationWithAI = async (
-  env: Pick<
-    ApiCoreEnv,
-    | "AI_PROVIDER"
-    | "AI_API_KEY"
-    | "AI_BASE_URL"
-    | "AI_MODEL"
-    | "OPENAI_API_KEY"
-    | "OPENAI_BASE_URL"
-    | "OPENAI_MODEL"
-  >,
+  env: Pick<ApiCoreEnv, "AI_PROVIDER" | "AI_API_KEY" | "AI_BASE_URL" | "AI_MODEL">,
   query: string,
   options: GeneratePronunciationOptions = {},
 ): Promise<PronunciationEntry> => {
@@ -247,13 +255,9 @@ export const generatePronunciationWithAI = async (
   }
 
   const config = resolveAiConfig(env);
-  if (!config.apiKey) {
-    throw new Error("缺少 AI_API_KEY 或 OPENAI_API_KEY，暂时无法自动生成发音数据");
-  }
-
   const client = toClient(config);
 
-  if (config.provider === "openai") {
+  if (config.protocol === "responses") {
     return generateWithResponsesApi(client, config.model, normalizedQuery, options);
   }
 

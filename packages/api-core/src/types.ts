@@ -70,15 +70,14 @@ export type JsonError = {
   details?: unknown;
 };
 
+export type AiProvider = "openai" | "zhipu" | "nvidia";
+
 export type ApiCoreEnv = {
   DATABASE_URL: string;
-  AI_PROVIDER?: string;
+  AI_PROVIDER?: AiProvider;
   AI_API_KEY?: string;
   AI_MODEL?: string;
   AI_BASE_URL?: string;
-  OPENAI_API_KEY?: string;
-  OPENAI_MODEL?: string;
-  OPENAI_BASE_URL?: string;
   UPSTASH_REDIS_REST_URL: string;
   UPSTASH_REDIS_REST_TOKEN: string;
 };

@@ -1,4 +1,4 @@
-﻿import { Languages } from "lucide-react";
+import { Languages } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
@@ -9,29 +9,29 @@ const links = [
 
 export const SiteHeader = () => {
   return (
-    <header className="rounded-3xl border border-white/60 bg-white/70 px-4 py-3 shadow-soft backdrop-blur sm:px-6">
+    <header className="border-b border-slate-200/80 pb-5 pt-2">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <NavLink to="/" className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-amber-500/20">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900 text-white">
             <Languages className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.3em] text-muted-foreground">
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-slate-400">
               HowDoYouSay
             </p>
-            <p className="text-lg font-semibold">技术词发音查询</p>
+            <p className="text-lg font-semibold text-slate-900">技术词发音查询</p>
           </div>
         </NavLink>
 
-        <nav className="flex items-center gap-2 rounded-full border border-border/70 bg-background/80 p-1">
+        <nav className="flex items-center gap-2 rounded-full border border-slate-200 bg-white p-1">
           {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
                 cn(
-                  "rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors",
-                  isActive && "bg-primary text-primary-foreground",
+                  "rounded-full px-4 py-2 text-sm font-medium text-slate-500 transition-colors",
+                  isActive && "bg-slate-900 text-white",
                 )
               }
             >

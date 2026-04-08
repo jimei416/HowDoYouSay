@@ -34,8 +34,9 @@ export const SearchForm = ({
           value={value}
           onChange={(event) => onValueChange(event.target.value)}
           placeholder={placeholder}
+          className="h-12 rounded-2xl border-border/80 bg-white"
         />
-        <Button size="lg" className="rounded-2xl" disabled={busy}>
+        <Button size="lg" className="h-12 rounded-2xl px-6" disabled={busy}>
           <Search className="mr-2 h-4 w-4" />
           {busy ? "搜索中..." : buttonLabel}
         </Button>

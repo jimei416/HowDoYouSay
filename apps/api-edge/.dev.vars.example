@@ -7,7 +7,13 @@ AI_BASE_URL="https://open.bigmodel.cn/api/paas/v4"
 AI_MODEL="glm-4.7-flash"
 CORS_ALLOW_ORIGIN="http://localhost:5178"
 
-# NVIDIA Kimi K2 示例
+# OpenAI 示例
+# AI_PROVIDER="openai"
+# AI_API_KEY=""
+# AI_BASE_URL="https://api.openai.com/v1"
+# AI_MODEL="gpt-5.4"
+
+# NVIDIA 示例
 # AI_PROVIDER="nvidia"
 # AI_API_KEY="nvapi-..."
 # AI_BASE_URL="https://integrate.api.nvidia.com/v1"

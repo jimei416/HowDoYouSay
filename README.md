@@ -82,13 +82,11 @@ Web 运行时配置写在 [apps/web/wrangler.toml](D:/Project/HowDoYouSay/apps/w
 
 修改 `apps/web/wrangler.toml` 后，需要重新执行 `pnpm deploy:web`。
 
-`apps/api-edge` 当前默认使用智谱 `glm-4.7-flash`，非敏感变量可写在 [apps/api-edge/wrangler.toml](D:/Project/HowDoYouSay/apps/api-edge/wrangler.toml)：
+`apps/api-edge` 当前默认使用 NVIDIA `moonshotai/kimi-k2-instruct`，非敏感变量可写在 [apps/api-edge/wrangler.toml](D:/Project/HowDoYouSay/apps/api-edge/wrangler.toml)：
 
 - `AI_PROVIDER`
 - `AI_BASE_URL`
 - `AI_MODEL`
-
-如需兼容历史配置，也可继续使用 `OPENAI_API_KEY`、`OPENAI_BASE_URL`、`OPENAI_MODEL`，但新接入优先推荐 `AI_*` 命名。
 
 ## GitHub Actions 自动发版
 
@@ -112,8 +110,7 @@ GitHub Actions 只负责触发部署。API Worker 运行时依赖的敏感配置
 - `DATABASE_URL`
 - `UPSTASH_REDIS_REST_URL`
 - `UPSTASH_REDIS_REST_TOKEN`
-- `OPENAI_API_KEY`
-- `OPENAI_BASE_URL`
+- `AI_API_KEY`
 
 这些值需要先在 `apps/api-edge` 对应的 Worker 上配置完成，再触发自动发版。
 

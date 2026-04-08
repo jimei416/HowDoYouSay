@@ -30,3 +30,12 @@ DIRECT_URL="postgresql://<neon_user>:<neon_password>@<neon_host>/<database>?sslm
 ```bash
 pnpm approve-builds
 ```
+
+## AI 环境变量
+
+AI 相关配置统一由接入层传入，核心约定如下：
+
+- `AI_PROVIDER`：仅支持 `openai`、`zhipu`、`nvidia`
+- `AI_API_KEY`：服务商 API Key
+- `AI_BASE_URL`：兼容 OpenAI 协议的基础地址
+- `AI_MODEL`：模型名称
