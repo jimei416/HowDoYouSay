@@ -32,6 +32,10 @@ const ERROR_CODES = {
 
 const getServices = (env: Bindings) =>
   createApiCoreServices({
+    AI_PROVIDER: env.AI_PROVIDER,
+    AI_API_KEY: env.AI_API_KEY,
+    AI_BASE_URL: env.AI_BASE_URL,
+    AI_MODEL: env.AI_MODEL,
     DATABASE_URL: env.DATABASE_URL,
     OPENAI_API_KEY: env.OPENAI_API_KEY,
     OPENAI_BASE_URL: env.OPENAI_BASE_URL,

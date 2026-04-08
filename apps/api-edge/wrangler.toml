@@ -3,5 +3,7 @@ main = "src/index.ts"
 compatibility_date = "2025-03-01"
 
 [vars]
-OPENAI_MODEL = "gpt-5.4"
+AI_PROVIDER = "nvidia"
+AI_BASE_URL = "https://integrate.api.nvidia.com/v1"
+AI_MODEL = "moonshotai/kimi-k2-instruct"
 CORS_ALLOW_ORIGIN = "*"

@@ -65,8 +65,7 @@ pnpm deploy:api-edge
 pnpm -C apps/api-edge exec wrangler secret put DATABASE_URL
 pnpm -C apps/api-edge exec wrangler secret put UPSTASH_REDIS_REST_URL
 pnpm -C apps/api-edge exec wrangler secret put UPSTASH_REDIS_REST_TOKEN
-pnpm -C apps/api-edge exec wrangler secret put OPENAI_API_KEY
-pnpm -C apps/api-edge exec wrangler secret put OPENAI_BASE_URL
+pnpm -C apps/api-edge exec wrangler secret put AI_API_KEY
 ```
 
 再部署 Web：
@@ -82,6 +81,14 @@ Web 运行时配置写在 [apps/web/wrangler.toml](D:/Project/HowDoYouSay/apps/w
 - `API_ORIGIN`：回退上游地址
 
 修改 `apps/web/wrangler.toml` 后，需要重新执行 `pnpm deploy:web`。
+
+`apps/api-edge` 当前默认使用智谱 `glm-4.7-flash`，非敏感变量可写在 [apps/api-edge/wrangler.toml](D:/Project/HowDoYouSay/apps/api-edge/wrangler.toml)：
+
+- `AI_PROVIDER`
+- `AI_BASE_URL`
+- `AI_MODEL`
+
+如需兼容历史配置，也可继续使用 `OPENAI_API_KEY`、`OPENAI_BASE_URL`、`OPENAI_MODEL`，但新接入优先推荐 `AI_*` 命名。
 
 ## GitHub Actions 自动发版
 
