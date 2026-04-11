@@ -1,6 +1,6 @@
 import { SearchCode, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { HotTermsList } from "@/components/hot-terms-list";
 import { PronunciationResultCard } from "@/components/pronunciation-result-card";
 import { PageSeo } from "@/components/seo/page-seo";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   getHotTerms,
+  getPronunciationByTerm,
   getPronunciations,
   recordHotTermEvent,
   streamPronunciationGeneration,
@@ -23,9 +24,11 @@ const generationStatusText: Record<PronunciationStreamStatus, string> = {
 };
 
 export const TermsPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialQuery = searchParams.get("q") ?? "";
-  const [queryInput, setQueryInput] = useState(initialQuery);
+  const navigate = useNavigate();
+  const { term: routeTerm } = useParams();
+  const [searchParams] = useSearchParams();
+  const legacyQuery = searchParams.get("q") ?? "";
+  const [queryInput, setQueryInput] = useState(routeTerm ?? legacyQuery);
   const [items, setItems] = useState<PronunciationEntry[]>([]);
   const [hotTerms, setHotTerms] = useState<HotTermScore[]>([]);
   const [loadingResults, setLoadingResults] = useState(true);
@@ -40,8 +43,9 @@ export const TermsPage = () => {
   const [generationError, setGenerationError] = useState<string | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
 
-  const activeQuery = useMemo(() => searchParams.get("q") ?? "", [searchParams]);
+  const activeQuery = useMemo(() => routeTerm ?? legacyQuery, [legacyQuery, routeTerm]);
   const normalizedQuery = activeQuery.trim();
+  const canonicalPath = normalizedQuery ? `/terms/${encodeURIComponent(normalizedQuery)}` : "/terms";
 
   useEffect(() => {
     setQueryInput(activeQuery);
@@ -60,6 +64,20 @@ export const TermsPage = () => {
 
     void (async () => {
       try {
+        if (routeTerm) {
+          const response = await getPronunciationByTerm(routeTerm);
+          if (!active) {
+            return;
+          }
+
+          if (response.data) {
+            setItems([response.data]);
+            setExpandedTerm(response.data.term);
+            setLoadingResults(false);
+            return;
+          }
+        }
+
         const response = await getPronunciations(activeQuery);
         if (!active) {
           return;
@@ -97,6 +115,7 @@ export const TermsPage = () => {
                   break;
                 case "saved":
                   setIsGenerating(false);
+                  navigate(`/terms/${encodeURIComponent(event.data.term)}`, { replace: true });
                   break;
                 case "error":
                   setGenerationError(event.data.message);
@@ -125,7 +144,7 @@ export const TermsPage = () => {
     return () => {
       active = false;
     };
-  }, [activeQuery, normalizedQuery]);
+  }, [activeQuery, navigate, normalizedQuery, routeTerm]);
 
   useEffect(() => {
     let active = true;
@@ -166,14 +185,8 @@ export const TermsPage = () => {
       return;
     }
 
-    if (!normalized) {
-      setSearchError(null);
-      setSearchParams({});
-      return;
-    }
-
     setSearchError(null);
-    setSearchParams({ q: normalized });
+    navigate(normalized ? `/terms/${encodeURIComponent(normalized)}` : "/terms");
   };
 
   const handleToggleDetails = (term: string) => {
@@ -199,7 +212,7 @@ export const TermsPage = () => {
     ? `${normalizedQuery} 发音查询 | HowDoYouSay`
     : "技术词词库与发音结果 | HowDoYouSay";
   const pageDescription = normalizedQuery
-    ? `查看 ${normalizedQuery} 的 IPA、中文近似读音、发音拆解、播放方式与相关备注。`
+    ? `查看 ${normalizedQuery} 的 IPA、中文近似读音、词义解释、发音拆解、播放方式与相关备注。`
     : "浏览 HowDoYouSay 当前收录的技术术语发音结果，支持热词探索与 AI 自动补全。";
 
   return (
@@ -207,7 +220,7 @@ export const TermsPage = () => {
       <PageSeo
         title={pageTitle}
         description={pageDescription}
-        path={normalizedQuery ? `/terms?q=${encodeURIComponent(normalizedQuery)}` : "/terms"}
+        path={canonicalPath}
         keywords={[
           "技术词发音查询",
           "IPA 发音",

@@ -59,7 +59,7 @@ export const HomePage = () => {
     }
 
     setSearchError(null);
-    navigate(`/terms${normalized ? `?q=${encodeURIComponent(normalized)}` : ""}`);
+    navigate(normalized ? `/terms/${encodeURIComponent(normalized)}` : "/terms");
   };
 
   return (

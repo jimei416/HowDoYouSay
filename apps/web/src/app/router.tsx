@@ -18,6 +18,10 @@ export const router = createBrowserRouter([
         element: <TermsPage />,
       },
       {
+        path: "terms/:term",
+        element: <TermsPage />,
+      },
+      {
         path: "*",
         element: <NotFoundPage />,
       },

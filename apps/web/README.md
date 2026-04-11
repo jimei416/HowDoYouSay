@@ -44,8 +44,8 @@ service = "howdoyousay-api-edge"
 - 首页与词条页会在客户端更新页面级 `title`、`description`、`canonical`、Open Graph 与 JSON-LD 结构化数据
 - 静态搜索引擎文件放在 `apps/web/public/`：
   - `robots.txt`
-  - `sitemap.xml`
   - `og-cover.svg`
+- `sitemap.xml` 由 `src/worker.ts` 在运行时动态生成，会自动包含首页、词条列表页和 `/terms/:term` 词条详情页
 - 如果后续变更正式域名，需要同步更新上述静态文件和前端 SEO 配置中的域名常量
 
 ## 查询交互约束

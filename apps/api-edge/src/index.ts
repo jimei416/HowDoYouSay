@@ -145,6 +145,35 @@ app.get("/api/pronunciations", async (c) => {
   });
 });
 
+app.get("/api/pronunciations/item", async (c) => {
+  const parsedQuery = pronunciationGenerationQuerySchema.safeParse({
+    q: c.req.query("q"),
+  });
+
+  if (!parsedQuery.success) {
+    return c.json(
+      jsonError(
+        ERROR_CODES.VALIDATION_ERROR,
+        formatZodIssues(parsedQuery.error.issues),
+        {
+          issues: formatZodIssueDetails(parsedQuery.error.issues),
+        },
+      ),
+      400,
+    );
+  }
+
+  const services = getServices(c.env);
+  const term = parsedQuery.data.q;
+  const result = await services.repository.findPronunciationByExactTerm(term);
+
+  return c.json({
+    term,
+    data: result,
+    message: result ? "词条获取成功" : "词条不存在",
+  });
+});
+
 app.get("/api/pronunciations/stream", async (c) => {
   const parsedQuery = pronunciationGenerationQuerySchema.safeParse({
     q: c.req.query("q"),

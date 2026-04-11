@@ -1,6 +1,7 @@
 import type {
   HotTermEventType,
   HotTermsResponse,
+  PronunciationLookupResponse,
   PronunciationStreamEvent,
   PronunciationsResponse,
 } from "@/lib/types";
@@ -45,6 +46,13 @@ export const getPronunciations = (
     ? `/api/pronunciations?${search.toString()}`
     : "/api/pronunciations";
   return requestJson<PronunciationsResponse>(path);
+};
+
+export const getPronunciationByTerm = (
+  term: string,
+): Promise<PronunciationLookupResponse> => {
+  const search = new URLSearchParams({ q: term.trim() });
+  return requestJson<PronunciationLookupResponse>(`/api/pronunciations/item?${search.toString()}`);
 };
 
 export const getHotTerms = (limit = 10): Promise<HotTermsResponse> =>

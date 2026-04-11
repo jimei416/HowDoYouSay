@@ -1,5 +1,6 @@
 export type {
   HotTermEventType,
+  PronunciationLookupResponse,
   HotTermScore,
   HotTermsResponse,
   PronunciationEntry,

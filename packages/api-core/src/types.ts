@@ -18,6 +18,12 @@ export type PronunciationsResponse = {
   message: string;
 };
 
+export type PronunciationLookupResponse = {
+  term: string;
+  data: PronunciationEntry | null;
+  message: string;
+};
+
 export type PronunciationStreamStatus = "generating" | "saving";
 
 export type PronunciationStreamEvent =
