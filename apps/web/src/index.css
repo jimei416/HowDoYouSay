@@ -1,24 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 45 20% 97%;
-    --foreground: 222 20% 13%;
+    --background: 160 35% 97%;
+    --foreground: 215 32% 16%;
     --card: 0 0% 100%;
-    --card-foreground: 222 20% 13%;
-    --primary: 217 19% 18%;
+    --card-foreground: 215 32% 16%;
+    --primary: 165 65% 38%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 40 20% 94%;
-    --secondary-foreground: 222 20% 13%;
-    --muted: 36 18% 93%;
-    --muted-foreground: 215 10% 41%;
-    --accent: 42 25% 90%;
-    --accent-foreground: 222 20% 13%;
-    --border: 34 15% 84%;
-    --input: 34 15% 84%;
-    --ring: 217 19% 18%;
+    --secondary: 160 24% 93%;
+    --secondary-foreground: 215 32% 18%;
+    --muted: 165 18% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 168 58% 90%;
+    --accent-foreground: 165 65% 26%;
+    --border: 165 22% 84%;
+    --input: 165 22% 84%;
+    --ring: 165 65% 38%;
     --radius: 1.5rem;
   }
 
@@ -26,20 +28,50 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background-image:
-      radial-gradient(circle at top left, rgba(196, 181, 253, 0.02), transparent 20%),
-      linear-gradient(180deg, rgba(249, 248, 244, 1), rgba(245, 243, 238, 1));
+    font-family: "Space Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at top center, rgba(45, 212, 191, 0.2), transparent 34%),
+      radial-gradient(circle at left center, rgba(125, 211, 252, 0.14), transparent 28%),
+      linear-gradient(180deg, rgba(246, 253, 251, 1), rgba(239, 248, 245, 1));
     min-height: 100vh;
   }
 
+  a {
+    @apply transition-colors;
+  }
+
   ::selection {
-    background: rgba(24, 24, 27, 0.12);
+    background: rgba(45, 212, 191, 0.24);
+    color: #082f2a;
   }
 
   #root {
     min-height: 100vh;
+  }
+}
+
+@layer components {
+  .tech-grid {
+    background-image:
+      linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .panel-glow {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.7),
+      0 24px 70px -34px rgba(20, 83, 45, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .mono {
+    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   }
 }

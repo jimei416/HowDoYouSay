@@ -1,10 +1,14 @@
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { HotTermsList } from "@/components/hot-terms-list";
+import { PageSeo } from "@/components/seo/page-seo";
 import { SearchForm } from "@/components/search-form";
-import { Card, CardContent } from "@/components/ui/card";
 import { getHotTerms } from "@/lib/api";
+import { buildHomeStructuredData } from "@/lib/seo";
 import type { HotTermScore } from "@/lib/types";
+
+const sampleTerms = ["TypeScript", "Kubernetes", "Redis", "PostgreSQL"];
 
 export const HomePage = () => {
   const navigate = useNavigate();
@@ -49,72 +53,96 @@ export const HomePage = () => {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_20rem]">
-      <div className="grid gap-6">
-        <section className="rounded-[2rem] border border-slate-200 bg-white px-6 py-8 shadow-none sm:px-8 sm:py-10">
-          <div className="max-w-3xl space-y-6">
-            <div className="space-y-3">
-              <p className="text-xs font-medium uppercase tracking-[0.3em] text-slate-400">
-                HowDoYouSay
-              </p>
-              <h1 className="text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-                技术词发音查询，
-                <br />
-                只保留最重要的信息。
-              </h1>
-              <p className="max-w-2xl text-base leading-7 text-slate-600">
-                输入词条后直接查看 IPA、中文近似读音、发音拆解与热度趋势。未命中的词条会自动触发 AI 补全。
-              </p>
-            </div>
-
-            <SearchForm
-              value={query}
-              onValueChange={setQuery}
-              onSubmit={() => submitSearch()}
-              buttonLabel="开始查询"
-              placeholder="例如：TypeScript / Kubernetes / Redis"
-            />
-          </div>
-        </section>
-
-        <Card className="border-slate-200/80 bg-[#f4f1ea] shadow-none">
-          <CardContent className="grid gap-5 p-6 md:grid-cols-3">
-            <div className="space-y-2">
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-400">搜索</p>
-              <p className="text-lg font-semibold text-slate-900">直接查词</p>
-              <p className="text-sm leading-6 text-slate-600">
-                词条页支持精确查询，也可以查看全部收录结果。
-              </p>
-            </div>
-            <div className="space-y-2">
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-400">详情</p>
-              <p className="text-lg font-semibold text-slate-900">重点信息优先</p>
-              <p className="text-sm leading-6 text-slate-600">
-                保留 IPA、中文近似读音、拆解和备注，不再堆叠说明模块。
-              </p>
-            </div>
-            <div className="space-y-2">
-              <p className="text-xs uppercase tracking-[0.24em] text-slate-400">热榜</p>
-              <p className="text-lg font-semibold text-slate-900">高频词更快进入</p>
-              <p className="text-sm leading-6 text-slate-600">
-                首页即可看到近期更常被搜索和播放的词条。
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <HotTermsList
-        items={hotTerms}
-        loading={loadingHotTerms}
-        error={hotTermsError}
-        onPick={(term) => {
-          setQuery(term);
-          submitSearch(term);
-        }}
-        title="今日热榜"
-        description="从近期用户行为中聚合出的高频词。"
+    <>
+      <PageSeo
+        title="HowDoYouSay | 技术词发音查询与 IPA 检索"
+        description="HowDoYouSay 为技术术语提供 IPA、中文近似读音、发音拆解、热门词与 AI 自动补全，帮助开发者更快读准专业词汇。"
+        path="/"
+        keywords={[
+          "技术词发音",
+          "IPA 查询",
+          "技术术语读音",
+          "英文术语发音",
+          "HowDoYouSay",
+        ]}
+        structuredData={buildHomeStructuredData()}
       />
-    </div>
+
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="grid gap-6">
+          <section className="overflow-hidden rounded-[2rem] border border-white/80 bg-white/78 panel-glow">
+            <div className="px-6 py-8 sm:px-8 sm:py-10">
+              <div className="max-w-4xl space-y-7">
+                <div className="space-y-4">
+                  <p className="mono text-xs uppercase tracking-[0.34em] text-emerald-700/80">
+                    engineer-first pronunciation index
+                  </p>
+                  <h1 className="max-w-4xl text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl xl:text-6xl">
+                    遇到不会读的技术词时，
+                    <span className="block text-emerald-700">来这里直接查发音</span>
+                  </h1>
+                  <p className="max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
+                    输入技术名词，直接查看 IPA、中文近似读音、拆解节奏与热门趋势。没有收录的词条也能通过
+                    AI 流式补全快速获得可读结果。
+                  </p>
+                </div>
+
+                <SearchForm
+                  value={query}
+                  onValueChange={setQuery}
+                  onSubmit={() => submitSearch()}
+                  buttonLabel="开始查询"
+                  placeholder="例如：TypeScript / Kubernetes / Redis"
+                />
+
+                <div className="flex flex-wrap gap-2">
+                  {sampleTerms.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      onClick={() => submitSearch(term)}
+                      className="mono rounded-full border border-emerald-100 bg-white px-3 py-2 text-xs text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
+                    >
+                      {term}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-emerald-100 pt-2 text-sm text-slate-600">
+                  <span>直接查词，不绕路。</span>
+                  <span>保留 IPA、中文近似读音和拆解。</span>
+                  <span>未收录时支持 AI 自动补全。</span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 text-sm">
+                  <a
+                    href="/terms"
+                    className="inline-flex items-center gap-2 font-medium text-emerald-700 transition-colors hover:text-emerald-800"
+                  >
+                    浏览全部词条
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                  <span className="mono text-xs uppercase tracking-[0.22em] text-slate-400">
+                    minimal / searchable / fast
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <HotTermsList
+          items={hotTerms}
+          loading={loadingHotTerms}
+          error={hotTermsError}
+          onPick={(term) => {
+            setQuery(term);
+            submitSearch(term);
+          }}
+          title="今日热榜"
+          description="从近期用户行为中聚合出的高频技术词。"
+        />
+      </div>
+    </>
   );
 };

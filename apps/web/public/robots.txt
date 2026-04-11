@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://howdoyousay.com/sitemap.xml

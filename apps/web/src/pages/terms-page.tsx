@@ -3,15 +3,17 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { HotTermsList } from "@/components/hot-terms-list";
 import { PronunciationResultCard } from "@/components/pronunciation-result-card";
+import { PageSeo } from "@/components/seo/page-seo";
 import { SearchForm } from "@/components/search-form";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   getHotTerms,
   getPronunciations,
   recordHotTermEvent,
   streamPronunciationGeneration,
 } from "@/lib/api";
+import { buildTermsStructuredData } from "@/lib/seo";
 import type { HotTermScore, PronunciationEntry, PronunciationStreamStatus } from "@/lib/types";
 
 const generationStatusText: Record<PronunciationStreamStatus, string> = {
@@ -37,6 +39,7 @@ export const TermsPage = () => {
   const [generationError, setGenerationError] = useState<string | null>(null);
 
   const activeQuery = useMemo(() => searchParams.get("q") ?? "", [searchParams]);
+  const normalizedQuery = activeQuery.trim();
 
   useEffect(() => {
     setQueryInput(activeQuery);
@@ -59,7 +62,7 @@ export const TermsPage = () => {
           return;
         }
 
-        if (response.data.length > 0 || !activeQuery.trim()) {
+        if (response.data.length > 0 || !normalizedQuery) {
           setItems(response.data);
           setExpandedTerm(response.data[0]?.term ?? null);
         } else {
@@ -119,7 +122,7 @@ export const TermsPage = () => {
     return () => {
       active = false;
     };
-  }, [activeQuery]);
+  }, [activeQuery, normalizedQuery]);
 
   useEffect(() => {
     let active = true;
@@ -181,138 +184,197 @@ export const TermsPage = () => {
     window.speechSynthesis.speak(utterance);
   };
 
+  const pageTitle = normalizedQuery
+    ? `${normalizedQuery} 发音查询 | HowDoYouSay`
+    : "技术词词库与发音结果 | HowDoYouSay";
+  const pageDescription = normalizedQuery
+    ? `查看 ${normalizedQuery} 的 IPA、中文近似读音、发音拆解、播放方式与相关备注。`
+    : "浏览 HowDoYouSay 当前收录的技术术语发音结果，支持热词探索与 AI 自动补全。";
+
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="grid gap-6">
-        <Card className="border-slate-200 bg-white shadow-none">
-          <CardHeader className="gap-5">
-            <div className="space-y-2">
-              <CardTitle className="text-3xl tracking-tight text-slate-900">
-                词条详情
-              </CardTitle>
-              <CardDescription className="max-w-2xl leading-7">
-                查询结果优先展示发音本身。未收录词条会自动触发 AI 生成，并在完成后写入词库。
-              </CardDescription>
-            </div>
-            <SearchForm
-              value={queryInput}
-              onValueChange={setQueryInput}
-              onSubmit={() => runSearch(queryInput)}
-              buttonLabel="查询"
-              busy={loadingResults || isGenerating}
-            />
-          </CardHeader>
-        </Card>
-
-        <Card className="border-slate-200 bg-[#f8f7f4] shadow-none">
-          <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5 text-sm text-slate-600">
-            <div className="flex items-center gap-2">
-              <SearchCode className="h-4 w-4 text-primary" />
-              {activeQuery.trim() ? (
-                <span>
-                  当前查询：<span className="font-medium text-slate-900">{activeQuery}</span>
-                </span>
-              ) : (
-                <span>当前展示全部词条</span>
-              )}
-            </div>
-            <span>结果数：{loadingResults ? "..." : items.length}</span>
-          </CardContent>
-        </Card>
-
-        {loadingResults ? (
-          <Card className="border-slate-200 bg-white shadow-none">
-            <CardContent className="p-6 text-sm text-slate-500">正在加载词条...</CardContent>
-          </Card>
-        ) : null}
-
-        {!loadingResults && resultsError ? (
-          <Card className="border-red-200 bg-white shadow-none">
-            <CardContent className="p-6">
-              <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                {resultsError}
-              </div>
-            </CardContent>
-          </Card>
-        ) : null}
-
-        {isGenerating || generationError ? (
-          <Card className="border-stone-200 bg-[#f5f1e8] shadow-none">
-            <CardContent className="grid gap-4 p-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-primary">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <div className="space-y-1">
-                  <p className="font-semibold text-slate-900">
-                    {generationError ? "AI 自动补全失败" : generationStatusText[generationStatus]}
-                  </p>
-                  <p className="text-sm text-slate-600">
-                    {generationError
-                      ? "词库里暂时没有这个词条，可以稍后重试。"
-                      : "当前词条未收录，系统正在生成并准备写入词库。"}
-                  </p>
-                </div>
-              </div>
-
-              {generationPreview ? (
-                <div className="rounded-3xl border border-slate-200 bg-white p-4">
-                  <p className="mb-3 text-sm font-semibold text-slate-900">生成预览</p>
-                  <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words text-xs leading-6 text-slate-500">
-                    {generationPreview}
-                  </pre>
-                </div>
-              ) : null}
-
-              {generationError ? (
-                <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                  {generationError}
-                </div>
-              ) : null}
-            </CardContent>
-          </Card>
-        ) : null}
-
-        {!loadingResults && !resultsError && !isGenerating && !generationError && items.length === 0 ? (
-          <Card className="border-slate-200 bg-white shadow-none">
-            <CardContent className="space-y-3 p-6">
-              <p className="text-lg font-semibold text-slate-900">没有找到匹配词条</p>
-              <p className="text-sm leading-6 text-slate-600">
-                可以换一个关键词，或者直接从右侧热榜继续进入。
-              </p>
-              <Button
-                variant="outline"
-                className="rounded-2xl border-slate-200 bg-white"
-                onClick={() => runSearch("")}
-              >
-                查看全部词条
-              </Button>
-            </CardContent>
-          </Card>
-        ) : null}
-
-        {!loadingResults && !resultsError
-          ? items.map((item) => (
-              <PronunciationResultCard
-                key={item.term}
-                entry={item}
-                expanded={expandedTerm === item.term}
-                onToggleDetails={handleToggleDetails}
-                onPlay={handlePlay}
-              />
-            ))
-          : null}
-      </div>
-
-      <HotTermsList
-        items={hotTerms}
-        loading={loadingHotTerms}
-        error={hotTermsError}
-        onPick={(term) => {
-          setQueryInput(term);
-          runSearch(term);
-        }}
+    <>
+      <PageSeo
+        title={pageTitle}
+        description={pageDescription}
+        path={normalizedQuery ? `/terms?q=${encodeURIComponent(normalizedQuery)}` : "/terms"}
+        keywords={[
+          "技术词发音查询",
+          "IPA 发音",
+          normalizedQuery,
+          "术语发音",
+          "HowDoYouSay",
+        ].filter(Boolean)}
+        structuredData={buildTermsStructuredData(normalizedQuery, items)}
       />
-    </div>
+
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="grid gap-6">
+          <section className="rounded-[2rem] border border-white/80 bg-white/78 px-6 py-8 panel-glow sm:px-8">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-end">
+              <div className="space-y-5">
+                <div className="space-y-3">
+                  <p className="mono text-xs uppercase tracking-[0.34em] text-emerald-700/80">
+                    pronunciation index
+                  </p>
+                  <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+                    {normalizedQuery ? (
+                      <>
+                        查询结果：
+                        <span className="text-emerald-700">{normalizedQuery}</span>
+                      </>
+                    ) : (
+                      "浏览当前词库与发音结果"
+                    )}
+                  </h1>
+                  <p className="max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
+                    查询结果会优先展示发音本身。未收录词条会自动触发 AI 生成，并在完成后同步写入词库。
+                  </p>
+                </div>
+
+                <SearchForm
+                  value={queryInput}
+                  onValueChange={setQueryInput}
+                  onSubmit={() => runSearch(queryInput)}
+                  buttonLabel="查询"
+                  busy={loadingResults || isGenerating}
+                />
+              </div>
+
+              <div className="grid gap-3">
+                <div className="rounded-[1.35rem] border border-emerald-100 bg-white p-4">
+                  <p className="mono text-xs uppercase tracking-[0.22em] text-slate-500">
+                    result count
+                  </p>
+                  <p className="mt-3 text-2xl font-semibold text-slate-900">
+                    {loadingResults ? "--" : items.length}
+                  </p>
+                </div>
+                <div className="rounded-[1.35rem] border border-emerald-100 bg-white p-4">
+                  <p className="mono text-xs uppercase tracking-[0.22em] text-slate-500">
+                    current mode
+                  </p>
+                  <p className="mt-3 text-base font-semibold text-slate-900">
+                    {isGenerating ? "AI 补全中" : normalizedQuery ? "定向查询" : "全部词条"}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <Card className="border-white/80 bg-white/80 panel-glow">
+            <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5 text-sm text-slate-600">
+              <div className="flex items-center gap-2">
+                <SearchCode className="h-4 w-4 text-emerald-600" />
+                {normalizedQuery ? (
+                  <span>
+                    当前查询：<span className="font-medium text-slate-900">{normalizedQuery}</span>
+                  </span>
+                ) : (
+                  <span>当前展示全部词条</span>
+                )}
+              </div>
+              <span className="mono uppercase tracking-[0.18em]">
+                {loadingResults ? "loading" : `${items.length} results`}
+              </span>
+            </CardContent>
+          </Card>
+
+          {loadingResults ? (
+            <Card className="border-white/80 bg-white/80 panel-glow">
+              <CardContent className="p-6 text-sm text-slate-600">正在加载词条...</CardContent>
+            </Card>
+          ) : null}
+
+          {!loadingResults && resultsError ? (
+            <Card className="border-red-500/30 bg-red-500/10 panel-glow">
+              <CardContent className="p-6">
+                <div className="rounded-[1.25rem] border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">
+                  {resultsError}
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
+
+          {isGenerating || generationError ? (
+            <Card className="border-emerald-200 bg-emerald-50/80 panel-glow">
+              <CardContent className="grid gap-4 p-6">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-emerald-600">
+                    <Sparkles className="h-5 w-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-semibold text-slate-900">
+                      {generationError ? "AI 自动补全失败" : generationStatusText[generationStatus]}
+                    </p>
+                    <p className="text-sm text-slate-600">
+                      {generationError
+                        ? "词库里暂时没有这个词条，可以稍后重试。"
+                        : "当前词条未收录，系统正在生成并准备写入词库。"}
+                    </p>
+                  </div>
+                </div>
+
+                {generationPreview ? (
+                  <div className="rounded-[1.5rem] border border-white/80 bg-white/90 p-4">
+                    <p className="mb-3 text-sm font-semibold text-slate-900">生成预览</p>
+                    <pre className="mono max-h-72 overflow-auto whitespace-pre-wrap break-words text-xs leading-6 text-slate-600">
+                      {generationPreview}
+                    </pre>
+                  </div>
+                ) : null}
+
+                {generationError ? (
+                  <div className="rounded-[1.25rem] border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">
+                    {generationError}
+                  </div>
+                ) : null}
+              </CardContent>
+            </Card>
+          ) : null}
+
+          {!loadingResults && !resultsError && !isGenerating && !generationError && items.length === 0 ? (
+            <Card className="border-white/80 bg-white/80 panel-glow">
+              <CardContent className="space-y-4 p-6">
+                <p className="text-lg font-semibold text-slate-900">没有找到匹配词条</p>
+                <p className="text-sm leading-7 text-slate-600">
+                  可以换一个关键词，或者从右侧热榜继续进入。如果这是一个较新的技术词，也可以稍后回来查看补全结果。
+                </p>
+                <Button
+                  variant="outline"
+                  className="rounded-[1.2rem] border-emerald-100 bg-white text-slate-800 hover:bg-emerald-50"
+                  onClick={() => runSearch("")}
+                >
+                  查看全部词条
+                </Button>
+              </CardContent>
+            </Card>
+          ) : null}
+
+          {!loadingResults && !resultsError
+            ? items.map((item) => (
+                <PronunciationResultCard
+                  key={item.term}
+                  entry={item}
+                  expanded={expandedTerm === item.term}
+                  onToggleDetails={handleToggleDetails}
+                  onPlay={handlePlay}
+                />
+              ))
+            : null}
+        </div>
+
+        <HotTermsList
+          items={hotTerms}
+          loading={loadingHotTerms}
+          error={hotTermsError}
+          onPick={(term) => {
+            setQueryInput(term);
+            runSearch(term);
+          }}
+          title="热门技术词"
+          description="最近被用户频繁搜索和播放的词条，适合继续探索。"
+        />
+      </div>
+    </>
   );
 };

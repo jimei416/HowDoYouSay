@@ -38,3 +38,12 @@ service = "howdoyousay-api-edge"
 - 线上优先通过 `API_EDGE` 直连 `apps/api-edge`
 - `API_ORIGIN` 作为回退配置保留
 - 修改 `wrangler.toml` 后需要重新执行 `pnpm deploy:web`
+
+## 页面与 SEO
+
+- 首页与词条页会在客户端更新页面级 `title`、`description`、`canonical`、Open Graph 与 JSON-LD 结构化数据
+- 静态搜索引擎文件放在 `apps/web/public/`：
+  - `robots.txt`
+  - `sitemap.xml`
+  - `og-cover.svg`
+- 如果后续变更正式域名，需要同步更新上述静态文件和前端 SEO 配置中的域名常量
