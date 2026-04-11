@@ -2,6 +2,7 @@ import {
   createApiCoreServices,
   formatZodIssueDetails,
   formatZodIssues,
+  getMeaninglessQueryReason,
   hotTermEventBodySchema,
   hotTermsQuerySchema,
   pronunciationGenerationQuerySchema,
@@ -165,6 +166,15 @@ app.get("/api/pronunciations/stream", async (c) => {
   const services = getServices(c.env);
   const query = parsedQuery.data.q;
   const existingEntry = await services.repository.findPronunciationByExactTerm(query);
+  const meaninglessQueryReason = getMeaninglessQueryReason(query);
+
+  if (!existingEntry && meaninglessQueryReason) {
+    return c.json(
+      jsonError(ERROR_CODES.VALIDATION_ERROR, meaninglessQueryReason),
+      400,
+    );
+  }
+
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({

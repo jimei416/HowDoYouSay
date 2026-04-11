@@ -5,6 +5,8 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     term: "TypeScript",
     ipa: "/ˈtaɪpˌskrɪpt/",
     zhApprox: "泰普-斯可瑞普特",
+    meaning:
+      "TypeScript（简称 TS）是微软推出的开源编程语言，它是 JavaScript 的超集，在原有语法上增加了可选静态类型、接口和更强的工程化能力，通常会先编译成 JavaScript 再运行。",
     breakdown: ["Type: /taɪp/", "Script: /skrɪpt/"],
     notes: "重音在 Type 上，Script 部分要短促。",
     aliases: ["ts"],
@@ -13,6 +15,8 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     term: "Kubernetes",
     ipa: "/ˌkuːbərˈnetɪs/",
     zhApprox: "库-伯-内-提斯",
+    meaning:
+      "Kubernetes 是用于自动化部署、扩缩容和管理容器化应用的开源编排平台，常被用来管理 Docker 容器集群。",
     breakdown: ["Ku: /kuː/", "ber: /bər/", "ne: /ne/", "tis: /tɪs/"],
     notes: "主重音在 ne，结尾通常读成短促的 tis。",
     aliases: ["k8s"],
@@ -21,6 +25,8 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     term: "Git",
     ipa: "/ɡɪt/",
     zhApprox: "给特",
+    meaning:
+      "Git 是目前最常见的分布式版本控制系统，用来管理代码历史、分支协作和团队合并流程。",
     breakdown: ["Git: /ɡɪt/"],
     notes: "不是 /dʒɪt/，首音是浊软腭音 /ɡ/。",
   },
@@ -28,6 +34,8 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     term: "Node.js",
     ipa: "/noʊd dʒeɪ es/",
     zhApprox: "诺德-JS",
+    meaning:
+      "Node.js 是基于 Chrome V8 引擎的 JavaScript 运行时，常用于构建服务端应用、命令行工具和前端工程化脚本。",
     breakdown: ["Node: /noʊd/", "J: /dʒeɪ/", "S: /es/"],
     aliases: ["nodejs", "node"],
   },
@@ -35,6 +43,8 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     term: "Hono",
     ipa: "/ˈhoʊnoʊ/",
     zhApprox: "霍诺",
+    meaning:
+      "Hono 是一个轻量级 Web 框架，适合运行在 Cloudflare Workers、Deno、Bun 等边缘或现代 JavaScript 运行时中。",
     breakdown: ["Ho: /hoʊ/", "no: /noʊ/"],
     notes: "两个音节都比较清晰，首音节略重。",
   },
@@ -42,6 +52,8 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     term: "SQL",
     ipa: "/ˌes kjuː ˈel/ 或 /ˈsiːkwəl/",
     zhApprox: "艾斯-Q-艾勒 / 西扣",
+    meaning:
+      "SQL 是 Structured Query Language 的缩写，是关系型数据库中最常见的数据查询和操作语言。",
     breakdown: ["S: /es/", "Q: /kjuː/", "L: /el/", "sequel: /ˈsiːkwəl/"],
     notes: "两种读法都被广泛接受。",
     aliases: ["sequel"],
@@ -50,6 +62,8 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     term: "Nginx",
     ipa: "/ˌendʒɪnˈeks/",
     zhApprox: "恩金艾克斯",
+    meaning:
+      "Nginx 是高性能的 Web 服务器和反向代理软件，也常用于负载均衡、静态资源分发和网关场景。",
     breakdown: ["N: /en/", "gin: /dʒɪn/", "x: /eks/"],
     notes: "常见官方读法接近 engine-x。",
     aliases: ["engine x", "nginx"],

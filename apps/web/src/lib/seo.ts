@@ -56,7 +56,10 @@ export const buildTermsStructuredData = (query: string, items: PronunciationEntr
         "@type": "DefinedTerm",
         position: index + 1,
         name: item.term,
-        description: item.notes || `${item.term} 的 IPA 为 ${item.ipa}，中文近似读音为 ${item.zhApprox}。`,
+        description:
+          item.meaning ||
+          item.notes ||
+          `${item.term} 的 IPA 为 ${item.ipa}，中文近似读音为 ${item.zhApprox}。`,
         termCode: item.ipa,
         inDefinedTermSet: "https://howdoyousay.com/terms",
       })),

@@ -12,20 +12,22 @@ const main = async (): Promise<void> => {
       update: {
         ipa: entry.ipa,
         zhApprox: entry.zhApprox,
+        meaning: entry.meaning,
         breakdown: entry.breakdown as unknown as Prisma.InputJsonValue,
         notes: entry.notes,
         audioUrl: entry.audioUrl,
         aliases: (entry.aliases ?? null) as unknown as Prisma.InputJsonValue,
-      },
+      } as never,
       create: {
         term: entry.term,
         ipa: entry.ipa,
         zhApprox: entry.zhApprox,
+        meaning: entry.meaning,
         breakdown: entry.breakdown as unknown as Prisma.InputJsonValue,
         notes: entry.notes,
         audioUrl: entry.audioUrl,
         aliases: (entry.aliases ?? null) as unknown as Prisma.InputJsonValue,
-      },
+      } as never,
     });
   }
 

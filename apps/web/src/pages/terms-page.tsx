@@ -13,6 +13,7 @@ import {
   recordHotTermEvent,
   streamPronunciationGeneration,
 } from "@/lib/api";
+import { getMeaninglessQueryReason } from "@/lib/query-guard";
 import { buildTermsStructuredData } from "@/lib/seo";
 import type { HotTermScore, PronunciationEntry, PronunciationStreamStatus } from "@/lib/types";
 
@@ -37,12 +38,14 @@ export const TermsPage = () => {
     useState<PronunciationStreamStatus>("generating");
   const [generationPreview, setGenerationPreview] = useState("");
   const [generationError, setGenerationError] = useState<string | null>(null);
+  const [searchError, setSearchError] = useState<string | null>(null);
 
   const activeQuery = useMemo(() => searchParams.get("q") ?? "", [searchParams]);
   const normalizedQuery = activeQuery.trim();
 
   useEffect(() => {
     setQueryInput(activeQuery);
+    setSearchError(null);
   }, [activeQuery]);
 
   useEffect(() => {
@@ -156,12 +159,20 @@ export const TermsPage = () => {
 
   const runSearch = (nextQuery: string) => {
     const normalized = nextQuery.trim();
+    const meaninglessQueryReason = normalized ? getMeaninglessQueryReason(normalized) : null;
+
+    if (meaninglessQueryReason) {
+      setSearchError(meaninglessQueryReason);
+      return;
+    }
 
     if (!normalized) {
+      setSearchError(null);
       setSearchParams({});
       return;
     }
 
+    setSearchError(null);
     setSearchParams({ q: normalized });
   };
 
@@ -233,8 +244,14 @@ export const TermsPage = () => {
 
                 <SearchForm
                   value={queryInput}
-                  onValueChange={setQueryInput}
+                  onValueChange={(nextValue) => {
+                    setQueryInput(nextValue);
+                    if (searchError) {
+                      setSearchError(null);
+                    }
+                  }}
                   onSubmit={() => runSearch(queryInput)}
+                  error={searchError}
                   buttonLabel="查询"
                   busy={loadingResults || isGenerating}
                 />

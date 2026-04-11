@@ -6,6 +6,7 @@ type PronunciationRow = {
   term: string;
   ipa: string;
   zhApprox: string;
+  meaning: string | null;
   breakdown: unknown;
   notes: string | null;
   audioUrl: string | null;
@@ -23,14 +24,11 @@ const toEntry = (row: PronunciationRow): PronunciationEntry => ({
   term: row.term,
   ipa: row.ipa,
   zhApprox: row.zhApprox,
-  breakdown: Array.isArray(row.breakdown)
-    ? row.breakdown.map((item) => String(item))
-    : [],
+  meaning: row.meaning ?? undefined,
+  breakdown: Array.isArray(row.breakdown) ? row.breakdown.map((item) => String(item)) : [],
   notes: row.notes ?? undefined,
   audioUrl: row.audioUrl ?? undefined,
-  aliases: Array.isArray(row.aliases)
-    ? row.aliases.map((item) => String(item))
-    : undefined,
+  aliases: Array.isArray(row.aliases) ? row.aliases.map((item) => String(item)) : undefined,
 });
 
 const toJson = (value: unknown): string => JSON.stringify(value);
@@ -59,9 +57,7 @@ export const createPronunciationRepository = (
 ) => {
   const sql = getSql(env.DATABASE_URL);
 
-  const queryPronunciations = async (
-    query: string,
-  ): Promise<PronunciationEntry[]> => {
+  const queryPronunciations = async (query: string): Promise<PronunciationEntry[]> => {
     const normalizedQuery = query.trim().toLowerCase();
     const cacheKey = `${CACHE_PREFIX}${normalizedQuery}`;
 
@@ -74,17 +70,18 @@ export const createPronunciationRepository = (
 
     const rows = (normalizedQuery
       ? await sql`
-          SELECT term, ipa, "zhApprox", breakdown, notes, "audioUrl", aliases
+          SELECT term, ipa, "zhApprox", meaning, breakdown, notes, "audioUrl", aliases
           FROM "Pronunciation"
           WHERE
             term ILIKE ${`%${normalizedQuery}%`}
             OR ipa ILIKE ${`%${normalizedQuery}%`}
             OR "zhApprox" ILIKE ${`%${normalizedQuery}%`}
+            OR COALESCE(meaning, '') ILIKE ${`%${normalizedQuery}%`}
             OR COALESCE(notes, '') ILIKE ${`%${normalizedQuery}%`}
           ORDER BY term ASC
         `
       : await sql`
-          SELECT term, ipa, "zhApprox", breakdown, notes, "audioUrl", aliases
+          SELECT term, ipa, "zhApprox", meaning, breakdown, notes, "audioUrl", aliases
           FROM "Pronunciation"
           ORDER BY term ASC
         `) as PronunciationRow[];
@@ -100,16 +97,14 @@ export const createPronunciationRepository = (
     return results;
   };
 
-  const findPronunciationByExactTerm = async (
-    term: string,
-  ): Promise<PronunciationEntry | null> => {
+  const findPronunciationByExactTerm = async (term: string): Promise<PronunciationEntry | null> => {
     const normalizedTerm = term.trim();
     if (!normalizedTerm) {
       return null;
     }
 
     const rows = (await sql`
-      SELECT term, ipa, "zhApprox", breakdown, notes, "audioUrl", aliases
+      SELECT term, ipa, "zhApprox", meaning, breakdown, notes, "audioUrl", aliases
       FROM "Pronunciation"
       WHERE LOWER(term) = LOWER(${normalizedTerm})
       LIMIT 1
@@ -119,13 +114,12 @@ export const createPronunciationRepository = (
     return row ? toEntry(row) : null;
   };
 
-  const savePronunciation = async (
-    entry: PronunciationEntry,
-  ): Promise<PronunciationEntry> => {
+  const savePronunciation = async (entry: PronunciationEntry): Promise<PronunciationEntry> => {
     const normalizedEntry: PronunciationEntry = {
       term: entry.term.trim(),
       ipa: entry.ipa.trim(),
       zhApprox: entry.zhApprox.trim(),
+      meaning: entry.meaning?.trim() || undefined,
       breakdown: entry.breakdown.map((item) => item.trim()).filter(Boolean),
       notes: entry.notes?.trim() || undefined,
       audioUrl: entry.audioUrl?.trim() || undefined,
@@ -137,6 +131,7 @@ export const createPronunciationRepository = (
         term,
         ipa,
         "zhApprox",
+        meaning,
         breakdown,
         notes,
         "audioUrl",
@@ -147,6 +142,7 @@ export const createPronunciationRepository = (
         ${normalizedEntry.term},
         ${normalizedEntry.ipa},
         ${normalizedEntry.zhApprox},
+        ${normalizedEntry.meaning ?? null},
         ${toJson(normalizedEntry.breakdown)},
         ${normalizedEntry.notes ?? null},
         ${normalizedEntry.audioUrl ?? null},
@@ -157,12 +153,13 @@ export const createPronunciationRepository = (
       DO UPDATE SET
         ipa = EXCLUDED.ipa,
         "zhApprox" = EXCLUDED."zhApprox",
+        meaning = EXCLUDED.meaning,
         breakdown = EXCLUDED.breakdown,
         notes = EXCLUDED.notes,
         "audioUrl" = EXCLUDED."audioUrl",
         aliases = EXCLUDED.aliases,
         "updatedAt" = NOW()
-      RETURNING term, ipa, "zhApprox", breakdown, notes, "audioUrl", aliases
+      RETURNING term, ipa, "zhApprox", meaning, breakdown, notes, "audioUrl", aliases
     `) as PronunciationRow[];
 
     const saved = rows[0];
@@ -170,10 +167,7 @@ export const createPronunciationRepository = (
       throw new Error("词条保存失败");
     }
 
-    await clearQueryCache(redis, [
-      normalizedEntry.term,
-      ...(normalizedEntry.aliases ?? []),
-    ]);
+    await clearQueryCache(redis, [normalizedEntry.term, ...(normalizedEntry.aliases ?? [])]);
 
     return toEntry(saved);
   };

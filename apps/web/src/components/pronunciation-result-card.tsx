@@ -48,6 +48,15 @@ export const PronunciationResultCard = ({
                 </p>
               </div>
 
+              {entry.meaning ? (
+                <div className="grid gap-4 lg:grid-cols-[12rem_1fr]">
+                  <div className="mono text-xs uppercase tracking-[0.28em] text-slate-500">
+                    meaning
+                  </div>
+                  <p className="max-w-3xl text-sm leading-7 text-slate-700">{entry.meaning}</p>
+                </div>
+              ) : null}
+
               {entry.notes ? (
                 <div className="grid gap-4 lg:grid-cols-[12rem_1fr]">
                   <div className="mono text-xs uppercase tracking-[0.28em] text-slate-500">

@@ -13,6 +13,7 @@ model Pronunciation {
   term       String   @unique
   ipa        String
   zhApprox   String
+  meaning    String?
   breakdown  Json
   notes      String?
   audioUrl   String?

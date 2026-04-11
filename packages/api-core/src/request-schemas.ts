@@ -1,8 +1,10 @@
 import { z } from "zod";
+import { TERM_QUERY_MAX_LENGTH } from "./types.js";
 
 export const pronunciationsQuerySchema = z.object({
   q: z
     .string()
+    .max(TERM_QUERY_MAX_LENGTH, `q 长度不能超过 ${TERM_QUERY_MAX_LENGTH}`)
     .optional()
     .transform((value) => value ?? ""),
 });
@@ -12,7 +14,7 @@ export const pronunciationGenerationQuerySchema = z.object({
     .string({ error: "q 必填" })
     .trim()
     .min(1, "q 必填")
-    .max(120, "q 长度不能超过 120"),
+    .max(TERM_QUERY_MAX_LENGTH, `q 长度不能超过 ${TERM_QUERY_MAX_LENGTH}`),
 });
 
 export const hotTermsQuerySchema = z.object({
@@ -36,7 +38,7 @@ export const hotTermEventBodySchema = z.object({
     .string({ error: "term 必填" })
     .trim()
     .min(1, "term 必填")
-    .max(120, "term 长度不能超过 120"),
+    .max(TERM_QUERY_MAX_LENGTH, `term 长度不能超过 ${TERM_QUERY_MAX_LENGTH}`),
   eventType: hotTermEventTypeSchema,
 });
 

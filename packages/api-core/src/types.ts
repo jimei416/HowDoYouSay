@@ -1,7 +1,10 @@
+export const TERM_QUERY_MAX_LENGTH = 60;
+
 export type PronunciationEntry = {
   term: string;
   ipa: string;
   zhApprox: string;
+  meaning?: string;
   breakdown: string[];
   notes?: string;
   audioUrl?: string;

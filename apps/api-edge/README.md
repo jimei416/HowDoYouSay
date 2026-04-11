@@ -37,3 +37,9 @@ AI_MODEL="moonshotai/kimi-k2-instruct"
 - `openai`：走 OpenAI `responses`
 - `zhipu`：走 `chat.completions`
 - `nvidia`：走 `chat.completions`
+
+## 词条生成接口约束
+
+- `GET /api/pronunciations/stream?q=...` 的 `q` 最长为 `60` 个字符
+- 在未命中数据库时，接口会先拦截明显无意义乱码，再决定是否调用 AI
+- AI 生成结果会附带简短中文 `meaning` 字段，用于解释该技术词是什么、做什么

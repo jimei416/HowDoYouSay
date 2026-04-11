@@ -47,3 +47,8 @@ service = "howdoyousay-api-edge"
   - `sitemap.xml`
   - `og-cover.svg`
 - 如果后续变更正式域名，需要同步更新上述静态文件和前端 SEO 配置中的域名常量
+
+## 查询交互约束
+
+- 搜索输入框限制最长 `60` 个字符
+- 词条详情页会展示技术词的简短中文 `meaning` 解释，帮助用户快速理解词义

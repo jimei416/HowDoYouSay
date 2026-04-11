@@ -5,6 +5,7 @@ import { HotTermsList } from "@/components/hot-terms-list";
 import { PageSeo } from "@/components/seo/page-seo";
 import { SearchForm } from "@/components/search-form";
 import { getHotTerms } from "@/lib/api";
+import { getMeaninglessQueryReason } from "@/lib/query-guard";
 import { buildHomeStructuredData } from "@/lib/seo";
 import type { HotTermScore } from "@/lib/types";
 
@@ -16,6 +17,7 @@ export const HomePage = () => {
   const [hotTerms, setHotTerms] = useState<HotTermScore[]>([]);
   const [loadingHotTerms, setLoadingHotTerms] = useState(true);
   const [hotTermsError, setHotTermsError] = useState<string | null>(null);
+  const [searchError, setSearchError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -49,6 +51,14 @@ export const HomePage = () => {
 
   const submitSearch = (nextQuery = query) => {
     const normalized = nextQuery.trim();
+    const meaninglessQueryReason = normalized ? getMeaninglessQueryReason(normalized) : null;
+
+    if (meaninglessQueryReason) {
+      setSearchError(meaninglessQueryReason);
+      return;
+    }
+
+    setSearchError(null);
     navigate(`/terms${normalized ? `?q=${encodeURIComponent(normalized)}` : ""}`);
   };
 
@@ -89,8 +99,14 @@ export const HomePage = () => {
 
                 <SearchForm
                   value={query}
-                  onValueChange={setQuery}
+                  onValueChange={(nextValue) => {
+                    setQuery(nextValue);
+                    if (searchError) {
+                      setSearchError(null);
+                    }
+                  }}
                   onSubmit={() => submitSearch()}
+                  error={searchError}
                   buttonLabel="开始查询"
                   placeholder="例如：TypeScript / Kubernetes / Redis"
                 />

@@ -7,10 +7,17 @@ const generatedPronunciationSchema = z.object({
   term: z.string().trim().min(1).max(120),
   ipa: z.string().trim().min(1).max(120),
   zhApprox: z.string().trim().min(1).max(120),
+  meaning: z.string().trim().min(1).max(320),
   breakdown: z.array(z.string().trim().min(1).max(80)).min(1).max(8),
   notes: z.string().trim().min(1).max(400).nullable(),
   audioUrl: z.string().trim().min(1).max(500).nullable(),
   aliases: z.array(z.string().trim().min(1).max(120)).max(8),
+});
+
+const generatedPronunciationEnvelopeSchema = z.object({
+  valid: z.boolean(),
+  rejectionReason: z.string().trim().min(1).max(200).nullable(),
+  entry: generatedPronunciationSchema.nullable(),
 });
 
 type GeneratePronunciationOptions = {
@@ -95,9 +102,7 @@ const normalizeGeneratedEntry = (
 ): PronunciationEntry => {
   const aliases = entry.aliases
     .map((item) => item.trim())
-    .filter(
-      (item, index, collection) => item && collection.indexOf(item) === index,
-    );
+    .filter((item, index, collection) => item && collection.indexOf(item) === index);
 
   const audioUrl = entry.audioUrl?.trim() || undefined;
   const safeAudioUrl = (() => {
@@ -121,6 +126,7 @@ const normalizeGeneratedEntry = (
     term: entry.term.trim(),
     ipa: entry.ipa.trim(),
     zhApprox: entry.zhApprox.trim(),
+    meaning: entry.meaning.trim(),
     breakdown: entry.breakdown.map((item) => item.trim()),
     notes: entry.notes?.trim() || undefined,
     audioUrl: safeAudioUrl,
@@ -130,22 +136,72 @@ const normalizeGeneratedEntry = (
 
 const buildInstructions = () =>
   [
-    "你是一个技术词发音助手，负责生成结构化的发音词条数据。",
-    "请返回简洁、适合前端展示、适合写入词库的数据。",
+    "你是一个技术词发音助手，负责生成结构化的技术词条数据。",
+    "这是技术词查询，不是通用词典查询。",
+    "只处理与技术相关的词汇，例如编程语言、框架、库、数据库、中间件、云原生、AI、安全、网络协议、操作系统、硬件、工程工具等。",
+    "如果查询词不是技术相关术语，或者看起来像乱码、随机字符串、无意义拼写，请返回 valid=false，并在 rejectionReason 中用中文说明原因。",
+    "如果查询词是有效技术术语，请返回 valid=true，并完整填写 entry。",
     "term 保持为查询词的标准写法。",
     "ipa 使用常见的美式英语音标写法。",
     "zhApprox 使用简短的中文近似读音。",
+    "meaning 用一到三句中文解释这个词是什么、做什么，控制在简洁可读的范围内，不要写成长篇百科。",
     "breakdown 用于输出便于跟读的分段发音提示。",
     "notes 用一到两句简短中文说明重音、连读或常见误读；如果没有合适内容，返回 null。",
     "audioUrl 只有在你非常确定它是有效公开链接时才填写，否则返回 null。",
     "aliases 在没有合适别名时返回空数组 []。",
-    "返回结果必须严格符合给定的 JSON 结构，不要输出额外说明。",
+    "返回结果必须严格符合给定 JSON 结构，不要输出额外说明。",
   ].join("\n");
 
-const parseGeneratedEntry = (text: string) =>
-  normalizeGeneratedEntry(
-    generatedPronunciationSchema.parse(JSON.parse(text)),
-  );
+const parseGeneratedEntry = (text: string) => {
+  const raw = JSON.parse(text) as unknown;
+
+  const normalizedEnvelope = (() => {
+    if (raw && typeof raw === "object" && "valid" in raw) {
+      const candidate = raw as Record<string, unknown>;
+      const hasLegacyEntryFields =
+        "term" in candidate &&
+        "ipa" in candidate &&
+        "zhApprox" in candidate &&
+        "meaning" in candidate &&
+        "breakdown" in candidate;
+
+      return {
+        valid: candidate.valid,
+        rejectionReason:
+          typeof candidate.rejectionReason === "string" ? candidate.rejectionReason : null,
+        entry:
+          candidate.entry ??
+          (hasLegacyEntryFields
+            ? {
+                term: candidate.term,
+                ipa: candidate.ipa,
+                zhApprox: candidate.zhApprox,
+                meaning: candidate.meaning,
+                breakdown: candidate.breakdown,
+                notes: candidate.notes ?? null,
+                audioUrl: candidate.audioUrl ?? null,
+                aliases: candidate.aliases ?? [],
+              }
+            : null),
+      };
+    }
+
+    const legacyEntry = generatedPronunciationSchema.parse(raw);
+    return {
+      valid: true,
+      rejectionReason: null,
+      entry: legacyEntry,
+    };
+  })();
+
+  const parsed = generatedPronunciationEnvelopeSchema.parse(normalizedEnvelope);
+
+  if (!parsed.valid || !parsed.entry) {
+    throw new Error(parsed.rejectionReason ?? "该查询词不是可生成的技术词条");
+  }
+
+  return normalizeGeneratedEntry(parsed.entry);
+};
 
 const generateWithResponsesApi = async (
   client: OpenAI,
@@ -156,15 +212,15 @@ const generateWithResponsesApi = async (
   const stream = await client.responses.create({
     model,
     stream: true,
-    temperature: 0.3,
+    temperature: 0.2,
     text: {
       format: zodTextFormat(
-        generatedPronunciationSchema,
-        "pronunciation_entry",
+        generatedPronunciationEnvelopeSchema,
+        "technical_pronunciation_entry",
       ),
     },
     instructions: buildInstructions(),
-    input: `请为这个技术词生成发音数据：${query}`,
+    input: `请判断并处理这个技术词查询：${query}`,
   });
 
   let accumulatedText = "";
@@ -183,9 +239,7 @@ const generateWithResponsesApi = async (
   return parseGeneratedEntry(accumulatedText);
 };
 
-const toDeltaText = (
-  content?: string | Array<{ type?: string; text?: string }> | null,
-) => {
+const toDeltaText = (content?: string | Array<{ type?: string; text?: string }> | null) => {
   if (!content) {
     return "";
   }
@@ -209,7 +263,7 @@ const generateWithChatCompletionsApi = async (
   const stream = await client.chat.completions.create({
     model,
     stream: true,
-    temperature: 0.3,
+    temperature: 0.2,
     response_format: {
       type: "json_object",
     },
@@ -220,7 +274,7 @@ const generateWithChatCompletionsApi = async (
       },
       {
         role: "user",
-        content: `请为这个技术词生成发音数据：${query}`,
+        content: `请判断并处理这个技术词查询：${query}`,
       },
     ],
   });
@@ -261,10 +315,5 @@ export const generatePronunciationWithAI = async (
     return generateWithResponsesApi(client, config.model, normalizedQuery, options);
   }
 
-  return generateWithChatCompletionsApi(
-    client,
-    config.model,
-    normalizedQuery,
-    options,
-  );
+  return generateWithChatCompletionsApi(client, config.model, normalizedQuery, options);
 };

@@ -1,12 +1,14 @@
 import { CornerDownLeft, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { TERM_QUERY_MAX_LENGTH } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 type SearchFormProps = {
   value: string;
   onValueChange: (value: string) => void;
   onSubmit: () => void;
+  error?: string | null;
   placeholder?: string;
   buttonLabel?: string;
   busy?: boolean;
@@ -17,6 +19,7 @@ export const SearchForm = ({
   value,
   onValueChange,
   onSubmit,
+  error = null,
   placeholder = "例如：TypeScript / Kubernetes / Redis",
   buttonLabel = "搜索词条",
   busy = false,
@@ -41,6 +44,7 @@ export const SearchForm = ({
             onChange={(event) => onValueChange(event.target.value)}
             placeholder={placeholder}
             autoComplete="off"
+            maxLength={TERM_QUERY_MAX_LENGTH}
             className="h-14 rounded-[1.25rem] border-emerald-100 bg-white/90 pl-11 pr-4 text-base text-slate-900 placeholder:text-slate-400"
           />
         </label>
@@ -56,7 +60,9 @@ export const SearchForm = ({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <p>支持英文术语、产品名与常见缩写。</p>
+        <p className={error ? "text-red-600" : undefined}>
+          {error ?? `支持英文术语、产品名与常见缩写，最多 ${TERM_QUERY_MAX_LENGTH} 个字符。`}
+        </p>
         <p className="mono inline-flex items-center gap-2 uppercase tracking-[0.2em]">
           <CornerDownLeft className="h-3.5 w-3.5" />
           Press Enter
