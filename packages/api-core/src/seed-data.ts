@@ -68,5 +68,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "常见官方读法接近 engine-x。",
     aliases: ["engine x", "nginx"],
   },
+  {
+    term: "Cache",
+    ipa: "/kæʃ/",
+    zhApprox: "凯什",
+    meaning:
+      "缓存，把常用数据暂存在更快的存储层里，减少重复计算或请求。",
+    breakdown: ["Cache: /kæʃ/"],
+    notes: "和 cash 同音，不是 /keɪtʃ/。",
+    aliases: ["缓存"],
+  },
   // __DAILY_TERM_MARKER__
 ];

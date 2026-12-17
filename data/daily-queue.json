@@ -1,1 +1,840 @@
-[{"aliases":["缓存"],"breakdown":["Cache: /kæʃ/"],"ipa":"/kæʃ/","meaning":"缓存，把常用数据暂存在更快的存储层里，减少重复计算或请求。","notes":"和 cash 同音，不是 /keɪtʃ/。","term":"Cache","zhApprox":"凯什"},{"aliases":["队列"],"breakdown":["Queue: /kjuː/"],"ipa":"/kjuː/","meaning":"队列，先进先出的数据结构，也指消息队列系统。","notes":"拼写很长，读音只有一个音节，和字母 Q 一样。","term":"Queue","zhApprox":"Q"},{"aliases":["模式"],"breakdown":["Sche: /skiː/","ma: /mə/"],"ipa":"/ˈskiːmə/","meaning":"模式/结构定义，描述数据长什么样，如数据库表结构、JSON Schema。","notes":"ch 在这里读 /k/，不是 /tʃ/。","term":"Schema","zhApprox":"斯基-玛"},{"aliases":["守护进程"],"breakdown":["Dae: /diː/","mon: /mən/"],"ipa":"/ˈdiːmən/","meaning":"守护进程，在后台长期运行、提供服务的程序。","notes":"和 demon 同音，不是 /ˈdeɪmən/。","term":"Daemon","zhApprox":"迪-门"},{"aliases":["微软云"],"breakdown":["A: /æ/","zure: /ʒər/"],"ipa":"/ˈæʒər/","meaning":"微软的云计算平台。","notes":"中间是 /ʒ/ 音，类似 measure 里的 s。","term":"Azure","zhApprox":"艾-哲"},{"aliases":["linux"],"breakdown":["Li: /lɪ/","nux: /nəks/"],"ipa":"/ˈlɪnəks/","meaning":"开源操作系统内核，及基于它的一系列发行版。","notes":"Linus 本人读作 /ˈlɪnəks/，不是 /ˈlaɪnəks/。","term":"Linux","zhApprox":"利-纳克斯"},{"aliases":["ubuntu"],"breakdown":["U: /ʊ/","bun: /bʊn/","tu: /tuː/"],"ipa":"/ʊˈbʊntuː/","meaning":"流行的 Linux 发行版，名字源自非洲祖鲁语，意为“人道待人”。","notes":"重音在 bun 上。","term":"Ubuntu","zhApprox":"乌-班-图"},{"aliases":["debian"],"breakdown":["Deb: /deb/","i: /i/","an: /ən/"],"ipa":"/ˈdebiən/","meaning":"历史悠久的 Linux 发行版，Ubuntu 的上游。","notes":"名字来自创始人 Debra 和 Ian 的拼接。","term":"Debian","zhApprox":"德-比-恩"},{"aliases":["github"],"breakdown":["Git: /ɡɪt/","Hub: /hʌb/"],"ipa":"/ˈɡɪthʌb/","meaning":"全球最大的代码托管与协作平台。","notes":"Git 的 g 是浊音 /ɡ/。","term":"GitHub","zhApprox":"给特-哈布"},{"aliases":["容器"],"breakdown":["Dock: /dɑːk/","er: /ər/"],"ipa":"/ˈdɑːkər/","meaning":"容器化平台，把应用和依赖打包成镜像统一运行。","notes":"美式读法首音节是 /dɑː/。","term":"Docker","zhApprox":"达-克"},{"aliases":["redis"],"breakdown":["Re: /re/","dis: /dɪs/"],"ipa":"/ˈredɪs/","meaning":"内存键值数据库，常用于缓存、排行榜、分布式锁。","notes":"官方读法重音在前，接近“瑞迪斯”。","term":"Redis","zhApprox":"瑞-迪斯"},{"aliases":["mysql"],"breakdown":["My: /maɪ/","SQL: /ˌes kjuː ˈel/"],"ipa":"/ˌmaɪ ˌes kjuː ˈel/","meaning":"最流行的开源关系型数据库之一。","notes":"官方读法是 My-S-Q-L 分开读。","term":"MySQL","zhApprox":"迈-SQL"},{"aliases":["postgres","pgsql"],"breakdown":["Post: /poʊst/","gre: /ɡrɛs/","SQL: /ˌkjuː ˈel/"],"ipa":"/ˈpoʊstɡrɛs ˌkjuː ˈel/","meaning":"功能强大的开源关系型数据库，常简称为 Postgres。","notes":"口语里常直接说 Postgres /ˈpoʊstɡrɛs/。","term":"PostgreSQL","zhApprox":"坡斯特-格瑞斯-Q-L"},{"aliases":["mongo"],"breakdown":["Mon: /mʌŋ/","go: /ɡoʊ/","DB: /ˌdiː ˈbiː/"],"ipa":"/ˈmʌŋɡoʊ ˌdiː ˈbiː/","meaning":"文档型 NoSQL 数据库，以 JSON 风格文档存储数据。","notes":"名字来自 humongous（巨大的）。","term":"MongoDB","zhApprox":"芒-狗-DB"},{"aliases":["es"],"breakdown":["E: /ɪ/","las: /læs/","tic: /tɪk/","search: /sɜːrtʃ/"],"ipa":"/ɪˈlæstɪk sɜːrtʃ/","meaning":"分布式搜索与分析引擎，常用于全文检索和日志分析。","notes":"常简称为 ES。","term":"Elasticsearch","zhApprox":"伊-拉斯-提克-瑟奇"},{"aliases":["kafka"],"breakdown":["Kaf: /kɑːf/","ka: /kə/"],"ipa":"/ˈkɑːfkə/","meaning":"分布式事件流平台，常用于消息队列和实时数据管道。","notes":"以作家卡夫卡命名。","term":"Kafka","zhApprox":"卡-夫卡"},{"aliases":["graphql"],"breakdown":["Graph: /ɡræf/","QL: /ˌkjuː ˈel/"],"ipa":"/ɡræf ˌkjuː ˈel/","meaning":"Facebook 开源的 API 查询语言，客户端按需取字段。","notes":"Graph 的 a 是 /æ/。","term":"GraphQL","zhApprox":"格拉夫-Q-L"},{"aliases":["oauth"],"breakdown":["O: /oʊ/","Auth: /ɔːθ/"],"ipa":"/ˈoʊ ɔːθ/","meaning":"开放授权标准，让第三方应用在不拿密码的情况下获得授权。","notes":"读作 O-Auth，不是 O-A-U-T-H 逐个字母。","term":"OAuth","zhApprox":"欧-奥斯"},{"aliases":["json web token"],"breakdown":["JWT: /dʒɒt/"],"ipa":"/dʒɒt/","meaning":"JSON Web Token，用于无状态身份认证的令牌格式。","notes":"官方建议读作 jot，不是逐个字母。","term":"JWT","zhApprox":"乔特"},{"aliases":["websocket","ws"],"breakdown":["Web: /web/","sock: /sɑːk/","et: /ɪt/"],"ipa":"/ˈweb ˌsɑːkɪt/","meaning":"全双工通信协议，服务器可主动向客户端推送数据。","notes":"Socket 的 o 是短音。","term":"WebSocket","zhApprox":"韦布-萨-克特"},{"aliases":["正则","regexp"],"breakdown":["Re: /re/","gex: /dʒeks/"],"ipa":"/ˈredʒeks/","meaning":"正则表达式，用模式匹配和处理文本。","notes":"g 读 /dʒ/，不是 /ɡ/。","term":"Regex","zhApprox":"瑞-杰克斯"},{"aliases":["bool","布尔"],"breakdown":["Boo: /buː/","le: /li/","an: /ən/"],"ipa":"/ˈbuːliən/","meaning":"布尔类型，只有 true 和 false 两个值。","notes":"以数学家 George Boole 命名。","term":"Boolean","zhApprox":"布-利-恩"},{"aliases":["int","整数"],"breakdown":["In: /ɪn/","te: /tɪ/","ger: /dʒər/"],"ipa":"/ˈɪntɪdʒər/","meaning":"整数类型。","notes":"重音在第一个音节。","term":"Integer","zhApprox":"因-提-杰"},{"aliases":["数组"],"breakdown":["A: /ə/","rray: /reɪ/"],"ipa":"/əˈreɪ/","meaning":"数组，按顺序存放一组元素的数据结构。","notes":"重音在后面，不是 /ˈæreɪ/。","term":"Array","zhApprox":"额-瑞"},{"aliases":["元组"],"breakdown":["Tu: /tuː/","ple: /pəl/"],"ipa":"/ˈtuːpəl/","meaning":"元组，不可变的有序元素集合。","notes":"也有人读 /ˈtʌpəl/，两种都常见。","term":"Tuple","zhApprox":"图-泼"},{"aliases":["闭包"],"breakdown":["Clo: /kloʊ/","sure: /ʒər/"],"ipa":"/ˈkloʊʒər/","meaning":"闭包，函数连同它捕获的外部变量一起打包。","notes":"s 读 /ʒ/，不是 /ʃ/。","term":"Closure","zhApprox":"克楼-哲"},{"aliases":["异步","asynchronous"],"breakdown":["A: /eɪ/","sync: /sɪŋk/"],"ipa":"/eɪˈsɪŋk/","meaning":"异步，任务不阻塞等待结果的执行方式。","notes":"是 asynchronous 的缩写读法。","term":"Async","zhApprox":"A-星克"},{"aliases":["同步"],"breakdown":["Sync: /sɪŋk/"],"ipa":"/sɪŋk/","meaning":"同步，或指数据同步。","notes":"和 sink 同音。","term":"Sync","zhApprox":"星克"},{"aliases":["线程"],"breakdown":["Thread: /θred/"],"ipa":"/θred/","meaning":"线程，进程内独立执行的最小调度单位。","notes":"th 是咬舌音 /θ/。","term":"Thread","zhApprox":"斯瑞德"},{"aliases":["进程"],"breakdown":["Pro: /prɑː/","cess: /ses/"],"ipa":"/ˈprɑːses/","meaning":"进程，正在运行的程序实例。","notes":"名词重音在前。","term":"Process","zhApprox":"普拉-塞斯"},{"aliases":["内核"],"breakdown":["Ker: /kɜːr/","nel: /nəl/"],"ipa":"/ˈkɜːrnəl/","meaning":"操作系统内核，管理硬件与系统资源的核心部分。","notes":"和 colonel（上校）同音。","term":"Kernel","zhApprox":"克-诺"},{"aliases":["编译器"],"breakdown":["Com: /kəm/","pi: /paɪ/","ler: /lər/"],"ipa":"/kəmˈpaɪlər/","meaning":"编译器，把源代码翻译成机器码或中间代码的程序。","notes":"重音在 pi 上。","term":"Compiler","zhApprox":"克姆-派-勒"},{"aliases":["解释器"],"breakdown":["In: /ɪn/","ter: /tɜːr/","pre: /prɪ/","ter: /tər/"],"ipa":"/ɪnˈtɜːrprɪtər/","meaning":"解释器，逐行执行源代码的程序。","notes":"重音在 ter 上。","term":"Interpreter","zhApprox":"因-特-普瑞-特"},{"aliases":["运行时"],"breakdown":["Run: /rʌn/","time: /taɪm/"],"ipa":"/ˈrʌntaɪm/","meaning":"运行时，程序运行所需的环境或阶段。","notes":"run + time 直接拼读。","term":"Runtime","zhApprox":"让-泰姆"},{"aliases":["框架"],"breakdown":["Frame: /freɪm/","work: /wɜːrk/"],"ipa":"/ˈfreɪmwɜːrk/","meaning":"框架，提供基础结构和约定的开发骨架。","notes":"frame 的 a 是双元音 /eɪ/。","term":"Framework","zhApprox":"福瑞姆-沃克"},{"aliases":["库"],"breakdown":["Li: /laɪ/","bra: /brə/","ry: /ri/"],"ipa":"/ˈlaɪbreri/","meaning":"程序库，可复用的代码集合。","notes":"口语里常弱化成两个音节。","term":"Library","zhApprox":"莱-布瑞-瑞"},{"aliases":["模块"],"breakdown":["Mo: /mɑː/","dule: /dʒuːl/"],"ipa":"/ˈmɑːdʒuːl/","meaning":"模块，独立封装的功能单元。","notes":"dule 读 /dʒuːl/，不是 /duːl/。","term":"Module","zhApprox":"马-久"},{"aliases":["组件"],"breakdown":["Com: /kəm/","po: /poʊ/","nent: /nənt/"],"ipa":"/kəmˈpoʊnənt/","meaning":"组件，前端中可复用的 UI 单元。","notes":"重音在 po 上。","term":"Component","zhApprox":"克姆-坡-能特"},{"aliases":["props"],"breakdown":["Props: /prɑːps/"],"ipa":"/prɑːps/","meaning":"React 组件接收的外部参数，properties 的缩写。","notes":"结尾是 /ps/ 连读。","term":"Props","zhApprox":"普拉普斯"},{"aliases":["状态"],"breakdown":["State: /steɪt/"],"ipa":"/steɪt/","meaning":"状态，组件或应用在某一时刻的数据快照。","notes":"a 读 /eɪ/。","term":"State","zhApprox":"斯泰特"},{"aliases":["钩子"],"breakdown":["Hook: /hʊk/"],"ipa":"/hʊk/","meaning":"钩子，React 中在函数组件里使用状态和副作用的机制。","notes":"oo 是短音 /ʊ/。","term":"Hook","zhApprox":"胡克"},{"aliases":["渲染"],"breakdown":["Ren: /ren/","der: /dər/"],"ipa":"/ˈrendər/","meaning":"渲染，把数据和模板生成最终界面的过程。","notes":"重音在前。","term":"Render","zhApprox":"让-德"},{"aliases":["vdom","虚拟dom"],"breakdown":["Vir: /vɜːr/","tu: /tʃu/","al: /əl/","DOM: /dɑːm/"],"ipa":"/ˈvɜːrtʃuəl dɑːm/","meaning":"虚拟 DOM，内存中的 UI 结构副本，用于高效更新界面。","notes":"DOM 通常读作一个词 dom。","term":"Virtual DOM","zhApprox":"沃-丘-欧-达姆"},{"aliases":["webpack"],"breakdown":["Web: /web/","pack: /pæk/"],"ipa":"/ˈwebˌpæk/","meaning":"前端模块打包工具。","notes":"pack 的 a 是 /æ/。","term":"Webpack","zhApprox":"韦布-派克"},{"aliases":["vite"],"breakdown":["Vite: /viːt/"],"ipa":"/viːt/","meaning":"新一代前端构建工具，以极快的开发服务器著称。","notes":"源自法语“快”，读 veet，不是 /vaɪt/。","term":"Vite","zhApprox":"维特"},{"aliases":["babel"],"breakdown":["Ba: /beɪ/","bel: /bəl/"],"ipa":"/ˈbeɪbəl/","meaning":"JavaScript 编译器，把新语法转译成兼容旧环境的代码。","notes":"名字来自巴别塔，读 bay-bel。","term":"Babel","zhApprox":"贝-伯"},{"aliases":["eslint"],"breakdown":["ES: /ˈiː es/","Lint: /lɪnt/"],"ipa":"/ˈiː es lɪnt/","meaning":"JavaScript 代码规范检查工具。","notes":"ES 逐字母读，lint 是一个词。","term":"ESLint","zhApprox":"E-S-林特"},{"aliases":["prettier"],"breakdown":["Pret: /prɪt/","ti: /ti/","er: /ər/"],"ipa":"/ˈprɪtiər/","meaning":"代码格式化工具，统一团队代码风格。","notes":"就是 pretty 的比较级读音。","term":"Prettier","zhApprox":"普瑞-提-尔"},{"aliases":["axios"],"breakdown":["Ax: /æks/","i: /i/","os: /ɑːs/"],"ipa":"/ˈæksiɑːs/","meaning":"流行的 HTTP 请求库，支持浏览器和 Node.js。","notes":"重音在第一个音节。","term":"Axios","zhApprox":"艾克-西-奥斯"},{"aliases":["lodash"],"breakdown":["Lo: /loʊ/","dash: /dæʃ/"],"ipa":"/ˈloʊdæʃ/","meaning":"JavaScript 工具函数库，提供大量数组、对象处理方法。","notes":"名字来自 low-dash。","term":"Lodash","zhApprox":"楼-达什"},{"aliases":["svelte"],"breakdown":["Svelte: /svelt/"],"ipa":"/svelt/","meaning":"前端框架，编译时生成高效的原生 JS 代码。","notes":"一个音节，s 开头直接连 v。","term":"Svelte","zhApprox":"斯韦尔特"},{"aliases":["nuxt"],"breakdown":["Nuxt: /nʌkst/"],"ipa":"/nʌkst/","meaning":"基于 Vue 的全栈框架，支持服务端渲染。","notes":"和 next 谐音梗，但读 nukst。","term":"Nuxt","zhApprox":"纳克斯特"},{"aliases":["deno"],"breakdown":["De: /diː/","no: /noʊ/"],"ipa":"/ˈdiːnoʊ/","meaning":"Node.js 作者推出的新一代 JavaScript/TypeScript 运行时。","notes":"是 Node 字母重组，读 dee-no。","term":"Deno","zhApprox":"迪-诺"},{"aliases":["bun"],"breakdown":["Bun: /bʌn/"],"ipa":"/bʌn/","meaning":"高性能 JavaScript 运行时，集打包、测试、包管理于一体。","notes":"和“小圆面包”同词同音。","term":"Bun","zhApprox":"班"},{"aliases":["rust"],"breakdown":["Rust: /rʌst/"],"ipa":"/rʌst/","meaning":"注重内存安全和性能的系统级编程语言。","notes":"u 是短音 /ʌ/。","term":"Rust","zhApprox":"拉斯特"},{"aliases":["go"],"breakdown":["Go: /ɡoʊ/","lang: /læŋ/"],"ipa":"/ˈɡoʊlæŋ/","meaning":"Go 语言的别称，Google 推出的并发友好的编程语言。","notes":"正式名称就是 Go。","term":"Golang","zhApprox":"够-朗"},{"aliases":["python"],"breakdown":["Py: /paɪ/","thon: /θɑːn/"],"ipa":"/ˈpaɪθɑːn/","meaning":"通用编程语言，以简洁易读著称，广泛用于 AI 和数据分析。","notes":"th 是咬舌音，不是 /s/。","term":"Python","zhApprox":"派-森"},{"aliases":["java"],"breakdown":["Ja: /dʒɑː/","va: /və/"],"ipa":"/ˈdʒɑːvə/","meaning":"老牌面向对象编程语言，广泛用于企业后端和 Android。","notes":"首音是 /dʒ/，不是 /j/。","term":"Java","zhApprox":"扎-瓦"},{"aliases":["kotlin"],"breakdown":["Kot: /kɑːt/","lin: /lɪn/"],"ipa":"/ˈkɑːtlɪn/","meaning":"JetBrains 推出的编程语言，Android 官方开发语言。","notes":"重音在前。","term":"Kotlin","zhApprox":"卡特-林"},{"aliases":["swift"],"breakdown":["Swift: /swɪft/"],"ipa":"/swɪft/","meaning":"Apple 推出的编程语言，用于 iOS/macOS 开发。","notes":"一个音节，ft 结尾要收住。","term":"Swift","zhApprox":"斯威夫特"}]
+[
+  {
+    "aliases": [
+      "队列"
+    ],
+    "breakdown": [
+      "Queue: /kjuː/"
+    ],
+    "ipa": "/kjuː/",
+    "meaning": "队列，先进先出的数据结构，也指消息队列系统。",
+    "notes": "拼写很长，读音只有一个音节，和字母 Q 一样。",
+    "term": "Queue",
+    "zhApprox": "Q"
+  },
+  {
+    "aliases": [
+      "模式"
+    ],
+    "breakdown": [
+      "Sche: /skiː/",
+      "ma: /mə/"
+    ],
+    "ipa": "/ˈskiːmə/",
+    "meaning": "模式/结构定义，描述数据长什么样，如数据库表结构、JSON Schema。",
+    "notes": "ch 在这里读 /k/，不是 /tʃ/。",
+    "term": "Schema",
+    "zhApprox": "斯基-玛"
+  },
+  {
+    "aliases": [
+      "守护进程"
+    ],
+    "breakdown": [
+      "Dae: /diː/",
+      "mon: /mən/"
+    ],
+    "ipa": "/ˈdiːmən/",
+    "meaning": "守护进程，在后台长期运行、提供服务的程序。",
+    "notes": "和 demon 同音，不是 /ˈdeɪmən/。",
+    "term": "Daemon",
+    "zhApprox": "迪-门"
+  },
+  {
+    "aliases": [
+      "微软云"
+    ],
+    "breakdown": [
+      "A: /æ/",
+      "zure: /ʒər/"
+    ],
+    "ipa": "/ˈæʒər/",
+    "meaning": "微软的云计算平台。",
+    "notes": "中间是 /ʒ/ 音，类似 measure 里的 s。",
+    "term": "Azure",
+    "zhApprox": "艾-哲"
+  },
+  {
+    "aliases": [
+      "linux"
+    ],
+    "breakdown": [
+      "Li: /lɪ/",
+      "nux: /nəks/"
+    ],
+    "ipa": "/ˈlɪnəks/",
+    "meaning": "开源操作系统内核，及基于它的一系列发行版。",
+    "notes": "Linus 本人读作 /ˈlɪnəks/，不是 /ˈlaɪnəks/。",
+    "term": "Linux",
+    "zhApprox": "利-纳克斯"
+  },
+  {
+    "aliases": [
+      "ubuntu"
+    ],
+    "breakdown": [
+      "U: /ʊ/",
+      "bun: /bʊn/",
+      "tu: /tuː/"
+    ],
+    "ipa": "/ʊˈbʊntuː/",
+    "meaning": "流行的 Linux 发行版，名字源自非洲祖鲁语，意为“人道待人”。",
+    "notes": "重音在 bun 上。",
+    "term": "Ubuntu",
+    "zhApprox": "乌-班-图"
+  },
+  {
+    "aliases": [
+      "debian"
+    ],
+    "breakdown": [
+      "Deb: /deb/",
+      "i: /i/",
+      "an: /ən/"
+    ],
+    "ipa": "/ˈdebiən/",
+    "meaning": "历史悠久的 Linux 发行版，Ubuntu 的上游。",
+    "notes": "名字来自创始人 Debra 和 Ian 的拼接。",
+    "term": "Debian",
+    "zhApprox": "德-比-恩"
+  },
+  {
+    "aliases": [
+      "github"
+    ],
+    "breakdown": [
+      "Git: /ɡɪt/",
+      "Hub: /hʌb/"
+    ],
+    "ipa": "/ˈɡɪthʌb/",
+    "meaning": "全球最大的代码托管与协作平台。",
+    "notes": "Git 的 g 是浊音 /ɡ/。",
+    "term": "GitHub",
+    "zhApprox": "给特-哈布"
+  },
+  {
+    "aliases": [
+      "容器"
+    ],
+    "breakdown": [
+      "Dock: /dɑːk/",
+      "er: /ər/"
+    ],
+    "ipa": "/ˈdɑːkər/",
+    "meaning": "容器化平台，把应用和依赖打包成镜像统一运行。",
+    "notes": "美式读法首音节是 /dɑː/。",
+    "term": "Docker",
+    "zhApprox": "达-克"
+  },
+  {
+    "aliases": [
+      "redis"
+    ],
+    "breakdown": [
+      "Re: /re/",
+      "dis: /dɪs/"
+    ],
+    "ipa": "/ˈredɪs/",
+    "meaning": "内存键值数据库，常用于缓存、排行榜、分布式锁。",
+    "notes": "官方读法重音在前，接近“瑞迪斯”。",
+    "term": "Redis",
+    "zhApprox": "瑞-迪斯"
+  },
+  {
+    "aliases": [
+      "mysql"
+    ],
+    "breakdown": [
+      "My: /maɪ/",
+      "SQL: /ˌes kjuː ˈel/"
+    ],
+    "ipa": "/ˌmaɪ ˌes kjuː ˈel/",
+    "meaning": "最流行的开源关系型数据库之一。",
+    "notes": "官方读法是 My-S-Q-L 分开读。",
+    "term": "MySQL",
+    "zhApprox": "迈-SQL"
+  },
+  {
+    "aliases": [
+      "postgres",
+      "pgsql"
+    ],
+    "breakdown": [
+      "Post: /poʊst/",
+      "gre: /ɡrɛs/",
+      "SQL: /ˌkjuː ˈel/"
+    ],
+    "ipa": "/ˈpoʊstɡrɛs ˌkjuː ˈel/",
+    "meaning": "功能强大的开源关系型数据库，常简称为 Postgres。",
+    "notes": "口语里常直接说 Postgres /ˈpoʊstɡrɛs/。",
+    "term": "PostgreSQL",
+    "zhApprox": "坡斯特-格瑞斯-Q-L"
+  },
+  {
+    "aliases": [
+      "mongo"
+    ],
+    "breakdown": [
+      "Mon: /mʌŋ/",
+      "go: /ɡoʊ/",
+      "DB: /ˌdiː ˈbiː/"
+    ],
+    "ipa": "/ˈmʌŋɡoʊ ˌdiː ˈbiː/",
+    "meaning": "文档型 NoSQL 数据库，以 JSON 风格文档存储数据。",
+    "notes": "名字来自 humongous（巨大的）。",
+    "term": "MongoDB",
+    "zhApprox": "芒-狗-DB"
+  },
+  {
+    "aliases": [
+      "es"
+    ],
+    "breakdown": [
+      "E: /ɪ/",
+      "las: /læs/",
+      "tic: /tɪk/",
+      "search: /sɜːrtʃ/"
+    ],
+    "ipa": "/ɪˈlæstɪk sɜːrtʃ/",
+    "meaning": "分布式搜索与分析引擎，常用于全文检索和日志分析。",
+    "notes": "常简称为 ES。",
+    "term": "Elasticsearch",
+    "zhApprox": "伊-拉斯-提克-瑟奇"
+  },
+  {
+    "aliases": [
+      "kafka"
+    ],
+    "breakdown": [
+      "Kaf: /kɑːf/",
+      "ka: /kə/"
+    ],
+    "ipa": "/ˈkɑːfkə/",
+    "meaning": "分布式事件流平台，常用于消息队列和实时数据管道。",
+    "notes": "以作家卡夫卡命名。",
+    "term": "Kafka",
+    "zhApprox": "卡-夫卡"
+  },
+  {
+    "aliases": [
+      "graphql"
+    ],
+    "breakdown": [
+      "Graph: /ɡræf/",
+      "QL: /ˌkjuː ˈel/"
+    ],
+    "ipa": "/ɡræf ˌkjuː ˈel/",
+    "meaning": "Facebook 开源的 API 查询语言，客户端按需取字段。",
+    "notes": "Graph 的 a 是 /æ/。",
+    "term": "GraphQL",
+    "zhApprox": "格拉夫-Q-L"
+  },
+  {
+    "aliases": [
+      "oauth"
+    ],
+    "breakdown": [
+      "O: /oʊ/",
+      "Auth: /ɔːθ/"
+    ],
+    "ipa": "/ˈoʊ ɔːθ/",
+    "meaning": "开放授权标准，让第三方应用在不拿密码的情况下获得授权。",
+    "notes": "读作 O-Auth，不是 O-A-U-T-H 逐个字母。",
+    "term": "OAuth",
+    "zhApprox": "欧-奥斯"
+  },
+  {
+    "aliases": [
+      "json web token"
+    ],
+    "breakdown": [
+      "JWT: /dʒɒt/"
+    ],
+    "ipa": "/dʒɒt/",
+    "meaning": "JSON Web Token，用于无状态身份认证的令牌格式。",
+    "notes": "官方建议读作 jot，不是逐个字母。",
+    "term": "JWT",
+    "zhApprox": "乔特"
+  },
+  {
+    "aliases": [
+      "websocket",
+      "ws"
+    ],
+    "breakdown": [
+      "Web: /web/",
+      "sock: /sɑːk/",
+      "et: /ɪt/"
+    ],
+    "ipa": "/ˈweb ˌsɑːkɪt/",
+    "meaning": "全双工通信协议，服务器可主动向客户端推送数据。",
+    "notes": "Socket 的 o 是短音。",
+    "term": "WebSocket",
+    "zhApprox": "韦布-萨-克特"
+  },
+  {
+    "aliases": [
+      "正则",
+      "regexp"
+    ],
+    "breakdown": [
+      "Re: /re/",
+      "gex: /dʒeks/"
+    ],
+    "ipa": "/ˈredʒeks/",
+    "meaning": "正则表达式，用模式匹配和处理文本。",
+    "notes": "g 读 /dʒ/，不是 /ɡ/。",
+    "term": "Regex",
+    "zhApprox": "瑞-杰克斯"
+  },
+  {
+    "aliases": [
+      "bool",
+      "布尔"
+    ],
+    "breakdown": [
+      "Boo: /buː/",
+      "le: /li/",
+      "an: /ən/"
+    ],
+    "ipa": "/ˈbuːliən/",
+    "meaning": "布尔类型，只有 true 和 false 两个值。",
+    "notes": "以数学家 George Boole 命名。",
+    "term": "Boolean",
+    "zhApprox": "布-利-恩"
+  },
+  {
+    "aliases": [
+      "int",
+      "整数"
+    ],
+    "breakdown": [
+      "In: /ɪn/",
+      "te: /tɪ/",
+      "ger: /dʒər/"
+    ],
+    "ipa": "/ˈɪntɪdʒər/",
+    "meaning": "整数类型。",
+    "notes": "重音在第一个音节。",
+    "term": "Integer",
+    "zhApprox": "因-提-杰"
+  },
+  {
+    "aliases": [
+      "数组"
+    ],
+    "breakdown": [
+      "A: /ə/",
+      "rray: /reɪ/"
+    ],
+    "ipa": "/əˈreɪ/",
+    "meaning": "数组，按顺序存放一组元素的数据结构。",
+    "notes": "重音在后面，不是 /ˈæreɪ/。",
+    "term": "Array",
+    "zhApprox": "额-瑞"
+  },
+  {
+    "aliases": [
+      "元组"
+    ],
+    "breakdown": [
+      "Tu: /tuː/",
+      "ple: /pəl/"
+    ],
+    "ipa": "/ˈtuːpəl/",
+    "meaning": "元组，不可变的有序元素集合。",
+    "notes": "也有人读 /ˈtʌpəl/，两种都常见。",
+    "term": "Tuple",
+    "zhApprox": "图-泼"
+  },
+  {
+    "aliases": [
+      "闭包"
+    ],
+    "breakdown": [
+      "Clo: /kloʊ/",
+      "sure: /ʒər/"
+    ],
+    "ipa": "/ˈkloʊʒər/",
+    "meaning": "闭包，函数连同它捕获的外部变量一起打包。",
+    "notes": "s 读 /ʒ/，不是 /ʃ/。",
+    "term": "Closure",
+    "zhApprox": "克楼-哲"
+  },
+  {
+    "aliases": [
+      "异步",
+      "asynchronous"
+    ],
+    "breakdown": [
+      "A: /eɪ/",
+      "sync: /sɪŋk/"
+    ],
+    "ipa": "/eɪˈsɪŋk/",
+    "meaning": "异步，任务不阻塞等待结果的执行方式。",
+    "notes": "是 asynchronous 的缩写读法。",
+    "term": "Async",
+    "zhApprox": "A-星克"
+  },
+  {
+    "aliases": [
+      "同步"
+    ],
+    "breakdown": [
+      "Sync: /sɪŋk/"
+    ],
+    "ipa": "/sɪŋk/",
+    "meaning": "同步，或指数据同步。",
+    "notes": "和 sink 同音。",
+    "term": "Sync",
+    "zhApprox": "星克"
+  },
+  {
+    "aliases": [
+      "线程"
+    ],
+    "breakdown": [
+      "Thread: /θred/"
+    ],
+    "ipa": "/θred/",
+    "meaning": "线程，进程内独立执行的最小调度单位。",
+    "notes": "th 是咬舌音 /θ/。",
+    "term": "Thread",
+    "zhApprox": "斯瑞德"
+  },
+  {
+    "aliases": [
+      "进程"
+    ],
+    "breakdown": [
+      "Pro: /prɑː/",
+      "cess: /ses/"
+    ],
+    "ipa": "/ˈprɑːses/",
+    "meaning": "进程，正在运行的程序实例。",
+    "notes": "名词重音在前。",
+    "term": "Process",
+    "zhApprox": "普拉-塞斯"
+  },
+  {
+    "aliases": [
+      "内核"
+    ],
+    "breakdown": [
+      "Ker: /kɜːr/",
+      "nel: /nəl/"
+    ],
+    "ipa": "/ˈkɜːrnəl/",
+    "meaning": "操作系统内核，管理硬件与系统资源的核心部分。",
+    "notes": "和 colonel（上校）同音。",
+    "term": "Kernel",
+    "zhApprox": "克-诺"
+  },
+  {
+    "aliases": [
+      "编译器"
+    ],
+    "breakdown": [
+      "Com: /kəm/",
+      "pi: /paɪ/",
+      "ler: /lər/"
+    ],
+    "ipa": "/kəmˈpaɪlər/",
+    "meaning": "编译器，把源代码翻译成机器码或中间代码的程序。",
+    "notes": "重音在 pi 上。",
+    "term": "Compiler",
+    "zhApprox": "克姆-派-勒"
+  },
+  {
+    "aliases": [
+      "解释器"
+    ],
+    "breakdown": [
+      "In: /ɪn/",
+      "ter: /tɜːr/",
+      "pre: /prɪ/",
+      "ter: /tər/"
+    ],
+    "ipa": "/ɪnˈtɜːrprɪtər/",
+    "meaning": "解释器，逐行执行源代码的程序。",
+    "notes": "重音在 ter 上。",
+    "term": "Interpreter",
+    "zhApprox": "因-特-普瑞-特"
+  },
+  {
+    "aliases": [
+      "运行时"
+    ],
+    "breakdown": [
+      "Run: /rʌn/",
+      "time: /taɪm/"
+    ],
+    "ipa": "/ˈrʌntaɪm/",
+    "meaning": "运行时，程序运行所需的环境或阶段。",
+    "notes": "run + time 直接拼读。",
+    "term": "Runtime",
+    "zhApprox": "让-泰姆"
+  },
+  {
+    "aliases": [
+      "框架"
+    ],
+    "breakdown": [
+      "Frame: /freɪm/",
+      "work: /wɜːrk/"
+    ],
+    "ipa": "/ˈfreɪmwɜːrk/",
+    "meaning": "框架，提供基础结构和约定的开发骨架。",
+    "notes": "frame 的 a 是双元音 /eɪ/。",
+    "term": "Framework",
+    "zhApprox": "福瑞姆-沃克"
+  },
+  {
+    "aliases": [
+      "库"
+    ],
+    "breakdown": [
+      "Li: /laɪ/",
+      "bra: /brə/",
+      "ry: /ri/"
+    ],
+    "ipa": "/ˈlaɪbreri/",
+    "meaning": "程序库，可复用的代码集合。",
+    "notes": "口语里常弱化成两个音节。",
+    "term": "Library",
+    "zhApprox": "莱-布瑞-瑞"
+  },
+  {
+    "aliases": [
+      "模块"
+    ],
+    "breakdown": [
+      "Mo: /mɑː/",
+      "dule: /dʒuːl/"
+    ],
+    "ipa": "/ˈmɑːdʒuːl/",
+    "meaning": "模块，独立封装的功能单元。",
+    "notes": "dule 读 /dʒuːl/，不是 /duːl/。",
+    "term": "Module",
+    "zhApprox": "马-久"
+  },
+  {
+    "aliases": [
+      "组件"
+    ],
+    "breakdown": [
+      "Com: /kəm/",
+      "po: /poʊ/",
+      "nent: /nənt/"
+    ],
+    "ipa": "/kəmˈpoʊnənt/",
+    "meaning": "组件，前端中可复用的 UI 单元。",
+    "notes": "重音在 po 上。",
+    "term": "Component",
+    "zhApprox": "克姆-坡-能特"
+  },
+  {
+    "aliases": [
+      "props"
+    ],
+    "breakdown": [
+      "Props: /prɑːps/"
+    ],
+    "ipa": "/prɑːps/",
+    "meaning": "React 组件接收的外部参数，properties 的缩写。",
+    "notes": "结尾是 /ps/ 连读。",
+    "term": "Props",
+    "zhApprox": "普拉普斯"
+  },
+  {
+    "aliases": [
+      "状态"
+    ],
+    "breakdown": [
+      "State: /steɪt/"
+    ],
+    "ipa": "/steɪt/",
+    "meaning": "状态，组件或应用在某一时刻的数据快照。",
+    "notes": "a 读 /eɪ/。",
+    "term": "State",
+    "zhApprox": "斯泰特"
+  },
+  {
+    "aliases": [
+      "钩子"
+    ],
+    "breakdown": [
+      "Hook: /hʊk/"
+    ],
+    "ipa": "/hʊk/",
+    "meaning": "钩子，React 中在函数组件里使用状态和副作用的机制。",
+    "notes": "oo 是短音 /ʊ/。",
+    "term": "Hook",
+    "zhApprox": "胡克"
+  },
+  {
+    "aliases": [
+      "渲染"
+    ],
+    "breakdown": [
+      "Ren: /ren/",
+      "der: /dər/"
+    ],
+    "ipa": "/ˈrendər/",
+    "meaning": "渲染，把数据和模板生成最终界面的过程。",
+    "notes": "重音在前。",
+    "term": "Render",
+    "zhApprox": "让-德"
+  },
+  {
+    "aliases": [
+      "vdom",
+      "虚拟dom"
+    ],
+    "breakdown": [
+      "Vir: /vɜːr/",
+      "tu: /tʃu/",
+      "al: /əl/",
+      "DOM: /dɑːm/"
+    ],
+    "ipa": "/ˈvɜːrtʃuəl dɑːm/",
+    "meaning": "虚拟 DOM，内存中的 UI 结构副本，用于高效更新界面。",
+    "notes": "DOM 通常读作一个词 dom。",
+    "term": "Virtual DOM",
+    "zhApprox": "沃-丘-欧-达姆"
+  },
+  {
+    "aliases": [
+      "webpack"
+    ],
+    "breakdown": [
+      "Web: /web/",
+      "pack: /pæk/"
+    ],
+    "ipa": "/ˈwebˌpæk/",
+    "meaning": "前端模块打包工具。",
+    "notes": "pack 的 a 是 /æ/。",
+    "term": "Webpack",
+    "zhApprox": "韦布-派克"
+  },
+  {
+    "aliases": [
+      "vite"
+    ],
+    "breakdown": [
+      "Vite: /viːt/"
+    ],
+    "ipa": "/viːt/",
+    "meaning": "新一代前端构建工具，以极快的开发服务器著称。",
+    "notes": "源自法语“快”，读 veet，不是 /vaɪt/。",
+    "term": "Vite",
+    "zhApprox": "维特"
+  },
+  {
+    "aliases": [
+      "babel"
+    ],
+    "breakdown": [
+      "Ba: /beɪ/",
+      "bel: /bəl/"
+    ],
+    "ipa": "/ˈbeɪbəl/",
+    "meaning": "JavaScript 编译器，把新语法转译成兼容旧环境的代码。",
+    "notes": "名字来自巴别塔，读 bay-bel。",
+    "term": "Babel",
+    "zhApprox": "贝-伯"
+  },
+  {
+    "aliases": [
+      "eslint"
+    ],
+    "breakdown": [
+      "ES: /ˈiː es/",
+      "Lint: /lɪnt/"
+    ],
+    "ipa": "/ˈiː es lɪnt/",
+    "meaning": "JavaScript 代码规范检查工具。",
+    "notes": "ES 逐字母读，lint 是一个词。",
+    "term": "ESLint",
+    "zhApprox": "E-S-林特"
+  },
+  {
+    "aliases": [
+      "prettier"
+    ],
+    "breakdown": [
+      "Pret: /prɪt/",
+      "ti: /ti/",
+      "er: /ər/"
+    ],
+    "ipa": "/ˈprɪtiər/",
+    "meaning": "代码格式化工具，统一团队代码风格。",
+    "notes": "就是 pretty 的比较级读音。",
+    "term": "Prettier",
+    "zhApprox": "普瑞-提-尔"
+  },
+  {
+    "aliases": [
+      "axios"
+    ],
+    "breakdown": [
+      "Ax: /æks/",
+      "i: /i/",
+      "os: /ɑːs/"
+    ],
+    "ipa": "/ˈæksiɑːs/",
+    "meaning": "流行的 HTTP 请求库，支持浏览器和 Node.js。",
+    "notes": "重音在第一个音节。",
+    "term": "Axios",
+    "zhApprox": "艾克-西-奥斯"
+  },
+  {
+    "aliases": [
+      "lodash"
+    ],
+    "breakdown": [
+      "Lo: /loʊ/",
+      "dash: /dæʃ/"
+    ],
+    "ipa": "/ˈloʊdæʃ/",
+    "meaning": "JavaScript 工具函数库，提供大量数组、对象处理方法。",
+    "notes": "名字来自 low-dash。",
+    "term": "Lodash",
+    "zhApprox": "楼-达什"
+  },
+  {
+    "aliases": [
+      "svelte"
+    ],
+    "breakdown": [
+      "Svelte: /svelt/"
+    ],
+    "ipa": "/svelt/",
+    "meaning": "前端框架，编译时生成高效的原生 JS 代码。",
+    "notes": "一个音节，s 开头直接连 v。",
+    "term": "Svelte",
+    "zhApprox": "斯韦尔特"
+  },
+  {
+    "aliases": [
+      "nuxt"
+    ],
+    "breakdown": [
+      "Nuxt: /nʌkst/"
+    ],
+    "ipa": "/nʌkst/",
+    "meaning": "基于 Vue 的全栈框架，支持服务端渲染。",
+    "notes": "和 next 谐音梗，但读 nukst。",
+    "term": "Nuxt",
+    "zhApprox": "纳克斯特"
+  },
+  {
+    "aliases": [
+      "deno"
+    ],
+    "breakdown": [
+      "De: /diː/",
+      "no: /noʊ/"
+    ],
+    "ipa": "/ˈdiːnoʊ/",
+    "meaning": "Node.js 作者推出的新一代 JavaScript/TypeScript 运行时。",
+    "notes": "是 Node 字母重组，读 dee-no。",
+    "term": "Deno",
+    "zhApprox": "迪-诺"
+  },
+  {
+    "aliases": [
+      "bun"
+    ],
+    "breakdown": [
+      "Bun: /bʌn/"
+    ],
+    "ipa": "/bʌn/",
+    "meaning": "高性能 JavaScript 运行时，集打包、测试、包管理于一体。",
+    "notes": "和“小圆面包”同词同音。",
+    "term": "Bun",
+    "zhApprox": "班"
+  },
+  {
+    "aliases": [
+      "rust"
+    ],
+    "breakdown": [
+      "Rust: /rʌst/"
+    ],
+    "ipa": "/rʌst/",
+    "meaning": "注重内存安全和性能的系统级编程语言。",
+    "notes": "u 是短音 /ʌ/。",
+    "term": "Rust",
+    "zhApprox": "拉斯特"
+  },
+  {
+    "aliases": [
+      "go"
+    ],
+    "breakdown": [
+      "Go: /ɡoʊ/",
+      "lang: /læŋ/"
+    ],
+    "ipa": "/ˈɡoʊlæŋ/",
+    "meaning": "Go 语言的别称，Google 推出的并发友好的编程语言。",
+    "notes": "正式名称就是 Go。",
+    "term": "Golang",
+    "zhApprox": "够-朗"
+  },
+  {
+    "aliases": [
+      "python"
+    ],
+    "breakdown": [
+      "Py: /paɪ/",
+      "thon: /θɑːn/"
+    ],
+    "ipa": "/ˈpaɪθɑːn/",
+    "meaning": "通用编程语言，以简洁易读著称，广泛用于 AI 和数据分析。",
+    "notes": "th 是咬舌音，不是 /s/。",
+    "term": "Python",
+    "zhApprox": "派-森"
+  },
+  {
+    "aliases": [
+      "java"
+    ],
+    "breakdown": [
+      "Ja: /dʒɑː/",
+      "va: /və/"
+    ],
+    "ipa": "/ˈdʒɑːvə/",
+    "meaning": "老牌面向对象编程语言，广泛用于企业后端和 Android。",
+    "notes": "首音是 /dʒ/，不是 /j/。",
+    "term": "Java",
+    "zhApprox": "扎-瓦"
+  },
+  {
+    "aliases": [
+      "kotlin"
+    ],
+    "breakdown": [
+      "Kot: /kɑːt/",
+      "lin: /lɪn/"
+    ],
+    "ipa": "/ˈkɑːtlɪn/",
+    "meaning": "JetBrains 推出的编程语言，Android 官方开发语言。",
+    "notes": "重音在前。",
+    "term": "Kotlin",
+    "zhApprox": "卡特-林"
+  },
+  {
+    "aliases": [
+      "swift"
+    ],
+    "breakdown": [
+      "Swift: /swɪft/"
+    ],
+    "ipa": "/swɪft/",
+    "meaning": "Apple 推出的编程语言，用于 iOS/macOS 开发。",
+    "notes": "一个音节，ft 结尾要收住。",
+    "term": "Swift",
+    "zhApprox": "斯威夫特"
+  }
+]
