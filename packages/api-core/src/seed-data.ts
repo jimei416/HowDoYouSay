@@ -68,4 +68,5 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "常见官方读法接近 engine-x。",
     aliases: ["engine x", "nginx"],
   },
+  // __DAILY_TERM_MARKER__
 ];
