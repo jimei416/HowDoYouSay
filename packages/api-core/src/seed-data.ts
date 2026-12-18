@@ -78,5 +78,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "和 cash 同音，不是 /keɪtʃ/。",
     aliases: ["缓存"],
   },
+  {
+    term: "Queue",
+    ipa: "/kjuː/",
+    zhApprox: "Q",
+    meaning:
+      "队列，先进先出的数据结构，也指消息队列系统。",
+    breakdown: ["Queue: /kjuː/"],
+    notes: "拼写很长，读音只有一个音节，和字母 Q 一样。",
+    aliases: ["队列"],
+  },
   // __DAILY_TERM_MARKER__
 ];

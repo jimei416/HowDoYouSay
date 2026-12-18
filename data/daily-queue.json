@@ -1,19 +1,6 @@
 [
   {
     "aliases": [
-      "队列"
-    ],
-    "breakdown": [
-      "Queue: /kjuː/"
-    ],
-    "ipa": "/kjuː/",
-    "meaning": "队列，先进先出的数据结构，也指消息队列系统。",
-    "notes": "拼写很长，读音只有一个音节，和字母 Q 一样。",
-    "term": "Queue",
-    "zhApprox": "Q"
-  },
-  {
-    "aliases": [
       "模式"
     ],
     "breakdown": [
