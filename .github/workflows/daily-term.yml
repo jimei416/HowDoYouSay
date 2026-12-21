@@ -1,0 +1,42 @@
+name: Daily Term
+on:
+  schedule:
+    # 每天 UTC 02:00（北京时间 10:00）
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-term
+  cancel-in-progress: false
+
+jobs:
+  add-daily-term:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Add daily term
+        id: daily
+        run: node scripts/daily-term.mjs
+
+      - name: Commit and push
+        if: steps.daily.outputs.term != ''
+        run: |
+          git config user.name "jimei416"
+          git config user.email "137996808+jimei416@users.noreply.github.com"
+          git add data/daily-queue.json packages/api-core/src/seed-data.ts README.md
+          if git diff --cached --quiet; then
+            echo "没有变更，跳过提交。"
+            exit 0
+          fi
+          git commit -m "feat(data): 每日一词 ${{ steps.daily.outputs.term }}"
+          git push
