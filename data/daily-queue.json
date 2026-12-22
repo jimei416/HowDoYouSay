@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "模式"
-    ],
-    "breakdown": [
-      "Sche: /skiː/",
-      "ma: /mə/"
-    ],
-    "ipa": "/ˈskiːmə/",
-    "meaning": "模式/结构定义，描述数据长什么样，如数据库表结构、JSON Schema。",
-    "notes": "ch 在这里读 /k/，不是 /tʃ/。",
-    "term": "Schema",
-    "zhApprox": "斯基-玛"
-  },
-  {
-    "aliases": [
       "守护进程"
     ],
     "breakdown": [

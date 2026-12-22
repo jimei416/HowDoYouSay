@@ -88,5 +88,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "拼写很长，读音只有一个音节，和字母 Q 一样。",
     aliases: ["队列"],
   },
+  {
+    term: "Schema",
+    ipa: "/ˈskiːmə/",
+    zhApprox: "斯基-玛",
+    meaning:
+      "模式/结构定义，描述数据长什么样，如数据库表结构、JSON Schema。",
+    breakdown: ["Sche: /skiː/", "ma: /mə/"],
+    notes: "ch 在这里读 /k/，不是 /tʃ/。",
+    aliases: ["模式"],
+  },
   // __DAILY_TERM_MARKER__
 ];
