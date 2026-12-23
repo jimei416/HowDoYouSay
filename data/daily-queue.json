@@ -1611,5 +1611,2819 @@
     "notes": "sh 读 /ʃ/。",
     "term": "Sharding",
     "zhApprox": "沙尔-丁"
+  },
+  {
+    "aliases": [
+      "JS"
+    ],
+    "breakdown": [
+      "Java: /ˈdʒævə/",
+      "Script: /skrɪpt/"
+    ],
+    "ipa": "/ˈdʒævəˌskrɪpt/",
+    "meaning": "网页交互的主流脚本语言，也可跑在服务端。",
+    "notes": "Java 读“加瓦”不是“爪哇”，重音在最前面。",
+    "term": "JavaScript",
+    "zhApprox": "加-瓦-斯克瑞普特"
+  },
+  {
+    "breakdown": [
+      "Ecma: /ˈekmə/",
+      "Script: /skrɪpt/"
+    ],
+    "ipa": "/ˈekməˌskrɪpt/",
+    "meaning": "JavaScript 的语言标准规范。",
+    "notes": "ECMA 读“艾克玛”，不要逐个字母念。",
+    "term": "ECMAScript",
+    "zhApprox": "艾克-玛-斯克瑞普特"
+  },
+  {
+    "breakdown": [
+      "Chro: /ˈkroʊ/",
+      "mium: /miəm/"
+    ],
+    "ipa": "/ˈkroʊmiəm/",
+    "meaning": "Chrome 等浏览器基于的开源浏览器项目。",
+    "notes": "Ch 读 /k/，不是 /tʃ/。",
+    "term": "Chromium",
+    "zhApprox": "克柔-米-嗯"
+  },
+  {
+    "breakdown": [
+      "Sa: /sə/",
+      "fa: /ˈfɑː/",
+      "ri: /ri/"
+    ],
+    "ipa": "/səˈfɑːri/",
+    "meaning": "苹果公司的浏览器。",
+    "notes": "重音在中间的 fa，首音节弱读。",
+    "term": "Safari",
+    "zhApprox": "瑟-法-瑞"
+  },
+  {
+    "aliases": [
+      "火狐"
+    ],
+    "breakdown": [
+      "Fire: /ˈfaɪər/",
+      "fox: /fɑːks/"
+    ],
+    "ipa": "/ˈfaɪərˌfɑːks/",
+    "meaning": "Mozilla 出品的开源浏览器。",
+    "notes": "fire 读“法尔”，不要读成“菲尔”。",
+    "term": "Firefox",
+    "zhApprox": "法尔-法克斯"
+  },
+  {
+    "aliases": [
+      "响应式"
+    ],
+    "breakdown": [
+      "Re: /rɪ/",
+      "spon: /ˈspɑːn/",
+      "sive: /sɪv/"
+    ],
+    "ipa": "/rɪˈspɑːnsɪv/",
+    "meaning": "响应式的，页面随屏幕尺寸自适应布局。",
+    "notes": "重音在 spon，结尾 sive 读 /sɪv/ 不是 /saɪv/。",
+    "term": "Responsive",
+    "zhApprox": "瑞-斯庞-瑟夫"
+  },
+  {
+    "aliases": [
+      "无障碍",
+      "a11y"
+    ],
+    "breakdown": [
+      "Ac: /ək/",
+      "ces: /ˌses/",
+      "si: /sə/",
+      "bi: /ˈbɪ/",
+      "li: /lə/",
+      "ty: /ti/"
+    ],
+    "ipa": "/əkˌsesəˈbɪləti/",
+    "meaning": "无障碍访问，让残障用户也能使用产品。",
+    "notes": "常缩写为 a11y，重音落在 bi 上。",
+    "term": "Accessibility",
+    "zhApprox": "额克-塞-瑟-比-勒-提"
+  },
+  {
+    "aliases": [
+      "视口"
+    ],
+    "breakdown": [
+      "View: /ˈvjuː/",
+      "port: /pɔːrt/"
+    ],
+    "ipa": "/ˈvjuːˌpɔːrt/",
+    "meaning": "浏览器中页面可见区域。",
+    "notes": "view 读“维尤”一个音节，不要拆成两音节。",
+    "term": "Viewport",
+    "zhApprox": "维尤-波特"
+  },
+  {
+    "aliases": [
+      "弹性布局"
+    ],
+    "breakdown": [
+      "Flex: /ˈfleks/",
+      "box: /bɑːks/"
+    ],
+    "ipa": "/ˈfleksˌbɑːks/",
+    "meaning": "CSS 弹性盒布局模型。",
+    "notes": "flex 的 e 是短音“莱”，不是“利”。",
+    "term": "Flexbox",
+    "zhApprox": "弗莱克斯-巴克斯"
+  },
+  {
+    "aliases": [
+      "动画"
+    ],
+    "breakdown": [
+      "An: /ˌæn/",
+      "i: /ɪ/",
+      "ma: /ˈmeɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/ˌænɪˈmeɪʃən/",
+    "meaning": "动画，CSS 或 JS 驱动的元素动效。",
+    "notes": "重音在 ma，读“梅”不是“玛”。",
+    "term": "Animation",
+    "zhApprox": "艾-尼-梅-申"
+  },
+  {
+    "aliases": [
+      "过渡"
+    ],
+    "breakdown": [
+      "Tran: /træn/",
+      "si: /ˈzɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/trænˈzɪʃən/",
+    "meaning": "过渡，CSS 属性变化时的平滑动画。",
+    "notes": "中间的 s 读浊音 /z/，不是 /s/。",
+    "term": "Transition",
+    "zhApprox": "川-兹-申"
+  },
+  {
+    "aliases": [
+      "变换"
+    ],
+    "breakdown": [
+      "Trans: /træns/",
+      "form: /ˈfɔːrm/"
+    ],
+    "ipa": "/trænsˈfɔːrm/",
+    "meaning": "变换，CSS 的旋转、缩放、位移等。",
+    "notes": "作动词时重音在 form，不要读成名词式重音。",
+    "term": "Transform",
+    "zhApprox": "川斯-福姆"
+  },
+  {
+    "aliases": [
+      "渐变"
+    ],
+    "breakdown": [
+      "Gra: /ˈɡreɪ/",
+      "di: /di/",
+      "ent: /ənt/"
+    ],
+    "ipa": "/ˈɡreɪdiənt/",
+    "meaning": "渐变，颜色或数值的平滑过渡。",
+    "notes": "gra 读“格瑞”，不是“格拉”。",
+    "term": "Gradient",
+    "zhApprox": "格瑞-迪-嗯特"
+  },
+  {
+    "aliases": [
+      "不透明度"
+    ],
+    "breakdown": [
+      "O: /oʊ/",
+      "pa: /ˈpæ/",
+      "ci: /sə/",
+      "ty: /ti/"
+    ],
+    "ipa": "/oʊˈpæsəti/",
+    "meaning": "不透明度，CSS 中 0 为全透明。",
+    "notes": "重音在 pa，读“帕”不是“佩”。",
+    "term": "Opacity",
+    "zhApprox": "欧-帕-瑟-提"
+  },
+  {
+    "aliases": [
+      "溢出"
+    ],
+    "breakdown": [
+      "Over: /ˌoʊvər/",
+      "flow: /ˈfloʊ/"
+    ],
+    "ipa": "/ˌoʊvərˈfloʊ/",
+    "meaning": "溢出，内容超出容器或数值超限。",
+    "notes": "flow 读“弗楼”，不要读成“弗劳”。",
+    "term": "Overflow",
+    "zhApprox": "欧-沃-弗楼"
+  },
+  {
+    "aliases": [
+      "选择器"
+    ],
+    "breakdown": [
+      "Se: /sɪ/",
+      "lec: /ˈlek/",
+      "tor: /tər/"
+    ],
+    "ipa": "/sɪˈlektər/",
+    "meaning": "选择器，用于定位要样式化或操作的元素。",
+    "notes": "重音在 lec，首音节弱读“瑟”。",
+    "term": "Selector",
+    "zhApprox": "瑟-莱克-特"
+  },
+  {
+    "aliases": [
+      "优先级权重"
+    ],
+    "breakdown": [
+      "Spe: /ˌspe/",
+      "ci: /sə/",
+      "fi: /ˈfɪ/",
+      "ci: /sə/",
+      "ty: /ti/"
+    ],
+    "ipa": "/ˌspesəˈfɪsəti/",
+    "meaning": "CSS 选择器优先级权重。",
+    "notes": "重音在 fi，不要按 specific 的读法想当然。",
+    "term": "Specificity",
+    "zhApprox": "斯佩-瑟-菲-瑟-提"
+  },
+  {
+    "aliases": [
+      "伪"
+    ],
+    "breakdown": [
+      "Pseu: /ˈsuː/",
+      "do: /doʊ/"
+    ],
+    "ipa": "/ˈsuːdoʊ/",
+    "meaning": "伪的，如伪类、伪元素。",
+    "notes": "开头的 p 不发音，读“苏都”不是“普苏都”。",
+    "term": "Pseudo",
+    "zhApprox": "苏-都"
+  },
+  {
+    "aliases": [
+      "变量"
+    ],
+    "breakdown": [
+      "Va: /ˈve/",
+      "ri: /ri/",
+      "a: /ə/",
+      "ble: /bəl/"
+    ],
+    "ipa": "/ˈveriəbəl/",
+    "meaning": "变量，存储可变数据的命名容器。",
+    "notes": "重音在最前面，va 读“维”不是“瓦”。",
+    "term": "Variable",
+    "zhApprox": "维-瑞-额-波"
+  },
+  {
+    "aliases": [
+      "常量"
+    ],
+    "breakdown": [
+      "Con: /ˈkɑːn/",
+      "stant: /stənt/"
+    ],
+    "ipa": "/ˈkɑːnstənt/",
+    "meaning": "常量，赋值后不可修改的值。",
+    "notes": "con 读“康”，结尾 stant 弱读。",
+    "term": "Constant",
+    "zhApprox": "康-斯腾特"
+  },
+  {
+    "aliases": [
+      "形参",
+      "参数"
+    ],
+    "breakdown": [
+      "Pa: /pə/",
+      "ra: /ˈræ/",
+      "me: /mɪ/",
+      "ter: /tər/"
+    ],
+    "ipa": "/pəˈræmɪtər/",
+    "meaning": "形参，函数定义时声明的输入。",
+    "notes": "重音在 ra，首音节弱读，不要读“帕拉米特”。",
+    "term": "Parameter",
+    "zhApprox": "珀-拉-米-特"
+  },
+  {
+    "aliases": [
+      "实参"
+    ],
+    "breakdown": [
+      "Ar: /ˈɑːr/",
+      "gu: /ɡjə/",
+      "ment: /mənt/"
+    ],
+    "ipa": "/ˈɑːrɡjəmənt/",
+    "meaning": "实参，调用函数时传入的实际值。",
+    "notes": "gu 读 /ɡjə/ 带 y 音，不要读成“古”。",
+    "term": "Argument",
+    "zhApprox": "阿尔-格-优-门特"
+  },
+  {
+    "aliases": [
+      "对象"
+    ],
+    "breakdown": [
+      "Ob: /ˈɑːb/",
+      "ject: /dʒɪkt/"
+    ],
+    "ipa": "/ˈɑːbdʒɪkt/",
+    "meaning": "对象，键值对的集合或类的实例。",
+    "notes": "名词重音在前，ject 读“吉克特”不是“杰克特”。",
+    "term": "Object",
+    "zhApprox": "阿布-吉克特"
+  },
+  {
+    "aliases": [
+      "符号"
+    ],
+    "breakdown": [
+      "Sym: /ˈsɪm/",
+      "bol: /bəl/"
+    ],
+    "ipa": "/ˈsɪmbəl/",
+    "meaning": "符号类型，JS 中唯一不可变的值。",
+    "notes": "sym 读“辛”，不是“赛姆”。",
+    "term": "Symbol",
+    "zhApprox": "辛-波"
+  },
+  {
+    "aliases": [
+      "大整数"
+    ],
+    "breakdown": [
+      "Big: /ˈbɪɡ/",
+      "Int: /ɪnt/"
+    ],
+    "ipa": "/ˈbɪɡ ˌɪnt/",
+    "meaning": "JS 的大整数类型。",
+    "notes": "就是 big 加 int 连读，不要读成一个怪词。",
+    "term": "BigInt",
+    "zhApprox": "比格-因特"
+  },
+  {
+    "aliases": [
+      "未定义"
+    ],
+    "breakdown": [
+      "Un: /ˌʌn/",
+      "de: /dɪ/",
+      "fined: /ˈfaɪnd/"
+    ],
+    "ipa": "/ˌʌndɪˈfaɪnd/",
+    "meaning": "未定义，变量已声明但未赋值。",
+    "notes": "fined 读“凡德”，和 find 同音。",
+    "term": "Undefined",
+    "zhApprox": "安-迪-凡德"
+  },
+  {
+    "aliases": [
+      "无穷大"
+    ],
+    "breakdown": [
+      "In: /ɪn/",
+      "fi: /ˈfɪ/",
+      "ni: /nə/",
+      "ty: /ti/"
+    ],
+    "ipa": "/ɪnˈfɪnəti/",
+    "meaning": "无穷大，JS 中的特殊数值。",
+    "notes": "重音在 fi，不要读成“因费尼提”。",
+    "term": "Infinity",
+    "zhApprox": "因-菲-尼-提"
+  },
+  {
+    "aliases": [
+      "继承"
+    ],
+    "breakdown": [
+      "In: /ɪn/",
+      "he: /ˈhe/",
+      "ri: /rɪ/",
+      "tance: /təns/"
+    ],
+    "ipa": "/ɪnˈherɪtəns/",
+    "meaning": "继承，子类复用父类属性和方法。",
+    "notes": "he 读“海”，h 不能吞掉。",
+    "term": "Inheritance",
+    "zhApprox": "因-海-瑞-腾斯"
+  },
+  {
+    "aliases": [
+      "多态"
+    ],
+    "breakdown": [
+      "Po: /ˌpɑː/",
+      "ly: /li/",
+      "mor: /ˈmɔːr/",
+      "phi: /fɪ/",
+      "sm: /zəm/"
+    ],
+    "ipa": "/ˌpɑːliˈmɔːrfɪzəm/",
+    "meaning": "多态，同一接口的不同实现。",
+    "notes": "ph 读 /f/，重音在 mor。",
+    "term": "Polymorphism",
+    "zhApprox": "帕-利-莫-菲-兹姆"
+  },
+  {
+    "aliases": [
+      "封装"
+    ],
+    "breakdown": [
+      "En: /ɪn/",
+      "cap: /ˌkæp/",
+      "su: /sjə/",
+      "la: /ˈleɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/ɪnˌkæpsjəˈleɪʃən/",
+    "meaning": "封装，隐藏内部实现细节。",
+    "notes": "重音在 la，capsule 的读法可作参考。",
+    "term": "Encapsulation",
+    "zhApprox": "因-卡普-瑟-雷-申"
+  },
+  {
+    "aliases": [
+      "抽象"
+    ],
+    "breakdown": [
+      "Ab: /æb/",
+      "strac: /ˈstræk/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/æbˈstrækʃən/",
+    "meaning": "抽象，提取共性隐藏细节。",
+    "notes": "strac 读“斯特拉克”，重音在此。",
+    "term": "Abstraction",
+    "zhApprox": "艾布-斯特拉克-申"
+  },
+  {
+    "aliases": [
+      "构造函数"
+    ],
+    "breakdown": [
+      "Con: /kən/",
+      "struc: /ˈstrʌk/",
+      "tor: /tər/"
+    ],
+    "ipa": "/kənˈstrʌktər/",
+    "meaning": "构造函数，创建对象时自动调用。",
+    "notes": "struc 的 u 读“拉”不是“鲁”。",
+    "term": "Constructor",
+    "zhApprox": "肯-斯特拉克-特"
+  },
+  {
+    "aliases": [
+      "取值器"
+    ],
+    "breakdown": [
+      "Get: /ˈɡe/",
+      "ter: /tər/"
+    ],
+    "ipa": "/ˈɡetər/",
+    "meaning": "取值器，读取属性时触发的方法。",
+    "notes": "get 读“盖”，t 在美式里弱化成近似 d。",
+    "term": "Getter",
+    "zhApprox": "盖-特"
+  },
+  {
+    "aliases": [
+      "赋值器"
+    ],
+    "breakdown": [
+      "Set: /ˈse/",
+      "ter: /tər/"
+    ],
+    "ipa": "/ˈsetər/",
+    "meaning": "赋值器，写入属性时触发的方法。",
+    "notes": "set 读“塞”，不要读成“西特”。",
+    "term": "Setter",
+    "zhApprox": "塞-特"
+  },
+  {
+    "aliases": [
+      "事件"
+    ],
+    "breakdown": [
+      "E: /ɪ/",
+      "vent: /ˈvent/"
+    ],
+    "ipa": "/ɪˈvent/",
+    "meaning": "事件，如点击、输入等触发的信号。",
+    "notes": "重音在 vent，首音读“伊”不是“艾”。",
+    "term": "Event",
+    "zhApprox": "伊-文特"
+  },
+  {
+    "aliases": [
+      "监听器"
+    ],
+    "breakdown": [
+      "Lis: /ˈlɪ/",
+      "ten: /sə/",
+      "ner: /nər/"
+    ],
+    "ipa": "/ˈlɪsənər/",
+    "meaning": "监听器，等待并处理事件的函数。",
+    "notes": "中间的 t 不发音，listen 的 t 是哑音。",
+    "term": "Listener",
+    "zhApprox": "利-瑟-纳"
+  },
+  {
+    "aliases": [
+      "冒泡"
+    ],
+    "breakdown": [
+      "Bub: /ˈbʌ/",
+      "bling: /blɪŋ/"
+    ],
+    "ipa": "/ˈbʌblɪŋ/",
+    "meaning": "冒泡，事件从内层向外层传播。",
+    "notes": "bub 读“巴”，不是“布”。",
+    "term": "Bubbling",
+    "zhApprox": "巴-布林"
+  },
+  {
+    "aliases": [
+      "捕获"
+    ],
+    "breakdown": [
+      "Cap: /ˈkæp/",
+      "tu: /tʃə/",
+      "ring: /rɪŋ/"
+    ],
+    "ipa": "/ˈkæptʃərɪŋ/",
+    "meaning": "捕获，事件从外层向内层传播。",
+    "notes": "tu 读 /tʃə/“彻”，不是“图”。",
+    "term": "Capturing",
+    "zhApprox": "卡普-彻-林"
+  },
+  {
+    "aliases": [
+      "委托"
+    ],
+    "breakdown": [
+      "De: /ˌde/",
+      "le: /lɪ/",
+      "ga: /ˈɡeɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/ˌdelɪˈɡeɪʃən/",
+    "meaning": "委托，如事件委托给父元素处理。",
+    "notes": "重音在 ga，读“盖”。",
+    "term": "Delegation",
+    "zhApprox": "戴-利-盖-申"
+  },
+  {
+    "breakdown": [
+      "Fetch: /fetʃ/"
+    ],
+    "ipa": "/fetʃ/",
+    "meaning": "浏览器原生网络请求 API。",
+    "notes": "结尾 tch 读“奇”，不要读成“费驰”拖长。",
+    "term": "Fetch",
+    "zhApprox": "费奇"
+  },
+  {
+    "breakdown": [
+      "A: /ˈeɪ/",
+      "jax: /dʒæks/"
+    ],
+    "ipa": "/ˈeɪdʒæks/",
+    "meaning": "异步请求技术，局部刷新页面数据。",
+    "notes": "首音读“艾”不是“阿”，jax 读“贾克斯”。",
+    "term": "Ajax",
+    "zhApprox": "艾-贾克斯"
+  },
+  {
+    "aliases": [
+      "跨域"
+    ],
+    "breakdown": [
+      "CORS: /kɔːrz/"
+    ],
+    "ipa": "/kɔːrz/",
+    "meaning": "跨域资源共享，浏览器同源策略的放行机制。",
+    "notes": "通常连读成一个词“科尔兹”，也可逐字母念。",
+    "term": "CORS",
+    "zhApprox": "科尔兹"
+  },
+  {
+    "aliases": [
+      "内容分发网络"
+    ],
+    "breakdown": [
+      "C: /siː/",
+      "D: /diː/",
+      "N: /en/"
+    ],
+    "ipa": "/ˌsiː diː ˈen/",
+    "meaning": "内容分发网络，就近缓存静态资源。",
+    "notes": "逐字母念，重音在最后一个字母。",
+    "term": "CDN",
+    "zhApprox": "西-迪-恩"
+  },
+  {
+    "aliases": [
+      "域名系统"
+    ],
+    "breakdown": [
+      "D: /diː/",
+      "N: /en/",
+      "S: /es/"
+    ],
+    "ipa": "/ˌdiː en ˈes/",
+    "meaning": "域名系统，把域名解析为 IP 地址。",
+    "notes": "逐字母念，不要连读。",
+    "term": "DNS",
+    "zhApprox": "迪-恩-艾斯"
+  },
+  {
+    "aliases": [
+      "超文本传输协议"
+    ],
+    "breakdown": [
+      "H: /eɪtʃ/",
+      "T: /tiː/",
+      "T: /tiː/",
+      "P: /piː/"
+    ],
+    "ipa": "/ˌeɪtʃ tiː tiː ˈpiː/",
+    "meaning": "超文本传输协议，Web 通信基础。",
+    "notes": "H 读“艾奇”，不是“黑奇”。",
+    "term": "HTTP",
+    "zhApprox": "艾奇-提-提-皮"
+  },
+  {
+    "breakdown": [
+      "T: /tiː/",
+      "C: /siː/",
+      "P: /piː/"
+    ],
+    "ipa": "/ˌtiː siː ˈpiː/",
+    "meaning": "传输控制协议，可靠有序的字节流传输。",
+    "notes": "逐字母念，重音在最后。",
+    "term": "TCP",
+    "zhApprox": "提-西-皮"
+  },
+  {
+    "breakdown": [
+      "U: /juː/",
+      "D: /diː/",
+      "P: /piː/"
+    ],
+    "ipa": "/ˌjuː diː ˈpiː/",
+    "meaning": "用户数据报协议，无连接快速传输。",
+    "notes": "U 读“优”，不要读成“乌”。",
+    "term": "UDP",
+    "zhApprox": "优-迪-皮"
+  },
+  {
+    "breakdown": [
+      "J: /ˈdʒeɪ/",
+      "SON: /sən/"
+    ],
+    "ipa": "/ˈdʒeɪsən/",
+    "meaning": "轻量级数据交换格式。",
+    "notes": "读“杰森”像人名，不要逐字母念。",
+    "term": "JSON",
+    "zhApprox": "杰-森"
+  },
+  {
+    "breakdown": [
+      "X: /eks/",
+      "M: /em/",
+      "L: /el/"
+    ],
+    "ipa": "/ˌeks em ˈel/",
+    "meaning": "可扩展标记语言。",
+    "notes": "X 读“艾克斯”，逐字母念。",
+    "term": "XML",
+    "zhApprox": "艾克斯-艾姆-艾欧"
+  },
+  {
+    "breakdown": [
+      "YA: /ˈjæ/",
+      "ML: /məl/"
+    ],
+    "ipa": "/ˈjæməl/",
+    "meaning": "人类可读的配置文件格式。",
+    "notes": "读“亚莫”像 camel 换首音，不要逐字母念。",
+    "term": "YAML",
+    "zhApprox": "亚-莫"
+  },
+  {
+    "breakdown": [
+      "TO: /ˈtɑː/",
+      "ML: /məl/"
+    ],
+    "ipa": "/ˈtɑːməl/",
+    "meaning": "简洁的配置文件格式，Rust 生态常用。",
+    "notes": "读“塔莫”，和 YAML 押韵，不要逐字母念。",
+    "term": "TOML",
+    "zhApprox": "塔-莫"
+  },
+  {
+    "breakdown": [
+      "Mark: /ˈmɑːrk/",
+      "down: /daʊn/"
+    ],
+    "ipa": "/ˈmɑːrkdaʊn/",
+    "meaning": "轻量级标记语言，写文档常用。",
+    "notes": "down 读“当”，不要读成“道恩”。",
+    "term": "Markdown",
+    "zhApprox": "马克-当"
+  },
+  {
+    "aliases": [
+      "服务器"
+    ],
+    "breakdown": [
+      "Ser: /ˈsɜːr/",
+      "ver: /vər/"
+    ],
+    "ipa": "/ˈsɜːrvər/",
+    "meaning": "服务器，提供服务的程序或机器。",
+    "notes": "ser 读“瑟”卷舌，不要读“赛尔沃”。",
+    "term": "Server",
+    "zhApprox": "瑟-沃"
+  },
+  {
+    "aliases": [
+      "客户端"
+    ],
+    "breakdown": [
+      "Cli: /ˈklaɪ/",
+      "ent: /ənt/"
+    ],
+    "ipa": "/ˈklaɪənt/",
+    "meaning": "客户端，发起请求的一方。",
+    "notes": "cli 读“克莱”，不是“克利”。",
+    "term": "Client",
+    "zhApprox": "克莱-嗯特"
+  },
+  {
+    "aliases": [
+      "请求"
+    ],
+    "breakdown": [
+      "Re: /rɪ/",
+      "quest: /ˈkwest/"
+    ],
+    "ipa": "/rɪˈkwest/",
+    "meaning": "请求，客户端向服务端发出的调用。",
+    "notes": "quest 读“奎斯特”，qu 读 /kw/。",
+    "term": "Request",
+    "zhApprox": "瑞-奎斯特"
+  },
+  {
+    "aliases": [
+      "响应"
+    ],
+    "breakdown": [
+      "Re: /rɪ/",
+      "sponse: /ˈspɑːns/"
+    ],
+    "ipa": "/rɪˈspɑːns/",
+    "meaning": "响应，服务端返回的结果。",
+    "notes": "重音在 sponse，不要读成“瑞斯盆斯”。",
+    "term": "Response",
+    "zhApprox": "瑞-斯庞斯"
+  },
+  {
+    "aliases": [
+      "请求头"
+    ],
+    "breakdown": [
+      "Head: /ˈhe/",
+      "der: /dər/"
+    ],
+    "ipa": "/ˈhedər/",
+    "meaning": "请求头或响应头，携带元信息。",
+    "notes": "head 读“海”，ea 读短 e 不是“希”。",
+    "term": "Header",
+    "zhApprox": "海-德"
+  },
+  {
+    "aliases": [
+      "重定向"
+    ],
+    "breakdown": [
+      "Re: /ˌriː/",
+      "di: /dɪ/",
+      "rect: /ˈrekt/"
+    ],
+    "ipa": "/ˌriːdɪˈrekt/",
+    "meaning": "重定向，把请求转到另一个地址。",
+    "notes": "重音在 rect，di 弱读“迪”。",
+    "term": "Redirect",
+    "zhApprox": "瑞-迪-瑞克特"
+  },
+  {
+    "aliases": [
+      "身份认证"
+    ],
+    "breakdown": [
+      "Au: /ɔː/",
+      "then: /ˌθen/",
+      "ti: /tɪ/",
+      "ca: /ˈkeɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/ɔːˌθentɪˈkeɪʃən/",
+    "meaning": "身份认证，确认你是谁。",
+    "notes": "th 读咬舌音 /θ/，重音在 ca。",
+    "term": "Authentication",
+    "zhApprox": "奥-森-提-凯-申"
+  },
+  {
+    "aliases": [
+      "授权"
+    ],
+    "breakdown": [
+      "Au: /ˌɔː/",
+      "tho: /θə/",
+      "ri: /rə/",
+      "za: /ˈzeɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/ˌɔːθərəˈzeɪʃən/",
+    "meaning": "授权，确认你能做什么。",
+    "notes": "和 authentication 区分：这个是“授权”，重音在 za。",
+    "term": "Authorization",
+    "zhApprox": "奥-瑟-瑞-载-申"
+  },
+  {
+    "aliases": [
+      "令牌"
+    ],
+    "breakdown": [
+      "To: /ˈtoʊ/",
+      "ken: /kən/"
+    ],
+    "ipa": "/ˈtoʊkən/",
+    "meaning": "令牌，身份凭证或文本切分单位。",
+    "notes": "to 读“托”不是“图”，ken 弱读。",
+    "term": "Token",
+    "zhApprox": "托-肯"
+  },
+  {
+    "breakdown": [
+      "Bear: /ˈbe/",
+      "er: /rər/"
+    ],
+    "ipa": "/ˈberər/",
+    "meaning": "持有者，Authorization 头中的令牌类型。",
+    "notes": "bear 读“贝”，不要读成“比尔”。",
+    "term": "Bearer",
+    "zhApprox": "贝-尔"
+  },
+  {
+    "aliases": [
+      "凭证"
+    ],
+    "breakdown": [
+      "Cre: /krɪ/",
+      "den: /ˈden/",
+      "tial: /ʃəl/"
+    ],
+    "ipa": "/krɪˈdenʃəl/",
+    "meaning": "凭证，如账号密码、密钥。",
+    "notes": "tial 读 /ʃəl/“秀”，不是“提欧”。",
+    "term": "Credential",
+    "zhApprox": "克瑞-丹-秀"
+  },
+  {
+    "aliases": [
+      "证书"
+    ],
+    "breakdown": [
+      "Cer: /sər/",
+      "ti: /ˈtɪ/",
+      "fi: /fɪ/",
+      "cate: /kət/"
+    ],
+    "ipa": "/sərˈtɪfɪkət/",
+    "meaning": "证书，HTTPS 加密通信的身份证明。",
+    "notes": "名词结尾 cate 弱读 /kət/，不是 /keɪt/。",
+    "term": "Certificate",
+    "zhApprox": "瑟-提-菲-克特"
+  },
+  {
+    "breakdown": [
+      "T: /tiː/",
+      "L: /el/",
+      "S: /es/"
+    ],
+    "ipa": "/ˌtiː el ˈes/",
+    "meaning": "传输层安全协议，HTTPS 的加密层。",
+    "notes": "逐字母念，是 SSL 的继任者。",
+    "term": "TLS",
+    "zhApprox": "提-艾欧-艾斯"
+  },
+  {
+    "breakdown": [
+      "S: /es/",
+      "S: /es/",
+      "H: /eɪtʃ/"
+    ],
+    "ipa": "/ˌes es ˈeɪtʃ/",
+    "meaning": "安全外壳协议，远程登录服务器。",
+    "notes": "H 读“艾奇”，结尾不要吞掉。",
+    "term": "SSH",
+    "zhApprox": "艾斯-艾斯-艾奇"
+  },
+  {
+    "aliases": [
+      "数据库"
+    ],
+    "breakdown": [
+      "Data: /ˈdeɪtə/",
+      "base: /beɪs/"
+    ],
+    "ipa": "/ˈdeɪtəˌbeɪs/",
+    "meaning": "数据库，结构化存储数据的系统。",
+    "notes": "data 美式常读“戴特”，base 读“贝斯”。",
+    "term": "Database",
+    "zhApprox": "戴-特-贝斯"
+  },
+  {
+    "aliases": [
+      "数据表"
+    ],
+    "breakdown": [
+      "Ta: /ˈteɪ/",
+      "ble: /bəl/"
+    ],
+    "ipa": "/ˈteɪbəl/",
+    "meaning": "数据表，行列组织的数据集合。",
+    "notes": "ta 读“泰”，ble 弱读“波”。",
+    "term": "Table",
+    "zhApprox": "泰-波"
+  },
+  {
+    "aliases": [
+      "列"
+    ],
+    "breakdown": [
+      "Co: /ˈkɑː/",
+      "lumn: /ləm/"
+    ],
+    "ipa": "/ˈkɑːləm/",
+    "meaning": "列，表中的字段。",
+    "notes": "结尾的 n 不发音，读“卡勒姆”不是“卡拉姆恩”。",
+    "term": "Column",
+    "zhApprox": "卡-勒姆"
+  },
+  {
+    "aliases": [
+      "索引"
+    ],
+    "breakdown": [
+      "In: /ˈɪn/",
+      "dex: /deks/"
+    ],
+    "ipa": "/ˈɪndeks/",
+    "meaning": "索引，加速数据库查询的数据结构。",
+    "notes": "dex 读“戴克斯”，重音在前面。",
+    "term": "Index",
+    "zhApprox": "因-戴克斯"
+  },
+  {
+    "aliases": [
+      "查询"
+    ],
+    "breakdown": [
+      "Que: /ˈkwɪ/",
+      "ry: /ri/"
+    ],
+    "ipa": "/ˈkwɪri/",
+    "meaning": "查询，向数据库或接口索取数据。",
+    "notes": "que 读“奎”，不是“库瑞”或“克瑞”。",
+    "term": "Query",
+    "zhApprox": "奎-瑞"
+  },
+  {
+    "aliases": [
+      "连接查询"
+    ],
+    "breakdown": [
+      "Join: /dʒɔɪn/"
+    ],
+    "ipa": "/dʒɔɪn/",
+    "meaning": "连接查询，把多张表按条件合并。",
+    "notes": "oi 读“卓因”一个滑音，不要拆开。",
+    "term": "Join",
+    "zhApprox": "卓因"
+  },
+  {
+    "aliases": [
+      "约束"
+    ],
+    "breakdown": [
+      "Con: /kən/",
+      "straint: /ˈstreɪnt/"
+    ],
+    "ipa": "/kənˈstreɪnt/",
+    "meaning": "约束，如唯一、非空、外键限制。",
+    "notes": "straint 读“斯特润特”，ai 读“润”里的长音。",
+    "term": "Constraint",
+    "zhApprox": "肯-斯特润特"
+  },
+  {
+    "aliases": [
+      "规范化"
+    ],
+    "breakdown": [
+      "Nor: /ˌnɔːr/",
+      "ma: /mə/",
+      "li: /lə/",
+      "za: /ˈzeɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/ˌnɔːrmələˈzeɪʃən/",
+    "meaning": "规范化，数据库表结构去冗余设计。",
+    "notes": "重音在 za，前面几节都弱读。",
+    "term": "Normalization",
+    "zhApprox": "诺-莫-勒-载-申"
+  },
+  {
+    "breakdown": [
+      "A: /ˈæ/",
+      "CID: /sɪd/"
+    ],
+    "ipa": "/ˈæsɪd/",
+    "meaning": "事务的原子性、一致性、隔离性、持久性。",
+    "notes": "连读成“艾瑟德”像 acid，不要逐字母念。",
+    "term": "ACID",
+    "zhApprox": "艾-瑟德"
+  },
+  {
+    "aliases": [
+      "非关系型数据库"
+    ],
+    "breakdown": [
+      "No: /ˌnoʊ/",
+      "SQL: /ˈsiːkwəl/"
+    ],
+    "ipa": "/ˌnoʊ ˈsiːkwəl/",
+    "meaning": "非关系型数据库的统称。",
+    "notes": "SQL 常读“西夸”（sequel），NoSQL 读“诺西夸”。",
+    "term": "NoSQL",
+    "zhApprox": "诺-西-夸"
+  },
+  {
+    "breakdown": [
+      "S: /es/",
+      "Q: /kjuː/",
+      "Lite: /laɪt/"
+    ],
+    "ipa": "/ˌes kjuː ˈlaɪt/",
+    "meaning": "轻量级嵌入式关系数据库。",
+    "notes": "官方读法逐字母加 lite，也有人读“西夸莱特”。",
+    "term": "SQLite",
+    "zhApprox": "艾斯-丘-莱特"
+  },
+  {
+    "breakdown": [
+      "Ma: /mə/",
+      "ri: /ˈriː/",
+      "a: /ə/",
+      "DB: /diː biː/"
+    ],
+    "ipa": "/məˈriːə ˌdiː ˈbiː/",
+    "meaning": "MySQL 的开源分支数据库。",
+    "notes": "Maria 重音在 ri，读“玛瑞亚”。",
+    "term": "MariaDB",
+    "zhApprox": "玛-瑞-亚-迪-比"
+  },
+  {
+    "breakdown": [
+      "Ca: /kə/",
+      "ssan: /ˈsæn/",
+      "dra: /drə/"
+    ],
+    "ipa": "/kəˈsændrə/",
+    "meaning": "分布式宽列数据库。",
+    "notes": "重音在 ssan，首音节弱读。",
+    "term": "Cassandra",
+    "zhApprox": "克-桑-德拉"
+  },
+  {
+    "breakdown": [
+      "Dy: /ˈdaɪ/",
+      "na: /nə/",
+      "mo: /moʊ/",
+      "DB: /diː biː/"
+    ],
+    "ipa": "/ˈdaɪnəmoʊ ˌdiː ˈbiː/",
+    "meaning": "AWS 的托管键值数据库。",
+    "notes": "dy 读“戴”，不是“迪”。",
+    "term": "DynamoDB",
+    "zhApprox": "戴-纳-莫-迪-比"
+  },
+  {
+    "breakdown": [
+      "Fire: /ˈfaɪər/",
+      "base: /beɪs/"
+    ],
+    "ipa": "/ˈfaɪərˌbeɪs/",
+    "meaning": "谷歌的后端即服务平台。",
+    "notes": "fire 读“法尔”，base 读“贝斯”。",
+    "term": "Firebase",
+    "zhApprox": "法尔-贝斯"
+  },
+  {
+    "breakdown": [
+      "Su: /ˈsuː/",
+      "pa: /pə/",
+      "base: /beɪs/"
+    ],
+    "ipa": "/ˈsuːpəˌbeɪs/",
+    "meaning": "开源的 Firebase 替代后端平台。",
+    "notes": "supa 读“苏珀”，pa 弱读。",
+    "term": "Supabase",
+    "zhApprox": "苏-珀-贝斯"
+  },
+  {
+    "breakdown": [
+      "Pris: /ˈprɪz/",
+      "ma: /mə/"
+    ],
+    "ipa": "/ˈprɪzmə/",
+    "meaning": "TypeScript 生态的 ORM 工具。",
+    "notes": "s 读浊音 /z/，读“普瑞兹玛”。",
+    "term": "Prisma",
+    "zhApprox": "普瑞兹-玛"
+  },
+  {
+    "aliases": [
+      "无服务器"
+    ],
+    "breakdown": [
+      "Server: /ˈsɜːrvər/",
+      "less: /ləs/"
+    ],
+    "ipa": "/ˈsɜːrvərləs/",
+    "meaning": "无服务器架构，按调用付费的云函数。",
+    "notes": "less 弱读“勒斯”，重音在 server。",
+    "term": "Serverless",
+    "zhApprox": "瑟-沃-勒斯"
+  },
+  {
+    "aliases": [
+      "云函数"
+    ],
+    "breakdown": [
+      "Lam: /ˈlæm/",
+      "bda: /də/"
+    ],
+    "ipa": "/ˈlæmdə/",
+    "meaning": "希腊字母 λ，也指匿名函数或 AWS 云函数。",
+    "notes": "b 不发音，读“兰达”不是“兰布达”。",
+    "term": "Lambda",
+    "zhApprox": "兰-达"
+  },
+  {
+    "aliases": [
+      "容器"
+    ],
+    "breakdown": [
+      "Con: /kən/",
+      "tai: /ˈteɪ/",
+      "ner: /nər/"
+    ],
+    "ipa": "/kənˈteɪnər/",
+    "meaning": "容器，隔离打包应用运行环境。",
+    "notes": "重音在 tai，读“肯泰纳”。",
+    "term": "Container",
+    "zhApprox": "肯-泰-纳"
+  },
+  {
+    "aliases": [
+      "数据卷"
+    ],
+    "breakdown": [
+      "Vo: /ˈvɑː/",
+      "lume: /ljəm/"
+    ],
+    "ipa": "/ˈvɑːljəm/",
+    "meaning": "数据卷，容器持久化存储挂载。",
+    "notes": "lume 读“柳姆”带 y 音，不要读“鲁姆”。",
+    "term": "Volume",
+    "zhApprox": "瓦-柳姆"
+  },
+  {
+    "aliases": [
+      "仓库",
+      "注册表"
+    ],
+    "breakdown": [
+      "Re: /ˈre/",
+      "gi: /dʒɪ/",
+      "stry: /stri/"
+    ],
+    "ipa": "/ˈredʒɪstri/",
+    "meaning": "镜像仓库或包注册表。",
+    "notes": "gi 读 /dʒɪ/“吉”，不是“记”。",
+    "term": "Registry",
+    "zhApprox": "瑞-吉-斯特瑞"
+  },
+  {
+    "aliases": [
+      "流水线"
+    ],
+    "breakdown": [
+      "Pipe: /ˈpaɪp/",
+      "line: /laɪn/"
+    ],
+    "ipa": "/ˈpaɪpˌlaɪn/",
+    "meaning": "流水线，CI/CD 的自动化流程。",
+    "notes": "pipe 读“派普”，line 读“莱恩”。",
+    "term": "Pipeline",
+    "zhApprox": "派普-莱恩"
+  },
+  {
+    "aliases": [
+      "部署"
+    ],
+    "breakdown": [
+      "De: /dɪ/",
+      "ploy: /ˈplɔɪ/",
+      "ment: /mənt/"
+    ],
+    "ipa": "/dɪˈplɔɪmənt/",
+    "meaning": "部署，把应用发布到生产环境。",
+    "notes": "ploy 读“普洛伊”，重音在此。",
+    "term": "Deployment",
+    "zhApprox": "迪-普洛伊-门特"
+  },
+  {
+    "aliases": [
+      "回滚"
+    ],
+    "breakdown": [
+      "Roll: /ˈroʊl/",
+      "back: /bæk/"
+    ],
+    "ipa": "/ˈroʊlˌbæk/",
+    "meaning": "回滚，撤销部署或事务。",
+    "notes": "roll 读“柔”，back 读“拜克”。",
+    "term": "Rollback",
+    "zhApprox": "柔-拜克"
+  },
+  {
+    "aliases": [
+      "金丝雀发布"
+    ],
+    "breakdown": [
+      "Ca: /kə/",
+      "na: /ˈne/",
+      "ry: /ri/"
+    ],
+    "ipa": "/kəˈneri/",
+    "meaning": "金丝雀发布，先给少量用户的新版本。",
+    "notes": "重音在 na，读“克奈瑞”。",
+    "term": "Canary",
+    "zhApprox": "克-奈-瑞"
+  },
+  {
+    "aliases": [
+      "监控"
+    ],
+    "breakdown": [
+      "Mo: /ˈmɑː/",
+      "ni: /nɪ/",
+      "to: /tə/",
+      "ring: /rɪŋ/"
+    ],
+    "ipa": "/ˈmɑːnɪtərɪŋ/",
+    "meaning": "监控，持续观测系统指标。",
+    "notes": "mo 读“马”，不要读“莫尼托林”。",
+    "term": "Monitoring",
+    "zhApprox": "马-尼-特-林"
+  },
+  {
+    "aliases": [
+      "日志"
+    ],
+    "breakdown": [
+      "Log: /ˈlɔːɡ/",
+      "ging: /ɪŋ/"
+    ],
+    "ipa": "/ˈlɔːɡɪŋ/",
+    "meaning": "日志记录。",
+    "notes": "log 读“劳格”，o 是长音。",
+    "term": "Logging",
+    "zhApprox": "劳-ging"
+  },
+  {
+    "aliases": [
+      "链路追踪"
+    ],
+    "breakdown": [
+      "Tra: /ˈtreɪ/",
+      "cing: /sɪŋ/"
+    ],
+    "ipa": "/ˈtreɪsɪŋ/",
+    "meaning": "链路追踪，跟踪请求全路径。",
+    "notes": "tra 读“崔”，不要读“特拉星”。",
+    "term": "Tracing",
+    "zhApprox": "崔-星"
+  },
+  {
+    "aliases": [
+      "指标"
+    ],
+    "breakdown": [
+      "Me: /ˈme/",
+      "trics: /trɪks/"
+    ],
+    "ipa": "/ˈmetrɪks/",
+    "meaning": "指标，如 QPS、延迟、错误率。",
+    "notes": "me 读“麦”，trics 读“崔克斯”。",
+    "term": "Metrics",
+    "zhApprox": "麦-崔克斯"
+  },
+  {
+    "aliases": [
+      "仪表盘"
+    ],
+    "breakdown": [
+      "Dash: /ˈdæʃ/",
+      "board: /bɔːrd/"
+    ],
+    "ipa": "/ˈdæʃˌbɔːrd/",
+    "meaning": "仪表盘，集中展示数据面板。",
+    "notes": "dash 读“代什”，board 读“波德”。",
+    "term": "Dashboard",
+    "zhApprox": "代什-波德"
+  },
+  {
+    "breakdown": [
+      "Gra: /ɡrə/",
+      "fa: /ˈfɑː/",
+      "na: /nə/"
+    ],
+    "ipa": "/ɡrəˈfɑːnə/",
+    "meaning": "开源监控数据可视化平台。",
+    "notes": "重音在 fa，首音节弱读。",
+    "term": "Grafana",
+    "zhApprox": "格瑞-法-纳"
+  },
+  {
+    "breakdown": [
+      "Pro: /prə/",
+      "me: /ˈmiː/",
+      "the: /θi/",
+      "us: /əs/"
+    ],
+    "ipa": "/prəˈmiːθiəs/",
+    "meaning": "开源监控与告警系统。",
+    "notes": "th 读咬舌音 /θ/，重音在 me。",
+    "term": "Prometheus",
+    "zhApprox": "珀-米-西-厄斯"
+  },
+  {
+    "breakdown": [
+      "Sen: /ˈsen/",
+      "try: /tri/"
+    ],
+    "ipa": "/ˈsentri/",
+    "meaning": "错误监控与崩溃报告平台。",
+    "notes": "try 读“崔”，不要读“特瑞”。",
+    "term": "Sentry",
+    "zhApprox": "森-崔"
+  },
+  {
+    "breakdown": [
+      "Git: /ˈɡɪt/",
+      "Lab: /læb/"
+    ],
+    "ipa": "/ˈɡɪtˌlæb/",
+    "meaning": "代码托管与 CI/CD 平台。",
+    "notes": "lab 读“莱布”，a 是短音。",
+    "term": "GitLab",
+    "zhApprox": "给特-莱布"
+  },
+  {
+    "breakdown": [
+      "Bit: /ˈbɪt/",
+      "buck: /bʌ/",
+      "et: /kɪt/"
+    ],
+    "ipa": "/ˈbɪtˌbʌkɪt/",
+    "meaning": "Atlassian 的代码托管平台。",
+    "notes": "buck 读“巴”，u 是短音。",
+    "term": "Bitbucket",
+    "zhApprox": "比特-巴-克特"
+  },
+  {
+    "aliases": [
+      "分支"
+    ],
+    "breakdown": [
+      "Branch: /bræntʃ/"
+    ],
+    "ipa": "/bræntʃ/",
+    "meaning": "分支，代码的独立开发线。",
+    "notes": "a 读“兰”里的短音，结尾 ch 读“奇”。",
+    "term": "Branch",
+    "zhApprox": "布兰奇"
+  },
+  {
+    "aliases": [
+      "合并"
+    ],
+    "breakdown": [
+      "Merge: /mɜːrdʒ/"
+    ],
+    "ipa": "/mɜːrdʒ/",
+    "meaning": "合并，把分支代码并入主线。",
+    "notes": "er 读卷舌“默”，结尾 ge 读“吉”。",
+    "term": "Merge",
+    "zhApprox": "默吉"
+  },
+  {
+    "aliases": [
+      "变基"
+    ],
+    "breakdown": [
+      "Re: /riː/",
+      "base: /ˈbeɪs/"
+    ],
+    "ipa": "/riːˈbeɪs/",
+    "meaning": "变基，把提交移到另一个基底上。",
+    "notes": "base 读“贝斯”，重音在后。",
+    "term": "Rebase",
+    "zhApprox": "瑞-贝斯"
+  },
+  {
+    "aliases": [
+      "暂存"
+    ],
+    "breakdown": [
+      "Stash: /stæʃ/"
+    ],
+    "ipa": "/stæʃ/",
+    "meaning": "暂存未提交的修改。",
+    "notes": "a 读短音“代”，sh 读“什”。",
+    "term": "Stash",
+    "zhApprox": "斯代什"
+  },
+  {
+    "aliases": [
+      "提交"
+    ],
+    "breakdown": [
+      "Com: /kə/",
+      "mit: /ˈmɪt/"
+    ],
+    "ipa": "/kəˈmɪt/",
+    "meaning": "提交，把修改保存到仓库历史。",
+    "notes": "重音在 mit，首音节弱读“克”。",
+    "term": "Commit",
+    "zhApprox": "克-米特"
+  },
+  {
+    "aliases": [
+      "议题"
+    ],
+    "breakdown": [
+      "Is: /ˈɪ/",
+      "sue: /ʃuː/"
+    ],
+    "ipa": "/ˈɪʃuː/",
+    "meaning": "议题，缺陷或需求的跟踪条目。",
+    "notes": "ss 读 /ʃ/“秀”，不要读“伊苏”。",
+    "term": "Issue",
+    "zhApprox": "伊-秀"
+  },
+  {
+    "aliases": [
+      "里程碑"
+    ],
+    "breakdown": [
+      "Mile: /ˈmaɪl/",
+      "stone: /stoʊn/"
+    ],
+    "ipa": "/ˈmaɪlˌstoʊn/",
+    "meaning": "里程碑，阶段性目标节点。",
+    "notes": "mile 读“迈欧”，stone 读“斯通”。",
+    "term": "Milestone",
+    "zhApprox": "迈欧-斯通"
+  },
+  {
+    "aliases": [
+      "发布"
+    ],
+    "breakdown": [
+      "Re: /rɪ/",
+      "lease: /ˈliːs/"
+    ],
+    "ipa": "/rɪˈliːs/",
+    "meaning": "发布版本或发布动作。",
+    "notes": "lease 读“利斯”，s 是清音。",
+    "term": "Release",
+    "zhApprox": "瑞-利斯"
+  },
+  {
+    "aliases": [
+      "语义化版本"
+    ],
+    "breakdown": [
+      "Sem: /ˈsem/",
+      "Ver: /vɜːr/"
+    ],
+    "ipa": "/ˈsemˌvɜːr/",
+    "meaning": "语义化版本，如 1.2.3。",
+    "notes": "semantic versioning 的缩写连读。",
+    "term": "SemVer",
+    "zhApprox": "森-沃"
+  },
+  {
+    "aliases": [
+      "更新日志"
+    ],
+    "breakdown": [
+      "Change: /ˈtʃeɪndʒ/",
+      "log: /lɔːɡ/"
+    ],
+    "ipa": "/ˈtʃeɪndʒˌlɔːɡ/",
+    "meaning": "更新日志，记录每个版本的变更。",
+    "notes": "change 读“陈吉”，不要读“昌吉”。",
+    "term": "Changelog",
+    "zhApprox": "陈吉-劳格"
+  },
+  {
+    "aliases": [
+      "许可证"
+    ],
+    "breakdown": [
+      "Li: /ˈlaɪ/",
+      "cense: /səns/"
+    ],
+    "ipa": "/ˈlaɪsəns/",
+    "meaning": "许可证，如 MIT、Apache 开源协议。",
+    "notes": "li 读“莱”，cense 弱读“森斯”。",
+    "term": "License",
+    "zhApprox": "莱-森斯"
+  },
+  {
+    "aliases": [
+      "仓库",
+      "repo"
+    ],
+    "breakdown": [
+      "Re: /rɪ/",
+      "po: /ˈpɑː/",
+      "si: /zə/",
+      "to: /ˌtɔː/",
+      "ry: /ri/"
+    ],
+    "ipa": "/rɪˈpɑːzəˌtɔːri/",
+    "meaning": "代码仓库。",
+    "notes": "常缩写 repo，重音在 po，s 读浊音 /z/。",
+    "term": "Repository",
+    "zhApprox": "瑞-帕-兹-托-瑞"
+  },
+  {
+    "aliases": [
+      "派生"
+    ],
+    "breakdown": [
+      "Fork: /fɔːrk/"
+    ],
+    "ipa": "/fɔːrk/",
+    "meaning": "派生仓库到自己账号下。",
+    "notes": "or 读“福”卷舌，不要读“佛克”太短。",
+    "term": "Fork",
+    "zhApprox": "福克"
+  },
+  {
+    "aliases": [
+      "克隆"
+    ],
+    "breakdown": [
+      "Clone: /kloʊn/"
+    ],
+    "ipa": "/kloʊn/",
+    "meaning": "克隆仓库到本地。",
+    "notes": "读“克隆”即可，o 是双元音。",
+    "term": "Clone",
+    "zhApprox": "克隆"
+  },
+  {
+    "aliases": [
+      "检出"
+    ],
+    "breakdown": [
+      "Check: /ˈtʃek/",
+      "out: /aʊt/"
+    ],
+    "ipa": "/ˈtʃekˌaʊt/",
+    "meaning": "切换分支或检出文件。",
+    "notes": "check 读“切克”，out 读“奥特”。",
+    "term": "Checkout",
+    "zhApprox": "切克-奥特"
+  },
+  {
+    "aliases": [
+      "排序"
+    ],
+    "breakdown": [
+      "Sor: /ˈsɔːr/",
+      "ting: /tɪŋ/"
+    ],
+    "ipa": "/ˈsɔːrtɪŋ/",
+    "meaning": "排序算法的统称。",
+    "notes": "sor 读“索”卷舌，不要读“骚廷”。",
+    "term": "Sorting",
+    "zhApprox": "索-廷"
+  },
+  {
+    "aliases": [
+      "图"
+    ],
+    "breakdown": [
+      "Graph: /ɡræf/"
+    ],
+    "ipa": "/ɡræf/",
+    "meaning": "图，由顶点和边组成的数据结构。",
+    "notes": "ph 读 /f/，a 读短音“拉”。",
+    "term": "Graph",
+    "zhApprox": "格拉夫"
+  },
+  {
+    "aliases": [
+      "栈"
+    ],
+    "breakdown": [
+      "Stack: /stæk/"
+    ],
+    "ipa": "/stæk/",
+    "meaning": "栈，后进先出的数据结构。",
+    "notes": "a 读“代”短音，不要读“斯塔克”。",
+    "term": "Stack",
+    "zhApprox": "斯代克"
+  },
+  {
+    "aliases": [
+      "堆"
+    ],
+    "breakdown": [
+      "Heap: /hiːp/"
+    ],
+    "ipa": "/hiːp/",
+    "meaning": "堆，优先队列的底层结构。",
+    "notes": "ea 读长音“希”，不是“海普”。",
+    "term": "Heap",
+    "zhApprox": "希普"
+  },
+  {
+    "aliases": [
+      "字典树"
+    ],
+    "breakdown": [
+      "Trie: /traɪ/"
+    ],
+    "ipa": "/traɪ/",
+    "meaning": "字典树，按字符逐层存储字符串。",
+    "notes": "读“踹”同 try，也有人读“特瑞”同 tree。",
+    "term": "Trie",
+    "zhApprox": "踹"
+  },
+  {
+    "aliases": [
+      "复杂度"
+    ],
+    "breakdown": [
+      "Com: /kəm/",
+      "plex: /ˈplek/",
+      "i: /sə/",
+      "ty: /ti/"
+    ],
+    "ipa": "/kəmˈpleksəti/",
+    "meaning": "复杂度，算法的时间与空间开销。",
+    "notes": "重音在 plex，读“普莱克”。",
+    "term": "Complexity",
+    "zhApprox": "肯-普莱克-瑟-提"
+  },
+  {
+    "aliases": [
+      "迭代"
+    ],
+    "breakdown": [
+      "I: /ˌɪ/",
+      "te: /tə/",
+      "ra: /ˈreɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/ˌɪtəˈreɪʃən/",
+    "meaning": "迭代，重复执行同一过程。",
+    "notes": "重音在 ra，读“瑞”。",
+    "term": "Iteration",
+    "zhApprox": "伊-特-瑞-申"
+  },
+  {
+    "aliases": [
+      "遍历"
+    ],
+    "breakdown": [
+      "Tra: /trə/",
+      "ver: /ˈvɜːr/",
+      "sal: /səl/"
+    ],
+    "ipa": "/trəˈvɜːrsəl/",
+    "meaning": "遍历，系统访问每个节点。",
+    "notes": "重音在 ver，读“沃”卷舌。",
+    "term": "Traversal",
+    "zhApprox": "特瑞-沃-索"
+  },
+  {
+    "aliases": [
+      "最短路径算法"
+    ],
+    "breakdown": [
+      "Dijk: /ˈdaɪk/",
+      "stra: /strə/"
+    ],
+    "ipa": "/ˈdaɪkstrə/",
+    "meaning": "最短路径算法，以发明者命名。",
+    "notes": "荷兰人名，读“戴克斯特拉”，ij 读“艾”。",
+    "term": "Dijkstra",
+    "zhApprox": "戴克斯-特拉"
+  },
+  {
+    "aliases": [
+      "贪心"
+    ],
+    "breakdown": [
+      "Gree: /ˈɡriː/",
+      "dy: /di/"
+    ],
+    "ipa": "/ˈɡriːdi/",
+    "meaning": "贪心算法，每步取局部最优。",
+    "notes": "gree 读“格瑞”长音，不要读“格雷迪”。",
+    "term": "Greedy",
+    "zhApprox": "格瑞-迪"
+  },
+  {
+    "aliases": [
+      "回溯"
+    ],
+    "breakdown": [
+      "Back: /ˈbæk/",
+      "track: /ˌtræk/",
+      "ing: /ɪŋ/"
+    ],
+    "ipa": "/ˈbækˌtrækɪŋ/",
+    "meaning": "回溯，试探失败后退回重选。",
+    "notes": "back 读“拜克”，track 读“踹克”。",
+    "term": "Backtracking",
+    "zhApprox": "拜克-踹-金"
+  },
+  {
+    "aliases": [
+      "机器学习",
+      "ML"
+    ],
+    "breakdown": [
+      "Ma: /mə/",
+      "chine: /ˈʃiːn/",
+      "Learn: /ˈlɜːr/",
+      "ing: /nɪŋ/"
+    ],
+    "ipa": "/məˈʃiːn ˈlɜːrnɪŋ/",
+    "meaning": "机器学习，从数据中学习规律。",
+    "notes": "chine 读“申”不是“钦”，learn 读“勒”卷舌。",
+    "term": "Machine Learning",
+    "zhApprox": "么-申-勒-宁"
+  },
+  {
+    "aliases": [
+      "神经"
+    ],
+    "breakdown": [
+      "Neu: /ˈnʊ/",
+      "ral: /rəl/"
+    ],
+    "ipa": "/ˈnʊrəl/",
+    "meaning": "神经的，如神经网络。",
+    "notes": "neu 读“努”，不要读“纽若”。",
+    "term": "Neural",
+    "zhApprox": "努-若"
+  },
+  {
+    "aliases": [
+      "变换器架构"
+    ],
+    "breakdown": [
+      "Trans: /træns/",
+      "form: /ˈfɔːr/",
+      "er: /mər/"
+    ],
+    "ipa": "/trænsˈfɔːrmər/",
+    "meaning": "基于注意力机制的深度学习架构。",
+    "notes": "重音在 form，和 CSS 的 transform 同源。",
+    "term": "Transformer",
+    "zhApprox": "川斯-福-么"
+  },
+  {
+    "aliases": [
+      "注意力"
+    ],
+    "breakdown": [
+      "At: /ə/",
+      "ten: /ˈten/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/əˈtenʃən/",
+    "meaning": "注意力机制，模型聚焦关键信息。",
+    "notes": "重音在 ten，首音弱读。",
+    "term": "Attention",
+    "zhApprox": "额-腾-申"
+  },
+  {
+    "aliases": [
+      "嵌入",
+      "向量化"
+    ],
+    "breakdown": [
+      "Em: /ɪm/",
+      "bed: /ˈbe/",
+      "ding: /dɪŋ/"
+    ],
+    "ipa": "/ɪmˈbedɪŋ/",
+    "meaning": "嵌入，把文本映射为向量。",
+    "notes": "bed 读“贝”，重音在此。",
+    "term": "Embedding",
+    "zhApprox": "因-贝-丁"
+  },
+  {
+    "aliases": [
+      "分词器"
+    ],
+    "breakdown": [
+      "To: /ˈtoʊ/",
+      "ke: /kə/",
+      "ni: /ˌnaɪ/",
+      "zer: /zər/"
+    ],
+    "ipa": "/ˈtoʊkəˌnaɪzər/",
+    "meaning": "分词器，把文本切成 token。",
+    "notes": "ni 读“奈”，不要读“尼”。",
+    "term": "Tokenizer",
+    "zhApprox": "托-克-奈-泽"
+  },
+  {
+    "aliases": [
+      "推理"
+    ],
+    "breakdown": [
+      "In: /ˈɪn/",
+      "fe: /fə/",
+      "rence: /rəns/"
+    ],
+    "ipa": "/ˈɪnfərəns/",
+    "meaning": "推理，用训练好的模型做预测。",
+    "notes": "重音在最前，不要读成动词 infer 的重音。",
+    "term": "Inference",
+    "zhApprox": "因-弗-润斯"
+  },
+  {
+    "aliases": [
+      "数据集"
+    ],
+    "breakdown": [
+      "Data: /ˈdeɪtə/",
+      "set: /set/"
+    ],
+    "ipa": "/ˈdeɪtəˌset/",
+    "meaning": "数据集，训练或评测用的数据集合。",
+    "notes": "set 读“赛特”，e 是短音。",
+    "term": "Dataset",
+    "zhApprox": "戴-特-赛特"
+  },
+  {
+    "aliases": [
+      "提示词"
+    ],
+    "breakdown": [
+      "Prompt: /prɑːmpt/"
+    ],
+    "ipa": "/prɑːmpt/",
+    "meaning": "提示词，给大模型的输入指令。",
+    "notes": "o 读“朗”里的音，结尾 mpt 三个辅音都要带。",
+    "term": "Prompt",
+    "zhApprox": "普朗普特"
+  },
+  {
+    "aliases": [
+      "向量"
+    ],
+    "breakdown": [
+      "Vec: /ˈvek/",
+      "tor: /tər/"
+    ],
+    "ipa": "/ˈvektər/",
+    "meaning": "向量，有方向和大小的量。",
+    "notes": "vec 读“维克”，不要读“威克特”。",
+    "term": "Vector",
+    "zhApprox": "维克-特"
+  },
+  {
+    "aliases": [
+      "张量"
+    ],
+    "breakdown": [
+      "Ten: /ˈten/",
+      "sor: /sər/"
+    ],
+    "ipa": "/ˈtensər/",
+    "meaning": "张量，多维数组的数学抽象。",
+    "notes": "sor 弱读“瑟”，重音在 ten。",
+    "term": "Tensor",
+    "zhApprox": "腾-瑟"
+  },
+  {
+    "breakdown": [
+      "Py: /ˈpaɪ/",
+      "Torch: /tɔːrtʃ/"
+    ],
+    "ipa": "/ˈpaɪˌtɔːrtʃ/",
+    "meaning": "主流深度学习框架。",
+    "notes": "Py 读“派”同 Python 开头，torch 读“托奇”。",
+    "term": "PyTorch",
+    "zhApprox": "派-托奇"
+  },
+  {
+    "breakdown": [
+      "Tensor: /ˈtensər/",
+      "Flow: /floʊ/"
+    ],
+    "ipa": "/ˈtensərˌfloʊ/",
+    "meaning": "谷歌的深度学习框架。",
+    "notes": "flow 读“弗楼”，不要读“弗劳”。",
+    "term": "TensorFlow",
+    "zhApprox": "腾-瑟-弗楼"
+  },
+  {
+    "breakdown": [
+      "Lang: /ˈlæŋ/",
+      "Chain: /tʃeɪn/"
+    ],
+    "ipa": "/ˈlæŋˌtʃeɪn/",
+    "meaning": "构建大模型应用的开发框架。",
+    "notes": "lang 读“兰”带鼻音，chain 读“陈”。",
+    "term": "LangChain",
+    "zhApprox": "兰-陈"
+  },
+  {
+    "aliases": [
+      "过拟合"
+    ],
+    "breakdown": [
+      "Over: /ˌoʊvər/",
+      "fit: /ˈfɪ/",
+      "ting: /tɪŋ/"
+    ],
+    "ipa": "/ˌoʊvərˈfɪtɪŋ/",
+    "meaning": "过拟合，模型记住了训练数据噪声。",
+    "notes": "重音在 fit，读“菲”。",
+    "term": "Overfitting",
+    "zhApprox": "欧-沃-菲-廷"
+  },
+  {
+    "aliases": [
+      "轮次"
+    ],
+    "breakdown": [
+      "E: /ˈe/",
+      "poch: /pək/"
+    ],
+    "ipa": "/ˈepək/",
+    "meaning": "训练轮次，完整遍历一次数据集。",
+    "notes": "ch 读 /k/，读“艾珀克”不是“伊坡奇”。",
+    "term": "Epoch",
+    "zhApprox": "艾-珀克"
+  },
+  {
+    "aliases": [
+      "批次"
+    ],
+    "breakdown": [
+      "Batch: /bætʃ/"
+    ],
+    "ipa": "/bætʃ/",
+    "meaning": "批次，一次处理的一组数据。",
+    "notes": "a 读“拜”短音，tch 读“奇”。",
+    "term": "Batch",
+    "zhApprox": "拜奇"
+  },
+  {
+    "aliases": [
+      "字符"
+    ],
+    "breakdown": [
+      "Char: /kɑːr/"
+    ],
+    "ipa": "/kɑːr/",
+    "meaning": "字符类型，C 语言等的基本类型。",
+    "notes": "源自 character，多数人读“卡尔”，也有人读“恰尔”。",
+    "term": "Char",
+    "zhApprox": "卡尔"
+  },
+  {
+    "aliases": [
+      "高度"
+    ],
+    "breakdown": [
+      "Height: /haɪt/"
+    ],
+    "ipa": "/haɪt/",
+    "meaning": "高度，CSS 盒模型属性。",
+    "notes": "读“海特”同 high 加 t，gh 不发音，不要读“嘿特”。",
+    "term": "Height",
+    "zhApprox": "海特"
+  },
+  {
+    "aliases": [
+      "宽度"
+    ],
+    "breakdown": [
+      "Width: /wɪdθ/"
+    ],
+    "ipa": "/wɪdθ/",
+    "meaning": "宽度，CSS 盒模型属性。",
+    "notes": "结尾 th 咬舌读 /θ/，不要读成“威斯”。",
+    "term": "Width",
+    "zhApprox": "威德斯"
+  },
+  {
+    "aliases": [
+      "深度"
+    ],
+    "breakdown": [
+      "Depth: /depθ/"
+    ],
+    "ipa": "/depθ/",
+    "meaning": "深度，如递归深度、景深。",
+    "notes": "结尾 pth 三个辅音连读，th 咬舌。",
+    "term": "Depth",
+    "zhApprox": "戴普斯"
+  },
+  {
+    "aliases": [
+      "长度"
+    ],
+    "breakdown": [
+      "Length: /leŋθ/"
+    ],
+    "ipa": "/leŋθ/",
+    "meaning": "长度，数组或字符串的元素个数。",
+    "notes": "ng 后接咬舌 th，读“冷斯”不要读“伦斯”。",
+    "term": "Length",
+    "zhApprox": "冷斯"
+  },
+  {
+    "aliases": [
+      "归档"
+    ],
+    "breakdown": [
+      "Ar: /ˈɑːr/",
+      "chive: /kaɪv/"
+    ],
+    "ipa": "/ˈɑːrkaɪv/",
+    "meaning": "归档或压缩包文件。",
+    "notes": "ch 读 /k/，读“阿尔凯夫”不是“阿奇夫”。",
+    "term": "Archive",
+    "zhApprox": "阿尔-凯夫"
+  },
+  {
+    "aliases": [
+      "执行"
+    ],
+    "breakdown": [
+      "Ex: /ˈek/",
+      "e: /sɪ/",
+      "cute: /ˌkjuːt/"
+    ],
+    "ipa": "/ˈeksɪˌkjuːt/",
+    "meaning": "执行，运行程序或命令。",
+    "notes": "cute 读“丘特”带 y 音，重音在最前。",
+    "term": "Execute",
+    "zhApprox": "艾克-瑟-丘特"
+  },
+  {
+    "aliases": [
+      "已废弃"
+    ],
+    "breakdown": [
+      "De: /ˈde/",
+      "pre: /prə/",
+      "ca: /ˌkeɪ/",
+      "ted: /tɪd/"
+    ],
+    "ipa": "/ˈdeprəˌkeɪtɪd/",
+    "meaning": "已废弃，不再推荐使用的 API。",
+    "notes": "重音在 de，ca 读“凯”。",
+    "term": "Deprecated",
+    "zhApprox": "戴-珀-凯-提德"
+  },
+  {
+    "aliases": [
+      "遗留系统"
+    ],
+    "breakdown": [
+      "Le: /ˈle/",
+      "ga: /ɡə/",
+      "cy: /si/"
+    ],
+    "ipa": "/ˈleɡəsi/",
+    "meaning": "遗留的，老旧系统或代码。",
+    "notes": "le 读“莱”，cy 读“西”。",
+    "term": "Legacy",
+    "zhApprox": "莱-格-西"
+  },
+  {
+    "aliases": [
+      "兼容"
+    ],
+    "breakdown": [
+      "Com: /kəm/",
+      "pa: /ˈpæ/",
+      "ti: /tə/",
+      "ble: /bəl/"
+    ],
+    "ipa": "/kəmˈpætəbəl/",
+    "meaning": "兼容的，能共同工作不出错。",
+    "notes": "重音在 pa，读“帕”。",
+    "term": "Compatible",
+    "zhApprox": "肯-帕-特-波"
+  },
+  {
+    "aliases": [
+      "配置",
+      "config"
+    ],
+    "breakdown": [
+      "Con: /kən/",
+      "fi: /ˌfɪ/",
+      "gu: /ɡjə/",
+      "ra: /ˈreɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/kənˌfɪɡjəˈreɪʃən/",
+    "meaning": "配置，软件的设置项集合。",
+    "notes": "gu 读 /ɡjə/，重音在 ra。",
+    "term": "Configuration",
+    "zhApprox": "肯-菲-格-瑞-申"
+  },
+  {
+    "aliases": [
+      "环境",
+      "env"
+    ],
+    "breakdown": [
+      "En: /ɪn/",
+      "vi: /ˈvaɪ/",
+      "ron: /rən/",
+      "ment: /mənt/"
+    ],
+    "ipa": "/ɪnˈvaɪrənmənt/",
+    "meaning": "环境，如开发、测试、生产环境。",
+    "notes": "vi 读“外”，中间的 n 弱化几乎听不见。",
+    "term": "Environment",
+    "zhApprox": "因-外-润-门特"
+  },
+  {
+    "aliases": [
+      "调试"
+    ],
+    "breakdown": [
+      "De: /diː/",
+      "bug: /ˈbʌɡ/"
+    ],
+    "ipa": "/diːˈbʌɡ/",
+    "meaning": "调试，定位并修复程序错误。",
+    "notes": "bug 读“巴格”，u 是短音。",
+    "term": "Debug",
+    "zhApprox": "迪-巴格"
+  },
+  {
+    "aliases": [
+      "断点"
+    ],
+    "breakdown": [
+      "Break: /ˈbreɪk/",
+      "point: /pɔɪnt/"
+    ],
+    "ipa": "/ˈbreɪkˌpɔɪnt/",
+    "meaning": "断点，调试时暂停执行的位置。",
+    "notes": "break 读“布瑞克”，ea 读长音。",
+    "term": "Breakpoint",
+    "zhApprox": "布瑞克-波因特"
+  },
+  {
+    "aliases": [
+      "控制台"
+    ],
+    "breakdown": [
+      "Con: /ˈkɑːn/",
+      "sole: /soʊl/"
+    ],
+    "ipa": "/ˈkɑːnsoʊl/",
+    "meaning": "控制台，浏览器调试面板。",
+    "notes": "名词重音在前，sole 读“索”。",
+    "term": "Console",
+    "zhApprox": "康-索"
+  },
+  {
+    "aliases": [
+      "终端"
+    ],
+    "breakdown": [
+      "Ter: /ˈtɜːr/",
+      "mi: /mɪ/",
+      "nal: /nəl/"
+    ],
+    "ipa": "/ˈtɜːrmɪnəl/",
+    "meaning": "终端，命令行交互界面。",
+    "notes": "ter 读“特”卷舌，不要读“特米纳尔”。",
+    "term": "Terminal",
+    "zhApprox": "特-米-诺"
+  },
+  {
+    "aliases": [
+      "脚本"
+    ],
+    "breakdown": [
+      "Script: /skrɪpt/"
+    ],
+    "ipa": "/skrɪpt/",
+    "meaning": "脚本，一段可执行的程序文本。",
+    "notes": "i 读短音“瑞”，结尾 pt 要带出来。",
+    "term": "Script",
+    "zhApprox": "斯克瑞普特"
+  },
+  {
+    "aliases": [
+      "十六进制",
+      "hex"
+    ],
+    "breakdown": [
+      "Hex: /ˌhek/",
+      "a: /sə/",
+      "de: /ˈde/",
+      "ci: /sɪ/",
+      "mal: /məl/"
+    ],
+    "ipa": "/ˌheksəˈdesɪməl/",
+    "meaning": "十六进制，颜色值常用。",
+    "notes": "重音在 de，常缩写为 hex。",
+    "term": "Hexadecimal",
+    "zhApprox": "海克-瑟-戴-瑟-莫"
+  },
+  {
+    "aliases": [
+      "八进制"
+    ],
+    "breakdown": [
+      "Oc: /ˈɑːk/",
+      "tal: /təl/"
+    ],
+    "ipa": "/ˈɑːktəl/",
+    "meaning": "八进制。",
+    "notes": "oc 读“阿克”，tal 弱读。",
+    "term": "Octal",
+    "zhApprox": "阿克-托"
+  },
+  {
+    "aliases": [
+      "十进制"
+    ],
+    "breakdown": [
+      "De: /ˈde/",
+      "ci: /sɪ/",
+      "mal: /məl/"
+    ],
+    "ipa": "/ˈdesɪməl/",
+    "meaning": "十进制或小数。",
+    "notes": "de 读“戴”，ci 读“瑟”。",
+    "term": "Decimal",
+    "zhApprox": "戴-瑟-莫"
+  },
+  {
+    "breakdown": [
+      "AS: /ˈæs/",
+      "CII: /ki/"
+    ],
+    "ipa": "/ˈæski/",
+    "meaning": "美国信息交换标准代码，早期字符编码。",
+    "notes": "连读成“艾斯基”，不要逐字母念。",
+    "term": "ASCII",
+    "zhApprox": "艾斯-基"
+  },
+  {
+    "aliases": [
+      "动图"
+    ],
+    "breakdown": [
+      "GIF: /dʒɪf/"
+    ],
+    "ipa": "/dʒɪf/",
+    "meaning": "动图图片格式。",
+    "notes": "发明者读“吉夫”软 g，也有很多人读硬 g“给夫”。",
+    "term": "GIF",
+    "zhApprox": "吉夫"
+  },
+  {
+    "aliases": [
+      "矢量图"
+    ],
+    "breakdown": [
+      "S: /es/",
+      "V: /viː/",
+      "G: /dʒiː/"
+    ],
+    "ipa": "/ˌes viː ˈdʒiː/",
+    "meaning": "可缩放矢量图形格式。",
+    "notes": "逐字母念，G 读“吉”。",
+    "term": "SVG",
+    "zhApprox": "艾斯-维-吉"
+  },
+  {
+    "breakdown": [
+      "J: /ˈdʒeɪ/",
+      "PEG: /peɡ/"
+    ],
+    "ipa": "/ˈdʒeɪˌpeɡ/",
+    "meaning": "常见的有损压缩图片格式。",
+    "notes": "读“杰派格”，不要逐字母念。",
+    "term": "JPEG",
+    "zhApprox": "杰-派格"
+  },
+  {
+    "breakdown": [
+      "P: /piː/",
+      "N: /en/",
+      "G: /dʒiː/"
+    ],
+    "ipa": "/ˌpiː en ˈdʒiː/",
+    "meaning": "支持透明通道的无损图片格式。",
+    "notes": "逐字母念，也有人连读“平”。",
+    "term": "PNG",
+    "zhApprox": "皮-恩-吉"
+  },
+  {
+    "aliases": [
+      "表情符号"
+    ],
+    "breakdown": [
+      "E: /ɪ/",
+      "mo: /ˈmoʊ/",
+      "ji: /dʒi/"
+    ],
+    "ipa": "/ɪˈmoʊdʒi/",
+    "meaning": "表情符号。",
+    "notes": "重音在 mo，ji 读“吉”不是“记”。",
+    "term": "Emoji",
+    "zhApprox": "伊-莫-吉"
+  },
+  {
+    "breakdown": [
+      "U: /juː/",
+      "T: /tiː/",
+      "F: /ef/",
+      "8: /eɪt/"
+    ],
+    "ipa": "/ˌjuː tiː ˈef eɪt/",
+    "meaning": "最通用的 Unicode 编码方式。",
+    "notes": "逐字母加数字念，F 读“艾夫”。",
+    "term": "UTF-8",
+    "zhApprox": "优-提-艾夫-艾特"
+  },
+  {
+    "aliases": [
+      "字节"
+    ],
+    "breakdown": [
+      "Byte: /baɪt/"
+    ],
+    "ipa": "/baɪt/",
+    "meaning": "字节，8 个二进制位。",
+    "notes": "读“拜特”同 bite，不要读“比特”。",
+    "term": "Byte",
+    "zhApprox": "拜特"
+  },
+  {
+    "aliases": [
+      "KB"
+    ],
+    "breakdown": [
+      "Ki: /ˈkɪ/",
+      "lo: /lə/",
+      "byte: /ˌbaɪt/"
+    ],
+    "ipa": "/ˈkɪləˌbaɪt/",
+    "meaning": "千字节，约 1024 字节。",
+    "notes": "ki 读“基”短音，lo 弱读。",
+    "term": "Kilobyte",
+    "zhApprox": "基-勒-拜特"
+  },
+  {
+    "aliases": [
+      "GB"
+    ],
+    "breakdown": [
+      "Gi: /ˈɡɪ/",
+      "ga: /ɡə/",
+      "byte: /ˌbaɪt/"
+    ],
+    "ipa": "/ˈɡɪɡəˌbaɪt/",
+    "meaning": "十亿字节量级，内存容量常用。",
+    "notes": "giga 的 g 读硬音“吉”，不要读“季”。",
+    "term": "Gigabyte",
+    "zhApprox": "吉-格-拜特"
+  },
+  {
+    "aliases": [
+      "TB"
+    ],
+    "breakdown": [
+      "Te: /ˈte/",
+      "ra: /rə/",
+      "byte: /ˌbaɪt/"
+    ],
+    "ipa": "/ˈterəˌbaɪt/",
+    "meaning": "万亿字节量级，硬盘容量常用。",
+    "notes": "te 读“泰”，ra 弱读。",
+    "term": "Terabyte",
+    "zhApprox": "泰-瑞-拜特"
+  },
+  {
+    "aliases": [
+      "像素"
+    ],
+    "breakdown": [
+      "Pix: /ˈpɪk/",
+      "el: /səl/"
+    ],
+    "ipa": "/ˈpɪksəl/",
+    "meaning": "像素，屏幕最小显示单位。",
+    "notes": "pix 读“匹克”，x 读 /ks/。",
+    "term": "Pixel",
+    "zhApprox": "匹克-索"
+  },
+  {
+    "aliases": [
+      "分辨率"
+    ],
+    "breakdown": [
+      "Re: /ˌre/",
+      "so: /zə/",
+      "lu: /ˈluː/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/ˌrezəˈluːʃən/",
+    "meaning": "分辨率，屏幕像素密度。",
+    "notes": "s 读浊音 /z/，重音在 lu。",
+    "term": "Resolution",
+    "zhApprox": "瑞-兹-鲁-申"
+  },
+  {
+    "aliases": [
+      "存储"
+    ],
+    "breakdown": [
+      "Sto: /ˈstɔː/",
+      "rage: /rɪdʒ/"
+    ],
+    "ipa": "/ˈstɔːrɪdʒ/",
+    "meaning": "存储，如本地存储、云存储。",
+    "notes": "sto 读“斯托”，rage 读“瑞吉”。",
+    "term": "Storage",
+    "zhApprox": "斯托-瑞吉"
+  },
+  {
+    "aliases": [
+      "内存"
+    ],
+    "breakdown": [
+      "Me: /ˈme/",
+      "mo: /mə/",
+      "ry: /ri/"
+    ],
+    "ipa": "/ˈmeməri/",
+    "meaning": "内存，程序运行时的工作空间。",
+    "notes": "me 读“麦”，mo 弱读。",
+    "term": "Memory",
+    "zhApprox": "麦-么-瑞"
+  },
+  {
+    "aliases": [
+      "处理器"
+    ],
+    "breakdown": [
+      "C: /siː/",
+      "P: /piː/",
+      "U: /juː/"
+    ],
+    "ipa": "/ˌsiː piː ˈjuː/",
+    "meaning": "中央处理器。",
+    "notes": "逐字母念，U 读“优”。",
+    "term": "CPU",
+    "zhApprox": "西-皮-优"
+  },
+  {
+    "aliases": [
+      "显卡"
+    ],
+    "breakdown": [
+      "G: /dʒiː/",
+      "P: /piː/",
+      "U: /juː/"
+    ],
+    "ipa": "/ˌdʒiː piː ˈjuː/",
+    "meaning": "图形处理器，AI 计算主力。",
+    "notes": "G 读“吉”，逐字母念。",
+    "term": "GPU",
+    "zhApprox": "吉-皮-优"
+  },
+  {
+    "breakdown": [
+      "Bi: /ˈbaɪ/",
+      "os: /oʊs/"
+    ],
+    "ipa": "/ˈbaɪoʊs/",
+    "meaning": "基本输入输出系统，开机固件。",
+    "notes": "连读成“拜欧斯”，不要逐字母念。",
+    "term": "BIOS",
+    "zhApprox": "拜-欧斯"
+  },
+  {
+    "aliases": [
+      "固件"
+    ],
+    "breakdown": [
+      "Firm: /ˈfɜːrm/",
+      "ware: /wer/"
+    ],
+    "ipa": "/ˈfɜːrmˌwer/",
+    "meaning": "固件，写在硬件里的软件。",
+    "notes": "firm 读“弗姆”卷舌，ware 读“威尔”。",
+    "term": "Firmware",
+    "zhApprox": "弗姆-威尔"
+  },
+  {
+    "aliases": [
+      "驱动"
+    ],
+    "breakdown": [
+      "Dri: /ˈdraɪ/",
+      "ver: /vər/"
+    ],
+    "ipa": "/ˈdraɪvər/",
+    "meaning": "驱动程序，操作系统与硬件的桥梁。",
+    "notes": "dri 读“拽”，不要读“德里沃”。",
+    "term": "Driver",
+    "zhApprox": "拽-沃"
+  },
+  {
+    "aliases": [
+      "硬件"
+    ],
+    "breakdown": [
+      "Hard: /ˈhɑːrd/",
+      "ware: /wer/"
+    ],
+    "ipa": "/ˈhɑːrdˌwer/",
+    "meaning": "硬件，物理设备部分。",
+    "notes": "hard 读“哈德”，ware 读“威尔”。",
+    "term": "Hardware",
+    "zhApprox": "哈德-威尔"
+  },
+  {
+    "aliases": [
+      "软件"
+    ],
+    "breakdown": [
+      "Soft: /ˈsɔːft/",
+      "ware: /wer/"
+    ],
+    "ipa": "/ˈsɔːftˌwer/",
+    "meaning": "软件，程序与数据的统称。",
+    "notes": "soft 读“索夫特”，o 是长音。",
+    "term": "Software",
+    "zhApprox": "索夫特-威尔"
+  },
+  {
+    "aliases": [
+      "操作系统",
+      "OS"
+    ],
+    "breakdown": [
+      "O: /ˈɑː/",
+      "pe: /pə/",
+      "ra: /ˌreɪ/",
+      "ting: /tɪŋ/",
+      "Sys: /ˈsɪs/",
+      "tem: /təm/"
+    ],
+    "ipa": "/ˈɑːpəˌreɪtɪŋ ˈsɪstəm/",
+    "meaning": "操作系统，管理硬件与程序的平台。",
+    "notes": "operating 重音在最前，常缩写 OS。",
+    "term": "Operating System",
+    "zhApprox": "阿-珀-瑞-廷-西-斯腾"
+  },
+  {
+    "breakdown": [
+      "mac: /ˌmæk/",
+      "O: /oʊ/",
+      "S: /es/"
+    ],
+    "ipa": "/ˌmæk oʊ ˈes/",
+    "meaning": "苹果电脑的操作系统。",
+    "notes": "mac 读“麦克”，后面逐字母念 OS。",
+    "term": "macOS",
+    "zhApprox": "麦克-欧-艾斯"
+  },
+  {
+    "aliases": [
+      "路由器"
+    ],
+    "breakdown": [
+      "Rou: /ˈruː/",
+      "ter: /tər/"
+    ],
+    "ipa": "/ˈruːtər/",
+    "meaning": "路由器，也指前端路由组件。",
+    "notes": "美式也读 /ˈraʊtər/“劳特”，两种都常见。",
+    "term": "Router",
+    "zhApprox": "鲁-特"
+  },
+  {
+    "aliases": [
+      "重构"
+    ],
+    "breakdown": [
+      "Re: /riː/",
+      "fac: /ˈfæk/",
+      "tor: /tər/"
+    ],
+    "ipa": "/riːˈfæktər/",
+    "meaning": "重构，不改行为地改善代码结构。",
+    "notes": "重音在 fac，读“法克”。",
+    "term": "Refactor",
+    "zhApprox": "瑞-法克-特"
+  },
+  {
+    "aliases": [
+      "脚手架"
+    ],
+    "breakdown": [
+      "Scaf: /ˈskæ/",
+      "fold: /fəld/"
+    ],
+    "ipa": "/ˈskæfəld/",
+    "meaning": "脚手架，项目初始化模板。",
+    "notes": "scaf 读“斯卡”，fold 弱读。",
+    "term": "Scaffold",
+    "zhApprox": "斯卡-弗德"
+  },
+  {
+    "aliases": [
+      "样板代码"
+    ],
+    "breakdown": [
+      "Boi: /ˈbɔɪ/",
+      "ler: /lər/",
+      "plate: /pleɪt/"
+    ],
+    "ipa": "/ˈbɔɪlərˌpleɪt/",
+    "meaning": "样板代码，重复的模板式代码。",
+    "notes": "boi 读“波伊”，plate 读“普雷特”。",
+    "term": "Boilerplate",
+    "zhApprox": "波伊-勒-普雷特"
+  },
+  {
+    "aliases": [
+      "垫片"
+    ],
+    "breakdown": [
+      "Po: /ˈpɑː/",
+      "ly: /li/",
+      "fill: /fɪl/"
+    ],
+    "ipa": "/ˈpɑːliˌfɪl/",
+    "meaning": "垫片代码，为旧浏览器补齐新 API。",
+    "notes": "po 读“帕”，fill 读“菲欧”。",
+    "term": "Polyfill",
+    "zhApprox": "帕-利-菲欧"
+  },
+  {
+    "aliases": [
+      "转译"
+    ],
+    "breakdown": [
+      "Trans: /træns/",
+      "pile: /ˈpaɪl/"
+    ],
+    "ipa": "/trænsˈpaɪl/",
+    "meaning": "转译，把一种语言源码转为另一种。",
+    "notes": "pile 读“派欧”，重音在后。",
+    "term": "Transpile",
+    "zhApprox": "川斯-派欧"
+  },
+  {
+    "aliases": [
+      "压缩"
+    ],
+    "breakdown": [
+      "Mi: /ˈmɪ/",
+      "ni: /nɪ/",
+      "fy: /faɪ/"
+    ],
+    "ipa": "/ˈmɪnɪˌfaɪ/",
+    "meaning": "压缩代码，去除空白缩短变量名。",
+    "notes": "fy 读“法”，源自 mini 加 fy。",
+    "term": "Minify",
+    "zhApprox": "米-尼-法"
+  },
+  {
+    "aliases": [
+      "打包"
+    ],
+    "breakdown": [
+      "Bun: /ˈbʌn/",
+      "dle: /dəl/"
+    ],
+    "ipa": "/ˈbʌndəl/",
+    "meaning": "打包产物，合并后的 JS 文件。",
+    "notes": "bun 读“班”，dle 弱读“斗”。",
+    "term": "Bundle",
+    "zhApprox": "班-斗"
+  },
+  {
+    "aliases": [
+      "注水"
+    ],
+    "breakdown": [
+      "Hy: /haɪ/",
+      "dra: /ˈdreɪ/",
+      "tion: /ʃən/"
+    ],
+    "ipa": "/haɪˈdreɪʃən/",
+    "meaning": "注水，服务端渲染后在客户端激活交互。",
+    "notes": "重音在 dra，hy 读“海”。",
+    "term": "Hydration",
+    "zhApprox": "海-德瑞-申"
+  },
+  {
+    "aliases": [
+      "不可变"
+    ],
+    "breakdown": [
+      "Im: /ɪ/",
+      "mu: /ˈmjuː/",
+      "ta: /tə/",
+      "ble: /bəl/"
+    ],
+    "ipa": "/ɪˈmjuːtəbəl/",
+    "meaning": "不可变的，创建后不能修改。",
+    "notes": "mu 读“缪”带 y 音，重音在此。",
+    "term": "Immutable",
+    "zhApprox": "伊-缪-特-波"
+  },
+  {
+    "aliases": [
+      "可变"
+    ],
+    "breakdown": [
+      "Mu: /ˈmjuː/",
+      "ta: /tə/",
+      "ble: /bəl/"
+    ],
+    "ipa": "/ˈmjuːtəbəl/",
+    "meaning": "可变的，可以原地修改。",
+    "notes": "mu 读“缪”，不要读“木特波”。",
+    "term": "Mutable",
+    "zhApprox": "缪-特-波"
   }
 ]
