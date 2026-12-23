@@ -108,5 +108,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "和 demon 同音，不是 /ˈdeɪmən/。",
     aliases: ["守护进程"],
   },
+  {
+    term: "Azure",
+    ipa: "/ˈæʒər/",
+    zhApprox: "艾-哲",
+    meaning:
+      "微软的云计算平台。",
+    breakdown: ["A: /æ/", "zure: /ʒər/"],
+    notes: "中间是 /ʒ/ 音，类似 measure 里的 s。",
+    aliases: ["微软云"],
+  },
   // __DAILY_TERM_MARKER__
 ];
