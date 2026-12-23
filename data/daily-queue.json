@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "守护进程"
-    ],
-    "breakdown": [
-      "Dae: /diː/",
-      "mon: /mən/"
-    ],
-    "ipa": "/ˈdiːmən/",
-    "meaning": "守护进程，在后台长期运行、提供服务的程序。",
-    "notes": "和 demon 同音，不是 /ˈdeɪmən/。",
-    "term": "Daemon",
-    "zhApprox": "迪-门"
-  },
-  {
-    "aliases": [
       "微软云"
     ],
     "breakdown": [

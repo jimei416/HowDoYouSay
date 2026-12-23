@@ -98,5 +98,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "ch 在这里读 /k/，不是 /tʃ/。",
     aliases: ["模式"],
   },
+  {
+    term: "Daemon",
+    ipa: "/ˈdiːmən/",
+    zhApprox: "迪-门",
+    meaning:
+      "守护进程，在后台长期运行、提供服务的程序。",
+    breakdown: ["Dae: /diː/", "mon: /mən/"],
+    notes: "和 demon 同音，不是 /ˈdeɪmən/。",
+    aliases: ["守护进程"],
+  },
   // __DAILY_TERM_MARKER__
 ];
