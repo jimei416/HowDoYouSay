@@ -809,5 +809,849 @@
     "notes": "一个音节，ft 结尾要收住。",
     "term": "Swift",
     "zhApprox": "斯威夫特"
+  },
+  {
+    "aliases": [
+      "vuejs"
+    ],
+    "breakdown": [
+      "Vue: /vjuː/"
+    ],
+    "ipa": "/vjuː/",
+    "meaning": "渐进式前端框架，尤雨溪开发。",
+    "notes": "和 view 同音，不是 /vjuːeɪ/。",
+    "term": "Vue",
+    "zhApprox": "维尤"
+  },
+  {
+    "aliases": [
+      "reactjs"
+    ],
+    "breakdown": [
+      "Re: /ri/",
+      "act: /ækt/"
+    ],
+    "ipa": "/riˈækt/",
+    "meaning": "Meta 开源的前端 UI 库。",
+    "notes": "重音在第二音节。",
+    "term": "React",
+    "zhApprox": "瑞-艾克特"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "An: /æŋ/",
+      "gu: /ɡjə/",
+      "lar: /lər/"
+    ],
+    "ipa": "/ˈæŋɡjələr/",
+    "meaning": "Google 的前端框架，TypeScript 优先。",
+    "notes": "g 后面有个 /j/ 音。",
+    "term": "Angular",
+    "zhApprox": "安-格尤-勒"
+  },
+  {
+    "aliases": [
+      "tailwindcss"
+    ],
+    "breakdown": [
+      "Tail: /teɪl/",
+      "wind: /wɪnd/"
+    ],
+    "ipa": "/ˈteɪlˌwɪnd/",
+    "meaning": "原子化 CSS 框架。",
+    "notes": "tail + wind 拼读。",
+    "term": "Tailwind",
+    "zhApprox": "泰欧-温德"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Jest: /dʒest/"
+    ],
+    "ipa": "/dʒest/",
+    "meaning": "JavaScript 测试框架。",
+    "notes": "j 读 /dʒ/，和 just 不同。",
+    "term": "Jest",
+    "zhApprox": "杰斯特"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Vi: /viː/",
+      "test: /test/"
+    ],
+    "ipa": "/ˈviːtest/",
+    "meaning": "Vite 生态的单元测试框架。",
+    "notes": "官方读 vee-test。",
+    "term": "Vitest",
+    "zhApprox": "维-泰斯特"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Cy: /saɪ/",
+      "press: /prəs/"
+    ],
+    "ipa": "/ˈsaɪprəs/",
+    "meaning": "端到端测试工具，名字是柏树。",
+    "notes": "cy 读 /saɪ/。",
+    "term": "Cypress",
+    "zhApprox": "赛-普瑞斯"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Play: /pleɪ/",
+      "wright: /raɪt/"
+    ],
+    "ipa": "/ˈpleɪraɪt/",
+    "meaning": "微软的浏览器自动化测试工具。",
+    "notes": "wright 读 /raɪt/，w 不发音。",
+    "term": "Playwright",
+    "zhApprox": "普雷-瑞特"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Story: /stɔːri/",
+      "book: /bʊk/"
+    ],
+    "ipa": "/ˈstɔːriˌbʊk/",
+    "meaning": "组件开发与文档工具。",
+    "notes": "story + book。",
+    "term": "Storybook",
+    "zhApprox": "斯托瑞-布克"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Zu: /tsuː/",
+      "stand: /ʃtant/"
+    ],
+    "ipa": "/ˈtsuːʃtant/",
+    "meaning": "轻量 React 状态管理库，德语意为状态。",
+    "notes": "德语读法，z 读 /ts/。",
+    "term": "Zustand",
+    "zhApprox": "楚-什坦特"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Re: /riː/",
+      "dux: /dʌks/"
+    ],
+    "ipa": "/ˈriːdʌks/",
+    "meaning": "可预测的状态容器。",
+    "notes": "re + dux。",
+    "term": "Redux",
+    "zhApprox": "瑞-达克斯"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Pi: /piː/",
+      "nia: /njə/"
+    ],
+    "ipa": "/ˈpiːnjə/",
+    "meaning": "Vue 官方推荐的状态管理库。",
+    "notes": "名字来自菠萝 piña。",
+    "term": "Pinia",
+    "zhApprox": "皮-尼亚"
+  },
+  {
+    "aliases": [
+      "承诺"
+    ],
+    "breakdown": [
+      "Pro: /prɑː/",
+      "mise: /mɪs/"
+    ],
+    "ipa": "/ˈprɑːmɪs/",
+    "meaning": "异步操作的最终结果占位对象。",
+    "notes": "重音在前。",
+    "term": "Promise",
+    "zhApprox": "普拉-米斯"
+  },
+  {
+    "aliases": [
+      "回调"
+    ],
+    "breakdown": [
+      "Call: /kɔːl/",
+      "back: /bæk/"
+    ],
+    "ipa": "/ˈkɔːlˌbæk/",
+    "meaning": "作为参数传入、稍后被调用的函数。",
+    "notes": "call + back。",
+    "term": "Callback",
+    "zhApprox": "考欧-拜克"
+  },
+  {
+    "aliases": [
+      "防抖"
+    ],
+    "breakdown": [
+      "De: /dɪ/",
+      "bounce: /baʊns/"
+    ],
+    "ipa": "/dɪˈbaʊns/",
+    "meaning": "防抖：事件停止触发一段时间后才执行。",
+    "notes": "de + bounce。",
+    "term": "Debounce",
+    "zhApprox": "迪-鲍恩斯"
+  },
+  {
+    "aliases": [
+      "节流"
+    ],
+    "breakdown": [
+      "Thro: /θrɑː/",
+      "ttle: /tl/"
+    ],
+    "ipa": "/ˈθrɑːtl/",
+    "meaning": "节流：固定间隔内最多执行一次。",
+    "notes": "th 咬舌 /θ/。",
+    "term": "Throttle",
+    "zhApprox": "斯拉-特欧"
+  },
+  {
+    "aliases": [
+      "原型"
+    ],
+    "breakdown": [
+      "Pro: /proʊ/",
+      "to: /tə/",
+      "type: /taɪp/"
+    ],
+    "ipa": "/ˈproʊtəˌtaɪp/",
+    "meaning": "原型，JS 对象继承的基础。",
+    "notes": "proto + type。",
+    "term": "Prototype",
+    "zhApprox": "普楼-特-泰普"
+  },
+  {
+    "aliases": [
+      "提升"
+    ],
+    "breakdown": [
+      "Hoist: /hɔɪst/",
+      "ing: /ɪŋ/"
+    ],
+    "ipa": "/ˈhɔɪstɪŋ/",
+    "meaning": "变量与函数声明被提升到作用域顶部。",
+    "notes": "hoist 是吊起。",
+    "term": "Hoisting",
+    "zhApprox": "霍伊-斯汀"
+  },
+  {
+    "aliases": [
+      "作用域"
+    ],
+    "breakdown": [
+      "Scope: /skoʊp/"
+    ],
+    "ipa": "/skoʊp/",
+    "meaning": "作用域，变量可被访问的范围。",
+    "notes": "sc 读 /sk/。",
+    "term": "Scope",
+    "zhApprox": "斯够普"
+  },
+  {
+    "aliases": [
+      "接口"
+    ],
+    "breakdown": [
+      "In: /ɪn/",
+      "ter: /tər/",
+      "face: /feɪs/"
+    ],
+    "ipa": "/ˈɪntərˌfeɪs/",
+    "meaning": "接口，约定对象形状或行为。",
+    "notes": "inter + face。",
+    "term": "Interface",
+    "zhApprox": "因-特-费斯"
+  },
+  {
+    "aliases": [
+      "泛型"
+    ],
+    "breakdown": [
+      "Ge: /dʒə/",
+      "ne: /ne/",
+      "ric: /rɪk/"
+    ],
+    "ipa": "/dʒəˈnerɪk/",
+    "meaning": "泛型，让类型成为参数。",
+    "notes": "g 读 /dʒ/，重音在第二音节。",
+    "term": "Generic",
+    "zhApprox": "杰-耐-瑞克"
+  },
+  {
+    "aliases": [
+      "枚举"
+    ],
+    "breakdown": [
+      "E: /iː/",
+      "num: /nʌm/"
+    ],
+    "ipa": "/ˈiːnʌm/",
+    "meaning": "枚举，一组命名常量。",
+    "notes": "enumeration 的缩写读法。",
+    "term": "Enum",
+    "zhApprox": "伊-纳姆"
+  },
+  {
+    "aliases": [
+      "装饰器"
+    ],
+    "breakdown": [
+      "De: /de/",
+      "co: /kə/",
+      "ra: /reɪ/",
+      "tor: /tər/"
+    ],
+    "ipa": "/ˈdekəˌreɪtər/",
+    "meaning": "装饰器，在不改原代码时增强功能。",
+    "notes": "重音在最前。",
+    "term": "Decorator",
+    "zhApprox": "戴-克-瑞-特"
+  },
+  {
+    "aliases": [
+      "中间件"
+    ],
+    "breakdown": [
+      "Mid: /mɪd/",
+      "dle: /l/",
+      "ware: /wer/"
+    ],
+    "ipa": "/ˈmɪdlˌwer/",
+    "meaning": "中间件，请求处理链上的拦截层。",
+    "notes": "middle + ware。",
+    "term": "Middleware",
+    "zhApprox": "米-德欧-韦尔"
+  },
+  {
+    "aliases": [
+      "端点"
+    ],
+    "breakdown": [
+      "End: /end/",
+      "point: /pɔɪnt/"
+    ],
+    "ipa": "/ˈendˌpɔɪnt/",
+    "meaning": "接口端点，一个可访问的 URL。",
+    "notes": "end + point。",
+    "term": "Endpoint",
+    "zhApprox": "恩德-坡因特"
+  },
+  {
+    "aliases": [
+      "载荷"
+    ],
+    "breakdown": [
+      "Pay: /peɪ/",
+      "load: /loʊd/"
+    ],
+    "ipa": "/ˈpeɪˌloʊd/",
+    "meaning": "请求或消息实际携带的数据。",
+    "notes": "pay + load。",
+    "term": "Payload",
+    "zhApprox": "佩-楼德"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "Cook: /kʊk/",
+      "ie: /i/"
+    ],
+    "ipa": "/ˈkʊki/",
+    "meaning": "浏览器存储的小段数据，随请求发送。",
+    "notes": "oo 是短音 /ʊ/。",
+    "term": "Cookie",
+    "zhApprox": "库-奇"
+  },
+  {
+    "aliases": [
+      "会话"
+    ],
+    "breakdown": [
+      "Ses: /se/",
+      "sion: /ʃn/"
+    ],
+    "ipa": "/ˈseʃn/",
+    "meaning": "会话，服务端保存的用户状态。",
+    "notes": "ss 读 /ʃ/。",
+    "term": "Session",
+    "zhApprox": "塞-申"
+  },
+  {
+    "aliases": [
+      "加密"
+    ],
+    "breakdown": [
+      "En: /ɪn/",
+      "cryp: /krɪp/",
+      "tion: /ʃn/"
+    ],
+    "ipa": "/ɪnˈkrɪpʃn/",
+    "meaning": "加密，把明文变成密文。",
+    "notes": "y 读 /ɪ/。",
+    "term": "Encryption",
+    "zhApprox": "因-克瑞普-申"
+  },
+  {
+    "aliases": [
+      "哈希"
+    ],
+    "breakdown": [
+      "Hash: /hæʃ/"
+    ],
+    "ipa": "/hæʃ/",
+    "meaning": "哈希，把数据映射成固定长度指纹。",
+    "notes": "a 是 /æ/。",
+    "term": "Hash",
+    "zhApprox": "哈什"
+  },
+  {
+    "aliases": [
+      "算法"
+    ],
+    "breakdown": [
+      "Al: /æl/",
+      "go: /ɡə/",
+      "ri: /rɪ/",
+      "thm: /ðəm/"
+    ],
+    "ipa": "/ˈælɡəˌrɪðəm/",
+    "meaning": "算法，解决问题的明确步骤。",
+    "notes": "th 读浊音 /ð/。",
+    "term": "Algorithm",
+    "zhApprox": "艾欧-格-瑞-泽姆"
+  },
+  {
+    "aliases": [
+      "递归"
+    ],
+    "breakdown": [
+      "Re: /rɪ/",
+      "cur: /kɜːr/",
+      "sion: /ʒn/"
+    ],
+    "ipa": "/rɪˈkɜːrʒn/",
+    "meaning": "递归，函数调用自身。",
+    "notes": "s 读 /ʒ/。",
+    "term": "Recursion",
+    "zhApprox": "瑞-克-哲恩"
+  },
+  {
+    "aliases": [
+      "二进制"
+    ],
+    "breakdown": [
+      "Bi: /baɪ/",
+      "na: /nə/",
+      "ry: /ri/"
+    ],
+    "ipa": "/ˈbaɪnəri/",
+    "meaning": "二进制，只有 0 和 1。",
+    "notes": "bi 读 /baɪ/。",
+    "term": "Binary",
+    "zhApprox": "拜-纳-瑞"
+  },
+  {
+    "aliases": [],
+    "breakdown": [
+      "U: /juː/",
+      "ni: /nɪ/",
+      "code: /koʊd/"
+    ],
+    "ipa": "/ˈjuːnɪˌkoʊd/",
+    "meaning": "统一字符编码标准。",
+    "notes": "uni 读 /juːnɪ/。",
+    "term": "Unicode",
+    "zhApprox": "尤-尼-够德"
+  },
+  {
+    "aliases": [
+      "编码"
+    ],
+    "breakdown": [
+      "En: /ɪn/",
+      "co: /koʊ/",
+      "ding: /dɪŋ/"
+    ],
+    "ipa": "/ɪnˈkoʊdɪŋ/",
+    "meaning": "编码，把字符转成字节的规则。",
+    "notes": "重音在 code。",
+    "term": "Encoding",
+    "zhApprox": "因-够-丁"
+  },
+  {
+    "aliases": [
+      "协议"
+    ],
+    "breakdown": [
+      "Pro: /proʊ/",
+      "to: /tə/",
+      "col: /kɔːl/"
+    ],
+    "ipa": "/ˈproʊtəˌkɔːl/",
+    "meaning": "协议，通信双方约定的规则。",
+    "notes": "重音在最前。",
+    "term": "Protocol",
+    "zhApprox": "普楼-特-考欧"
+  },
+  {
+    "aliases": [
+      "延迟"
+    ],
+    "breakdown": [
+      "La: /leɪ/",
+      "ten: /tn/",
+      "cy: /si/"
+    ],
+    "ipa": "/ˈleɪtnsi/",
+    "meaning": "延迟，请求到响应之间的时间。",
+    "notes": "la 读 /leɪ/。",
+    "term": "Latency",
+    "zhApprox": "雷-滕-西"
+  },
+  {
+    "aliases": [
+      "带宽"
+    ],
+    "breakdown": [
+      "Band: /bænd/",
+      "width: /wɪdθ/"
+    ],
+    "ipa": "/ˈbændˌwɪdθ/",
+    "meaning": "带宽，单位时间能传的数据量。",
+    "notes": "th 咬舌 /θ/。",
+    "term": "Bandwidth",
+    "zhApprox": "拜恩德-威兹"
+  },
+  {
+    "aliases": [
+      "代理"
+    ],
+    "breakdown": [
+      "Pro: /prɑː/",
+      "xy: /ksi/"
+    ],
+    "ipa": "/ˈprɑːksi/",
+    "meaning": "代理，替客户端或服务端转发请求。",
+    "notes": "x 读 /ks/。",
+    "term": "Proxy",
+    "zhApprox": "普拉-克西"
+  },
+  {
+    "aliases": [
+      "网关"
+    ],
+    "breakdown": [
+      "Gate: /ɡeɪt/",
+      "way: /weɪ/"
+    ],
+    "ipa": "/ˈɡeɪtˌweɪ/",
+    "meaning": "网关，流量入口与路由层。",
+    "notes": "gate + way。",
+    "term": "Gateway",
+    "zhApprox": "盖特-韦"
+  },
+  {
+    "aliases": [
+      "集群"
+    ],
+    "breakdown": [
+      "Clus: /klʌs/",
+      "ter: /tər/"
+    ],
+    "ipa": "/ˈklʌstər/",
+    "meaning": "集群，一组协同工作的机器或节点。",
+    "notes": "u 是短音 /ʌ/。",
+    "term": "Cluster",
+    "zhApprox": "克拉斯-特"
+  },
+  {
+    "aliases": [
+      "命名空间"
+    ],
+    "breakdown": [
+      "Name: /neɪm/",
+      "space: /speɪs/"
+    ],
+    "ipa": "/ˈneɪmˌspeɪs/",
+    "meaning": "命名空间，避免名字冲突的隔离域。",
+    "notes": "name + space。",
+    "term": "Namespace",
+    "zhApprox": "内姆-斯佩斯"
+  },
+  {
+    "aliases": [
+      "副本"
+    ],
+    "breakdown": [
+      "Re: /re/",
+      "pli: /plɪ/",
+      "ca: /kə/"
+    ],
+    "ipa": "/ˈreplɪkə/",
+    "meaning": "副本，数据的复制实例。",
+    "notes": "重音在最前。",
+    "term": "Replica",
+    "zhApprox": "瑞普-利-克"
+  },
+  {
+    "aliases": [
+      "迁移"
+    ],
+    "breakdown": [
+      "Mi: /maɪ/",
+      "gra: /ɡreɪ/",
+      "tion: /ʃn/"
+    ],
+    "ipa": "/maɪˈɡreɪʃn/",
+    "meaning": "迁移，数据库结构或数据的版本变更。",
+    "notes": "mi 读 /maɪ/。",
+    "term": "Migration",
+    "zhApprox": "迈-格瑞-申"
+  },
+  {
+    "aliases": [
+      "事务"
+    ],
+    "breakdown": [
+      "Tran: /træn/",
+      "sac: /zæk/",
+      "tion: /ʃn/"
+    ],
+    "ipa": "/trænˈzækʃn/",
+    "meaning": "事务，一组要么全成要么全败的操作。",
+    "notes": "s 读 /z/。",
+    "term": "Transaction",
+    "zhApprox": "川-扎克-申"
+  },
+  {
+    "aliases": [
+      "死锁"
+    ],
+    "breakdown": [
+      "Dead: /ded/",
+      "lock: /lɑːk/"
+    ],
+    "ipa": "/ˈdedˌlɑːk/",
+    "meaning": "死锁，双方互相等对方释放资源。",
+    "notes": "dead + lock。",
+    "term": "Deadlock",
+    "zhApprox": "戴德-拉克"
+  },
+  {
+    "aliases": [
+      "互斥锁"
+    ],
+    "breakdown": [
+      "Mu: /mjuː/",
+      "tex: /teks/"
+    ],
+    "ipa": "/ˈmjuːteks/",
+    "meaning": "互斥锁，同一时刻只让一个线程进入。",
+    "notes": "mutual exclusion 的缩写。",
+    "term": "Mutex",
+    "zhApprox": "缪-泰克斯"
+  },
+  {
+    "aliases": [
+      "协程"
+    ],
+    "breakdown": [
+      "Co: /koʊ/",
+      "rou: /ruː/",
+      "tine: /tiːn/"
+    ],
+    "ipa": "/ˈkoʊruːˌtiːn/",
+    "meaning": "协程，可暂停恢复的轻量执行单元。",
+    "notes": "co + routine。",
+    "term": "Coroutine",
+    "zhApprox": "够-如-廷"
+  },
+  {
+    "aliases": [
+      "生成器"
+    ],
+    "breakdown": [
+      "Ge: /dʒe/",
+      "ne: /nə/",
+      "ra: /reɪ/",
+      "tor: /tər/"
+    ],
+    "ipa": "/ˈdʒenəˌreɪtər/",
+    "meaning": "生成器，按需逐个产出值的函数。",
+    "notes": "g 读 /dʒ/。",
+    "term": "Generator",
+    "zhApprox": "杰-纳-瑞-特"
+  },
+  {
+    "aliases": [
+      "迭代器"
+    ],
+    "breakdown": [
+      "I: /ɪ/",
+      "te: /tə/",
+      "ra: /reɪ/",
+      "tor: /tər/"
+    ],
+    "ipa": "/ˈɪtəˌreɪtər/",
+    "meaning": "迭代器，逐个访问集合元素。",
+    "notes": "重音在最前。",
+    "term": "Iterator",
+    "zhApprox": "伊-特-瑞-特"
+  },
+  {
+    "aliases": [
+      "可观察对象"
+    ],
+    "breakdown": [
+      "Ob: /əb/",
+      "ser: /zɜːr/",
+      "va: /və/",
+      "ble: /bl/"
+    ],
+    "ipa": "/əbˈzɜːrvəbl/",
+    "meaning": "可观察对象，推送异步数据流。",
+    "notes": "s 读 /z/。",
+    "term": "Observable",
+    "zhApprox": "额布-泽-沃-布欧"
+  },
+  {
+    "aliases": [
+      "缓冲区"
+    ],
+    "breakdown": [
+      "Buf: /bʌf/",
+      "fer: /fər/"
+    ],
+    "ipa": "/ˈbʌfər/",
+    "meaning": "缓冲区，暂存数据的内存区域。",
+    "notes": "u 是短音 /ʌ/。",
+    "term": "Buffer",
+    "zhApprox": "巴-弗"
+  },
+  {
+    "aliases": [
+      "套接字"
+    ],
+    "breakdown": [
+      "Sock: /sɑːk/",
+      "et: /ɪt/"
+    ],
+    "ipa": "/ˈsɑːkɪt/",
+    "meaning": "套接字，网络通信的端点抽象。",
+    "notes": "o 是短音。",
+    "term": "Socket",
+    "zhApprox": "萨-克特"
+  },
+  {
+    "aliases": [
+      "数据包"
+    ],
+    "breakdown": [
+      "Pack: /pæk/",
+      "et: /ɪt/"
+    ],
+    "ipa": "/ˈpækɪt/",
+    "meaning": "数据包，网络传输的单位。",
+    "notes": "a 是 /æ/。",
+    "term": "Packet",
+    "zhApprox": "派-克特"
+  },
+  {
+    "aliases": [
+      "防火墙"
+    ],
+    "breakdown": [
+      "Fire: /faɪər/",
+      "wall: /wɔːl/"
+    ],
+    "ipa": "/ˈfaɪərˌwɔːl/",
+    "meaning": "防火墙，按规则过滤网络流量。",
+    "notes": "fire + wall。",
+    "term": "Firewall",
+    "zhApprox": "法-尔-沃欧"
+  },
+  {
+    "aliases": [
+      "吞吐量"
+    ],
+    "breakdown": [
+      "Through: /θruː/",
+      "put: /pʊt/"
+    ],
+    "ipa": "/ˈθruːˌpʊt/",
+    "meaning": "吞吐量，单位时间处理的工作量。",
+    "notes": "th 咬舌 /θ/。",
+    "term": "Throughput",
+    "zhApprox": "斯如-普特"
+  },
+  {
+    "aliases": [
+      "单例"
+    ],
+    "breakdown": [
+      "Sin: /sɪŋ/",
+      "gle: /ɡl/",
+      "ton: /tən/"
+    ],
+    "ipa": "/ˈsɪŋɡltən/",
+    "meaning": "单例，全局只有一个实例。",
+    "notes": "single + ton。",
+    "term": "Singleton",
+    "zhApprox": "星-格欧-滕"
+  },
+  {
+    "aliases": [
+      "元数据"
+    ],
+    "breakdown": [
+      "Me: /me/",
+      "ta: /tə/",
+      "da: /deɪ/",
+      "ta: /tə/"
+    ],
+    "ipa": "/ˈmetəˌdeɪtə/",
+    "meaning": "元数据，描述数据的数据。",
+    "notes": "data 在这里读 /deɪtə/。",
+    "term": "Metadata",
+    "zhApprox": "梅-特-戴-特"
+  },
+  {
+    "aliases": [
+      "信号量"
+    ],
+    "breakdown": [
+      "Se: /se/",
+      "ma: /mə/",
+      "phore: /fɔːr/"
+    ],
+    "ipa": "/ˈseməˌfɔːr/",
+    "meaning": "信号量，控制并发访问数量。",
+    "notes": "重音在最前。",
+    "term": "Semaphore",
+    "zhApprox": "塞-姆-佛尔"
+  },
+  {
+    "aliases": [
+      "分片"
+    ],
+    "breakdown": [
+      "Shar: /ʃɑːr/",
+      "ding: /dɪŋ/"
+    ],
+    "ipa": "/ˈʃɑːrdɪŋ/",
+    "meaning": "分片，把数据拆到多台机器上。",
+    "notes": "sh 读 /ʃ/。",
+    "term": "Sharding",
+    "zhApprox": "沙尔-丁"
   }
 ]
