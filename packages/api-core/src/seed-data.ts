@@ -118,5 +118,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "中间是 /ʒ/ 音，类似 measure 里的 s。",
     aliases: ["微软云"],
   },
+  {
+    term: "Linux",
+    ipa: "/ˈlɪnəks/",
+    zhApprox: "利-纳克斯",
+    meaning:
+      "开源操作系统内核，及基于它的一系列发行版。",
+    breakdown: ["Li: /lɪ/", "nux: /nəks/"],
+    notes: "Linus 本人读作 /ˈlɪnəks/，不是 /ˈlaɪnəks/。",
+    aliases: ["linux"],
+  },
   // __DAILY_TERM_MARKER__
 ];
