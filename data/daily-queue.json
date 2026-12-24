@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "mysql"
-    ],
-    "breakdown": [
-      "My: /maɪ/",
-      "SQL: /ˌes kjuː ˈel/"
-    ],
-    "ipa": "/ˌmaɪ ˌes kjuː ˈel/",
-    "meaning": "最流行的开源关系型数据库之一。",
-    "notes": "官方读法是 My-S-Q-L 分开读。",
-    "term": "MySQL",
-    "zhApprox": "迈-SQL"
-  },
-  {
-    "aliases": [
       "postgres",
       "pgsql"
     ],

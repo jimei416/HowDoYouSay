@@ -178,5 +178,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "官方读法重音在前，接近“瑞迪斯”。",
     aliases: ["redis"],
   },
+  {
+    term: "MySQL",
+    ipa: "/ˌmaɪ ˌes kjuː ˈel/",
+    zhApprox: "迈-SQL",
+    meaning:
+      "最流行的开源关系型数据库之一。",
+    breakdown: ["My: /maɪ/", "SQL: /ˌes kjuː ˈel/"],
+    notes: "官方读法是 My-S-Q-L 分开读。",
+    aliases: ["mysql"],
+  },
   // __DAILY_TERM_MARKER__
 ];
