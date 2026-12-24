@@ -128,5 +128,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "Linus 本人读作 /ˈlɪnəks/，不是 /ˈlaɪnəks/。",
     aliases: ["linux"],
   },
+  {
+    term: "Ubuntu",
+    ipa: "/ʊˈbʊntuː/",
+    zhApprox: "乌-班-图",
+    meaning:
+      "流行的 Linux 发行版，名字源自非洲祖鲁语，意为“人道待人”。",
+    breakdown: ["U: /ʊ/", "bun: /bʊn/", "tu: /tuː/"],
+    notes: "重音在 bun 上。",
+    aliases: ["ubuntu"],
+  },
   // __DAILY_TERM_MARKER__
 ];

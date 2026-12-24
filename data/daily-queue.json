@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "ubuntu"
-    ],
-    "breakdown": [
-      "U: /ʊ/",
-      "bun: /bʊn/",
-      "tu: /tuː/"
-    ],
-    "ipa": "/ʊˈbʊntuː/",
-    "meaning": "流行的 Linux 发行版，名字源自非洲祖鲁语，意为“人道待人”。",
-    "notes": "重音在 bun 上。",
-    "term": "Ubuntu",
-    "zhApprox": "乌-班-图"
-  },
-  {
-    "aliases": [
       "debian"
     ],
     "breakdown": [
