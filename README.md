@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **Debian** /ˈdebiən/ · 德-比-恩
+> **GitHub** /ˈɡɪthʌb/ · 给特-哈布
 >
-> 历史悠久的 Linux 发行版，Ubuntu 的上游。
+> 全球最大的代码托管与协作平台。
 >
 > _更新于 2026-12-24，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

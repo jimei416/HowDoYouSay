@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "github"
-    ],
-    "breakdown": [
-      "Git: /ɡɪt/",
-      "Hub: /hʌb/"
-    ],
-    "ipa": "/ˈɡɪthʌb/",
-    "meaning": "全球最大的代码托管与协作平台。",
-    "notes": "Git 的 g 是浊音 /ɡ/。",
-    "term": "GitHub",
-    "zhApprox": "给特-哈布"
-  },
-  {
-    "aliases": [
       "容器"
     ],
     "breakdown": [

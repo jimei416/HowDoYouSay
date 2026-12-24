@@ -148,5 +148,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "名字来自创始人 Debra 和 Ian 的拼接。",
     aliases: ["debian"],
   },
+  {
+    term: "GitHub",
+    ipa: "/ˈɡɪthʌb/",
+    zhApprox: "给特-哈布",
+    meaning:
+      "全球最大的代码托管与协作平台。",
+    breakdown: ["Git: /ɡɪt/", "Hub: /hʌb/"],
+    notes: "Git 的 g 是浊音 /ɡ/。",
+    aliases: ["github"],
+  },
   // __DAILY_TERM_MARKER__
 ];
