@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **MySQL** /ˌmaɪ ˌes kjuː ˈel/ · 迈-SQL
+> **PostgreSQL** /ˈpoʊstɡrɛs ˌkjuː ˈel/ · 坡斯特-格瑞斯-Q-L
 >
-> 最流行的开源关系型数据库之一。
+> 功能强大的开源关系型数据库，常简称为 Postgres。
 >
 > _更新于 2026-12-24，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

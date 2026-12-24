@@ -188,5 +188,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "官方读法是 My-S-Q-L 分开读。",
     aliases: ["mysql"],
   },
+  {
+    term: "PostgreSQL",
+    ipa: "/ˈpoʊstɡrɛs ˌkjuː ˈel/",
+    zhApprox: "坡斯特-格瑞斯-Q-L",
+    meaning:
+      "功能强大的开源关系型数据库，常简称为 Postgres。",
+    breakdown: ["Post: /poʊst/", "gre: /ɡrɛs/", "SQL: /ˌkjuː ˈel/"],
+    notes: "口语里常直接说 Postgres /ˈpoʊstɡrɛs/。",
+    aliases: ["postgres", "pgsql"],
+  },
   // __DAILY_TERM_MARKER__
 ];

@@ -1,22 +1,6 @@
 [
   {
     "aliases": [
-      "postgres",
-      "pgsql"
-    ],
-    "breakdown": [
-      "Post: /poʊst/",
-      "gre: /ɡrɛs/",
-      "SQL: /ˌkjuː ˈel/"
-    ],
-    "ipa": "/ˈpoʊstɡrɛs ˌkjuː ˈel/",
-    "meaning": "功能强大的开源关系型数据库，常简称为 Postgres。",
-    "notes": "口语里常直接说 Postgres /ˈpoʊstɡrɛs/。",
-    "term": "PostgreSQL",
-    "zhApprox": "坡斯特-格瑞斯-Q-L"
-  },
-  {
-    "aliases": [
       "mongo"
     ],
     "breakdown": [
