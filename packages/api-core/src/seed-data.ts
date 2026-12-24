@@ -168,5 +168,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "美式读法首音节是 /dɑː/。",
     aliases: ["容器"],
   },
+  {
+    term: "Redis",
+    ipa: "/ˈredɪs/",
+    zhApprox: "瑞-迪斯",
+    meaning:
+      "内存键值数据库，常用于缓存、排行榜、分布式锁。",
+    breakdown: ["Re: /re/", "dis: /dɪs/"],
+    notes: "官方读法重音在前，接近“瑞迪斯”。",
+    aliases: ["redis"],
+  },
   // __DAILY_TERM_MARKER__
 ];
