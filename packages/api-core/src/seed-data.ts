@@ -158,5 +158,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "Git 的 g 是浊音 /ɡ/。",
     aliases: ["github"],
   },
+  {
+    term: "Docker",
+    ipa: "/ˈdɑːkər/",
+    zhApprox: "达-克",
+    meaning:
+      "容器化平台，把应用和依赖打包成镜像统一运行。",
+    breakdown: ["Dock: /dɑːk/", "er: /ər/"],
+    notes: "美式读法首音节是 /dɑː/。",
+    aliases: ["容器"],
+  },
   // __DAILY_TERM_MARKER__
 ];

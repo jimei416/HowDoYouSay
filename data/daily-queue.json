@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "容器"
-    ],
-    "breakdown": [
-      "Dock: /dɑːk/",
-      "er: /ər/"
-    ],
-    "ipa": "/ˈdɑːkər/",
-    "meaning": "容器化平台，把应用和依赖打包成镜像统一运行。",
-    "notes": "美式读法首音节是 /dɑː/。",
-    "term": "Docker",
-    "zhApprox": "达-克"
-  },
-  {
-    "aliases": [
       "redis"
     ],
     "breakdown": [
