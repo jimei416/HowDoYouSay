@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **Ubuntu** /ʊˈbʊntuː/ · 乌-班-图
+> **Debian** /ˈdebiən/ · 德-比-恩
 >
-> 流行的 Linux 发行版，名字源自非洲祖鲁语，意为“人道待人”。
+> 历史悠久的 Linux 发行版，Ubuntu 的上游。
 >
 > _更新于 2026-12-24，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

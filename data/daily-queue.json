@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "debian"
-    ],
-    "breakdown": [
-      "Deb: /deb/",
-      "i: /i/",
-      "an: /ən/"
-    ],
-    "ipa": "/ˈdebiən/",
-    "meaning": "历史悠久的 Linux 发行版，Ubuntu 的上游。",
-    "notes": "名字来自创始人 Debra 和 Ian 的拼接。",
-    "term": "Debian",
-    "zhApprox": "德-比-恩"
-  },
-  {
-    "aliases": [
       "github"
     ],
     "breakdown": [

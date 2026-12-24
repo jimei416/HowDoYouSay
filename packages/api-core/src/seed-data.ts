@@ -138,5 +138,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "重音在 bun 上。",
     aliases: ["ubuntu"],
   },
+  {
+    term: "Debian",
+    ipa: "/ˈdebiən/",
+    zhApprox: "德-比-恩",
+    meaning:
+      "历史悠久的 Linux 发行版，Ubuntu 的上游。",
+    breakdown: ["Deb: /deb/", "i: /i/", "an: /ən/"],
+    notes: "名字来自创始人 Debra 和 Ian 的拼接。",
+    aliases: ["debian"],
+  },
   // __DAILY_TERM_MARKER__
 ];
