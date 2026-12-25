@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **MongoDB** /ˈmʌŋɡoʊ ˌdiː ˈbiː/ · 芒-狗-DB
+> **Elasticsearch** /ɪˈlæstɪk sɜːrtʃ/ · 伊-拉斯-提克-瑟奇
 >
-> 文档型 NoSQL 数据库，以 JSON 风格文档存储数据。
+> 分布式搜索与分析引擎，常用于全文检索和日志分析。
 >
 > _更新于 2026-12-25，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

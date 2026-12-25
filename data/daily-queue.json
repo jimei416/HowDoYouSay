@@ -1,22 +1,6 @@
 [
   {
     "aliases": [
-      "es"
-    ],
-    "breakdown": [
-      "E: /ɪ/",
-      "las: /læs/",
-      "tic: /tɪk/",
-      "search: /sɜːrtʃ/"
-    ],
-    "ipa": "/ɪˈlæstɪk sɜːrtʃ/",
-    "meaning": "分布式搜索与分析引擎，常用于全文检索和日志分析。",
-    "notes": "常简称为 ES。",
-    "term": "Elasticsearch",
-    "zhApprox": "伊-拉斯-提克-瑟奇"
-  },
-  {
-    "aliases": [
       "kafka"
     ],
     "breakdown": [

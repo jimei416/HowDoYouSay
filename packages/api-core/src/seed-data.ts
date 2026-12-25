@@ -208,5 +208,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "名字来自 humongous（巨大的）。",
     aliases: ["mongo"],
   },
+  {
+    term: "Elasticsearch",
+    ipa: "/ɪˈlæstɪk sɜːrtʃ/",
+    zhApprox: "伊-拉斯-提克-瑟奇",
+    meaning:
+      "分布式搜索与分析引擎，常用于全文检索和日志分析。",
+    breakdown: ["E: /ɪ/", "las: /læs/", "tic: /tɪk/", "search: /sɜːrtʃ/"],
+    notes: "常简称为 ES。",
+    aliases: ["es"],
+  },
   // __DAILY_TERM_MARKER__
 ];
