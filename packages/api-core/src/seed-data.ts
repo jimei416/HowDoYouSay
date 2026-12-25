@@ -198,5 +198,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "口语里常直接说 Postgres /ˈpoʊstɡrɛs/。",
     aliases: ["postgres", "pgsql"],
   },
+  {
+    term: "MongoDB",
+    ipa: "/ˈmʌŋɡoʊ ˌdiː ˈbiː/",
+    zhApprox: "芒-狗-DB",
+    meaning:
+      "文档型 NoSQL 数据库，以 JSON 风格文档存储数据。",
+    breakdown: ["Mon: /mʌŋ/", "go: /ɡoʊ/", "DB: /ˌdiː ˈbiː/"],
+    notes: "名字来自 humongous（巨大的）。",
+    aliases: ["mongo"],
+  },
   // __DAILY_TERM_MARKER__
 ];

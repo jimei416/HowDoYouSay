@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "mongo"
-    ],
-    "breakdown": [
-      "Mon: /mʌŋ/",
-      "go: /ɡoʊ/",
-      "DB: /ˌdiː ˈbiː/"
-    ],
-    "ipa": "/ˈmʌŋɡoʊ ˌdiː ˈbiː/",
-    "meaning": "文档型 NoSQL 数据库，以 JSON 风格文档存储数据。",
-    "notes": "名字来自 humongous（巨大的）。",
-    "term": "MongoDB",
-    "zhApprox": "芒-狗-DB"
-  },
-  {
-    "aliases": [
       "es"
     ],
     "breakdown": [

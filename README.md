@@ -12,11 +12,11 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **PostgreSQL** /ˈpoʊstɡrɛs ˌkjuː ˈel/ · 坡斯特-格瑞斯-Q-L
+> **MongoDB** /ˈmʌŋɡoʊ ˌdiː ˈbiː/ · 芒-狗-DB
 >
-> 功能强大的开源关系型数据库，常简称为 Postgres。
+> 文档型 NoSQL 数据库，以 JSON 风格文档存储数据。
 >
-> _更新于 2026-12-24，词库持续扩充中。_
+> _更新于 2026-12-25，词库持续扩充中。_
 <!-- DAILY_TERM:END -->
 
 ## 功能
