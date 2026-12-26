@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "oauth"
-    ],
-    "breakdown": [
-      "O: /oʊ/",
-      "Auth: /ɔːθ/"
-    ],
-    "ipa": "/ˈoʊ ɔːθ/",
-    "meaning": "开放授权标准，让第三方应用在不拿密码的情况下获得授权。",
-    "notes": "读作 O-Auth，不是 O-A-U-T-H 逐个字母。",
-    "term": "OAuth",
-    "zhApprox": "欧-奥斯"
-  },
-  {
-    "aliases": [
       "json web token"
     ],
     "breakdown": [

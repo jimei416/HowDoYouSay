@@ -238,5 +238,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "Graph 的 a 是 /æ/。",
     aliases: ["graphql"],
   },
+  {
+    term: "OAuth",
+    ipa: "/ˈoʊ ɔːθ/",
+    zhApprox: "欧-奥斯",
+    meaning:
+      "开放授权标准，让第三方应用在不拿密码的情况下获得授权。",
+    breakdown: ["O: /oʊ/", "Auth: /ɔːθ/"],
+    notes: "读作 O-Auth，不是 O-A-U-T-H 逐个字母。",
+    aliases: ["oauth"],
+  },
   // __DAILY_TERM_MARKER__
 ];
