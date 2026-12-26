@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "kafka"
-    ],
-    "breakdown": [
-      "Kaf: /kɑːf/",
-      "ka: /kə/"
-    ],
-    "ipa": "/ˈkɑːfkə/",
-    "meaning": "分布式事件流平台，常用于消息队列和实时数据管道。",
-    "notes": "以作家卡夫卡命名。",
-    "term": "Kafka",
-    "zhApprox": "卡-夫卡"
-  },
-  {
-    "aliases": [
       "graphql"
     ],
     "breakdown": [

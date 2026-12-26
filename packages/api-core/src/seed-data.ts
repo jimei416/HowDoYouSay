@@ -218,5 +218,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "常简称为 ES。",
     aliases: ["es"],
   },
+  {
+    term: "Kafka",
+    ipa: "/ˈkɑːfkə/",
+    zhApprox: "卡-夫卡",
+    meaning:
+      "分布式事件流平台，常用于消息队列和实时数据管道。",
+    breakdown: ["Kaf: /kɑːf/", "ka: /kə/"],
+    notes: "以作家卡夫卡命名。",
+    aliases: ["kafka"],
+  },
   // __DAILY_TERM_MARKER__
 ];
