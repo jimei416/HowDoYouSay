@@ -228,5 +228,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "以作家卡夫卡命名。",
     aliases: ["kafka"],
   },
+  {
+    term: "GraphQL",
+    ipa: "/ɡræf ˌkjuː ˈel/",
+    zhApprox: "格拉夫-Q-L",
+    meaning:
+      "Facebook 开源的 API 查询语言，客户端按需取字段。",
+    breakdown: ["Graph: /ɡræf/", "QL: /ˌkjuː ˈel/"],
+    notes: "Graph 的 a 是 /æ/。",
+    aliases: ["graphql"],
+  },
   // __DAILY_TERM_MARKER__
 ];
