@@ -1,22 +1,6 @@
 [
   {
     "aliases": [
-      "int",
-      "整数"
-    ],
-    "breakdown": [
-      "In: /ɪn/",
-      "te: /tɪ/",
-      "ger: /dʒər/"
-    ],
-    "ipa": "/ˈɪntɪdʒər/",
-    "meaning": "整数类型。",
-    "notes": "重音在第一个音节。",
-    "term": "Integer",
-    "zhApprox": "因-提-杰"
-  },
-  {
-    "aliases": [
       "数组"
     ],
     "breakdown": [

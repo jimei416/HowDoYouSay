@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **Boolean** /ˈbuːliən/ · 布-利-恩
+> **Integer** /ˈɪntɪdʒər/ · 因-提-杰
 >
-> 布尔类型，只有 true 和 false 两个值。
+> 整数类型。
 >
 > _更新于 2026-12-27，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

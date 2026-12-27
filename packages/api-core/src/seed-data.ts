@@ -288,5 +288,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "以数学家 George Boole 命名。",
     aliases: ["bool", "布尔"],
   },
+  {
+    term: "Integer",
+    ipa: "/ˈɪntɪdʒər/",
+    zhApprox: "因-提-杰",
+    meaning:
+      "整数类型。",
+    breakdown: ["In: /ɪn/", "te: /tɪ/", "ger: /dʒər/"],
+    notes: "重音在第一个音节。",
+    aliases: ["int", "整数"],
+  },
   // __DAILY_TERM_MARKER__
 ];
