@@ -258,5 +258,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "官方建议读作 jot，不是逐个字母。",
     aliases: ["json web token"],
   },
+  {
+    term: "WebSocket",
+    ipa: "/ˈweb ˌsɑːkɪt/",
+    zhApprox: "韦布-萨-克特",
+    meaning:
+      "全双工通信协议，服务器可主动向客户端推送数据。",
+    breakdown: ["Web: /web/", "sock: /sɑːk/", "et: /ɪt/"],
+    notes: "Socket 的 o 是短音。",
+    aliases: ["websocket", "ws"],
+  },
   // __DAILY_TERM_MARKER__
 ];

@@ -1,22 +1,6 @@
 [
   {
     "aliases": [
-      "websocket",
-      "ws"
-    ],
-    "breakdown": [
-      "Web: /web/",
-      "sock: /sɑːk/",
-      "et: /ɪt/"
-    ],
-    "ipa": "/ˈweb ˌsɑːkɪt/",
-    "meaning": "全双工通信协议，服务器可主动向客户端推送数据。",
-    "notes": "Socket 的 o 是短音。",
-    "term": "WebSocket",
-    "zhApprox": "韦布-萨-克特"
-  },
-  {
-    "aliases": [
       "正则",
       "regexp"
     ],
