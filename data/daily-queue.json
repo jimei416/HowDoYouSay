@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "正则",
-      "regexp"
-    ],
-    "breakdown": [
-      "Re: /re/",
-      "gex: /dʒeks/"
-    ],
-    "ipa": "/ˈredʒeks/",
-    "meaning": "正则表达式，用模式匹配和处理文本。",
-    "notes": "g 读 /dʒ/，不是 /ɡ/。",
-    "term": "Regex",
-    "zhApprox": "瑞-杰克斯"
-  },
-  {
-    "aliases": [
       "bool",
       "布尔"
     ],

@@ -268,5 +268,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "Socket 的 o 是短音。",
     aliases: ["websocket", "ws"],
   },
+  {
+    term: "Regex",
+    ipa: "/ˈredʒeks/",
+    zhApprox: "瑞-杰克斯",
+    meaning:
+      "正则表达式，用模式匹配和处理文本。",
+    breakdown: ["Re: /re/", "gex: /dʒeks/"],
+    notes: "g 读 /dʒ/，不是 /ɡ/。",
+    aliases: ["正则", "regexp"],
+  },
   // __DAILY_TERM_MARKER__
 ];
