@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **Regex** /ˈredʒeks/ · 瑞-杰克斯
+> **Boolean** /ˈbuːliən/ · 布-利-恩
 >
-> 正则表达式，用模式匹配和处理文本。
+> 布尔类型，只有 true 和 false 两个值。
 >
 > _更新于 2026-12-27，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

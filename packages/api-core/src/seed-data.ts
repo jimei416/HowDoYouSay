@@ -278,5 +278,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "g 读 /dʒ/，不是 /ɡ/。",
     aliases: ["正则", "regexp"],
   },
+  {
+    term: "Boolean",
+    ipa: "/ˈbuːliən/",
+    zhApprox: "布-利-恩",
+    meaning:
+      "布尔类型，只有 true 和 false 两个值。",
+    breakdown: ["Boo: /buː/", "le: /li/", "an: /ən/"],
+    notes: "以数学家 George Boole 命名。",
+    aliases: ["bool", "布尔"],
+  },
   // __DAILY_TERM_MARKER__
 ];

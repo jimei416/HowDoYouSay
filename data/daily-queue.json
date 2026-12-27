@@ -1,22 +1,6 @@
 [
   {
     "aliases": [
-      "bool",
-      "布尔"
-    ],
-    "breakdown": [
-      "Boo: /buː/",
-      "le: /li/",
-      "an: /ən/"
-    ],
-    "ipa": "/ˈbuːliən/",
-    "meaning": "布尔类型，只有 true 和 false 两个值。",
-    "notes": "以数学家 George Boole 命名。",
-    "term": "Boolean",
-    "zhApprox": "布-利-恩"
-  },
-  {
-    "aliases": [
       "int",
       "整数"
     ],
