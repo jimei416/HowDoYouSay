@@ -248,5 +248,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "读作 O-Auth，不是 O-A-U-T-H 逐个字母。",
     aliases: ["oauth"],
   },
+  {
+    term: "JWT",
+    ipa: "/dʒɒt/",
+    zhApprox: "乔特",
+    meaning:
+      "JSON Web Token，用于无状态身份认证的令牌格式。",
+    breakdown: ["JWT: /dʒɒt/"],
+    notes: "官方建议读作 jot，不是逐个字母。",
+    aliases: ["json web token"],
+  },
   // __DAILY_TERM_MARKER__
 ];

@@ -1,19 +1,6 @@
 [
   {
     "aliases": [
-      "json web token"
-    ],
-    "breakdown": [
-      "JWT: /dʒɒt/"
-    ],
-    "ipa": "/dʒɒt/",
-    "meaning": "JSON Web Token，用于无状态身份认证的令牌格式。",
-    "notes": "官方建议读作 jot，不是逐个字母。",
-    "term": "JWT",
-    "zhApprox": "乔特"
-  },
-  {
-    "aliases": [
       "websocket",
       "ws"
     ],
