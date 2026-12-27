@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "数组"
-    ],
-    "breakdown": [
-      "A: /ə/",
-      "rray: /reɪ/"
-    ],
-    "ipa": "/əˈreɪ/",
-    "meaning": "数组，按顺序存放一组元素的数据结构。",
-    "notes": "重音在后面，不是 /ˈæreɪ/。",
-    "term": "Array",
-    "zhApprox": "额-瑞"
-  },
-  {
-    "aliases": [
       "元组"
     ],
     "breakdown": [

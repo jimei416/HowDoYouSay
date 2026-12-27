@@ -298,5 +298,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "重音在第一个音节。",
     aliases: ["int", "整数"],
   },
+  {
+    term: "Array",
+    ipa: "/əˈreɪ/",
+    zhApprox: "额-瑞",
+    meaning:
+      "数组，按顺序存放一组元素的数据结构。",
+    breakdown: ["A: /ə/", "rray: /reɪ/"],
+    notes: "重音在后面，不是 /ˈæreɪ/。",
+    aliases: ["数组"],
+  },
   // __DAILY_TERM_MARKER__
 ];
