@@ -308,5 +308,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "重音在后面，不是 /ˈæreɪ/。",
     aliases: ["数组"],
   },
+  {
+    term: "Tuple",
+    ipa: "/ˈtuːpəl/",
+    zhApprox: "图-泼",
+    meaning:
+      "元组，不可变的有序元素集合。",
+    breakdown: ["Tu: /tuː/", "ple: /pəl/"],
+    notes: "也有人读 /ˈtʌpəl/，两种都常见。",
+    aliases: ["元组"],
+  },
   // __DAILY_TERM_MARKER__
 ];

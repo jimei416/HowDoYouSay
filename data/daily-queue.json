@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "元组"
-    ],
-    "breakdown": [
-      "Tu: /tuː/",
-      "ple: /pəl/"
-    ],
-    "ipa": "/ˈtuːpəl/",
-    "meaning": "元组，不可变的有序元素集合。",
-    "notes": "也有人读 /ˈtʌpəl/，两种都常见。",
-    "term": "Tuple",
-    "zhApprox": "图-泼"
-  },
-  {
-    "aliases": [
       "闭包"
     ],
     "breakdown": [
