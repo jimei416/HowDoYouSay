@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "闭包"
-    ],
-    "breakdown": [
-      "Clo: /kloʊ/",
-      "sure: /ʒər/"
-    ],
-    "ipa": "/ˈkloʊʒər/",
-    "meaning": "闭包，函数连同它捕获的外部变量一起打包。",
-    "notes": "s 读 /ʒ/，不是 /ʃ/。",
-    "term": "Closure",
-    "zhApprox": "克楼-哲"
-  },
-  {
-    "aliases": [
       "异步",
       "asynchronous"
     ],

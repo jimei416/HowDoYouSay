@@ -318,5 +318,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "也有人读 /ˈtʌpəl/，两种都常见。",
     aliases: ["元组"],
   },
+  {
+    term: "Closure",
+    ipa: "/ˈkloʊʒər/",
+    zhApprox: "克楼-哲",
+    meaning:
+      "闭包，函数连同它捕获的外部变量一起打包。",
+    breakdown: ["Clo: /kloʊ/", "sure: /ʒər/"],
+    notes: "s 读 /ʒ/，不是 /ʃ/。",
+    aliases: ["闭包"],
+  },
   // __DAILY_TERM_MARKER__
 ];
