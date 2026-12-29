@@ -338,5 +338,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "是 asynchronous 的缩写读法。",
     aliases: ["异步", "asynchronous"],
   },
+  {
+    term: "Sync",
+    ipa: "/sɪŋk/",
+    zhApprox: "星克",
+    meaning:
+      "同步，或指数据同步。",
+    breakdown: ["Sync: /sɪŋk/"],
+    notes: "和 sink 同音。",
+    aliases: ["同步"],
+  },
   // __DAILY_TERM_MARKER__
 ];
