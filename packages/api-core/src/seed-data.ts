@@ -348,5 +348,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "和 sink 同音。",
     aliases: ["同步"],
   },
+  {
+    term: "Thread",
+    ipa: "/θred/",
+    zhApprox: "斯瑞德",
+    meaning:
+      "线程，进程内独立执行的最小调度单位。",
+    breakdown: ["Thread: /θred/"],
+    notes: "th 是咬舌音 /θ/。",
+    aliases: ["线程"],
+  },
   // __DAILY_TERM_MARKER__
 ];

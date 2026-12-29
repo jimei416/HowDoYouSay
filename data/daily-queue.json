@@ -1,19 +1,6 @@
 [
   {
     "aliases": [
-      "线程"
-    ],
-    "breakdown": [
-      "Thread: /θred/"
-    ],
-    "ipa": "/θred/",
-    "meaning": "线程，进程内独立执行的最小调度单位。",
-    "notes": "th 是咬舌音 /θ/。",
-    "term": "Thread",
-    "zhApprox": "斯瑞德"
-  },
-  {
-    "aliases": [
       "进程"
     ],
     "breakdown": [
