@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "异步",
-      "asynchronous"
-    ],
-    "breakdown": [
-      "A: /eɪ/",
-      "sync: /sɪŋk/"
-    ],
-    "ipa": "/eɪˈsɪŋk/",
-    "meaning": "异步，任务不阻塞等待结果的执行方式。",
-    "notes": "是 asynchronous 的缩写读法。",
-    "term": "Async",
-    "zhApprox": "A-星克"
-  },
-  {
-    "aliases": [
       "同步"
     ],
     "breakdown": [

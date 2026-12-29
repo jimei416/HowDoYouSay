@@ -328,5 +328,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "s 读 /ʒ/，不是 /ʃ/。",
     aliases: ["闭包"],
   },
+  {
+    term: "Async",
+    ipa: "/eɪˈsɪŋk/",
+    zhApprox: "A-星克",
+    meaning:
+      "异步，任务不阻塞等待结果的执行方式。",
+    breakdown: ["A: /eɪ/", "sync: /sɪŋk/"],
+    notes: "是 asynchronous 的缩写读法。",
+    aliases: ["异步", "asynchronous"],
+  },
   // __DAILY_TERM_MARKER__
 ];
