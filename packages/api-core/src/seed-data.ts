@@ -458,5 +458,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "结尾是 /ps/ 连读。",
     aliases: ["props"],
   },
+  {
+    term: "State",
+    ipa: "/steɪt/",
+    zhApprox: "斯泰特",
+    meaning:
+      "状态，组件或应用在某一时刻的数据快照。",
+    breakdown: ["State: /steɪt/"],
+    notes: "a 读 /eɪ/。",
+    aliases: ["状态"],
+  },
   // __DAILY_TERM_MARKER__
 ];

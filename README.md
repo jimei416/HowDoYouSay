@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **Props** /prɑːps/ · 普拉普斯
+> **State** /steɪt/ · 斯泰特
 >
-> React 组件接收的外部参数，properties 的缩写。
+> 状态，组件或应用在某一时刻的数据快照。
 >
 > _更新于 2026-12-30，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

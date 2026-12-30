@@ -1,19 +1,6 @@
 [
   {
     "aliases": [
-      "状态"
-    ],
-    "breakdown": [
-      "State: /steɪt/"
-    ],
-    "ipa": "/steɪt/",
-    "meaning": "状态，组件或应用在某一时刻的数据快照。",
-    "notes": "a 读 /eɪ/。",
-    "term": "State",
-    "zhApprox": "斯泰特"
-  },
-  {
-    "aliases": [
       "钩子"
     ],
     "breakdown": [
