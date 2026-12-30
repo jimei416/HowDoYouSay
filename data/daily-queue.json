@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "渲染"
-    ],
-    "breakdown": [
-      "Ren: /ren/",
-      "der: /dər/"
-    ],
-    "ipa": "/ˈrendər/",
-    "meaning": "渲染，把数据和模板生成最终界面的过程。",
-    "notes": "重音在前。",
-    "term": "Render",
-    "zhApprox": "让-德"
-  },
-  {
-    "aliases": [
       "vdom",
       "虚拟dom"
     ],

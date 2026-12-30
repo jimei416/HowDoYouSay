@@ -478,5 +478,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "oo 是短音 /ʊ/。",
     aliases: ["钩子"],
   },
+  {
+    term: "Render",
+    ipa: "/ˈrendər/",
+    zhApprox: "让-德",
+    meaning:
+      "渲染，把数据和模板生成最终界面的过程。",
+    breakdown: ["Ren: /ren/", "der: /dər/"],
+    notes: "重音在前。",
+    aliases: ["渲染"],
+  },
   // __DAILY_TERM_MARKER__
 ];
