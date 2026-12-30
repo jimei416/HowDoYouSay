@@ -438,5 +438,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "dule 读 /dʒuːl/，不是 /duːl/。",
     aliases: ["模块"],
   },
+  {
+    term: "Component",
+    ipa: "/kəmˈpoʊnənt/",
+    zhApprox: "克姆-坡-能特",
+    meaning:
+      "组件，前端中可复用的 UI 单元。",
+    breakdown: ["Com: /kəm/", "po: /poʊ/", "nent: /nənt/"],
+    notes: "重音在 po 上。",
+    aliases: ["组件"],
+  },
   // __DAILY_TERM_MARKER__
 ];

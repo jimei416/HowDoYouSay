@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "组件"
-    ],
-    "breakdown": [
-      "Com: /kəm/",
-      "po: /poʊ/",
-      "nent: /nənt/"
-    ],
-    "ipa": "/kəmˈpoʊnənt/",
-    "meaning": "组件，前端中可复用的 UI 单元。",
-    "notes": "重音在 po 上。",
-    "term": "Component",
-    "zhApprox": "克姆-坡-能特"
-  },
-  {
-    "aliases": [
       "props"
     ],
     "breakdown": [
