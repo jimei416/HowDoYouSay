@@ -428,5 +428,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "口语里常弱化成两个音节。",
     aliases: ["库"],
   },
+  {
+    term: "Module",
+    ipa: "/ˈmɑːdʒuːl/",
+    zhApprox: "马-久",
+    meaning:
+      "模块，独立封装的功能单元。",
+    breakdown: ["Mo: /mɑː/", "dule: /dʒuːl/"],
+    notes: "dule 读 /dʒuːl/，不是 /duːl/。",
+    aliases: ["模块"],
+  },
   // __DAILY_TERM_MARKER__
 ];

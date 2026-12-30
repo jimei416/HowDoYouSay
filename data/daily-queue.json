@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "模块"
-    ],
-    "breakdown": [
-      "Mo: /mɑː/",
-      "dule: /dʒuːl/"
-    ],
-    "ipa": "/ˈmɑːdʒuːl/",
-    "meaning": "模块，独立封装的功能单元。",
-    "notes": "dule 读 /dʒuːl/，不是 /duːl/。",
-    "term": "Module",
-    "zhApprox": "马-久"
-  },
-  {
-    "aliases": [
       "组件"
     ],
     "breakdown": [
