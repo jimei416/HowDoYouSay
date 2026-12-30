@@ -368,5 +368,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "名词重音在前。",
     aliases: ["进程"],
   },
+  {
+    term: "Kernel",
+    ipa: "/ˈkɜːrnəl/",
+    zhApprox: "克-诺",
+    meaning:
+      "操作系统内核，管理硬件与系统资源的核心部分。",
+    breakdown: ["Ker: /kɜːr/", "nel: /nəl/"],
+    notes: "和 colonel（上校）同音。",
+    aliases: ["内核"],
+  },
   // __DAILY_TERM_MARKER__
 ];
