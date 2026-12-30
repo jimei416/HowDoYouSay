@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **Component** /kəmˈpoʊnənt/ · 克姆-坡-能特
+> **Props** /prɑːps/ · 普拉普斯
 >
-> 组件，前端中可复用的 UI 单元。
+> React 组件接收的外部参数，properties 的缩写。
 >
 > _更新于 2026-12-30，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

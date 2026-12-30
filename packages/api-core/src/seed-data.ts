@@ -448,5 +448,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "重音在 po 上。",
     aliases: ["组件"],
   },
+  {
+    term: "Props",
+    ipa: "/prɑːps/",
+    zhApprox: "普拉普斯",
+    meaning:
+      "React 组件接收的外部参数，properties 的缩写。",
+    breakdown: ["Props: /prɑːps/"],
+    notes: "结尾是 /ps/ 连读。",
+    aliases: ["props"],
+  },
   // __DAILY_TERM_MARKER__
 ];

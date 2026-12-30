@@ -1,19 +1,6 @@
 [
   {
     "aliases": [
-      "props"
-    ],
-    "breakdown": [
-      "Props: /prɑːps/"
-    ],
-    "ipa": "/prɑːps/",
-    "meaning": "React 组件接收的外部参数，properties 的缩写。",
-    "notes": "结尾是 /ps/ 连读。",
-    "term": "Props",
-    "zhApprox": "普拉普斯"
-  },
-  {
-    "aliases": [
       "状态"
     ],
     "breakdown": [
