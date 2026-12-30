@@ -358,5 +358,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "th 是咬舌音 /θ/。",
     aliases: ["线程"],
   },
+  {
+    term: "Process",
+    ipa: "/ˈprɑːses/",
+    zhApprox: "普拉-塞斯",
+    meaning:
+      "进程，正在运行的程序实例。",
+    breakdown: ["Pro: /prɑː/", "cess: /ses/"],
+    notes: "名词重音在前。",
+    aliases: ["进程"],
+  },
   // __DAILY_TERM_MARKER__
 ];
