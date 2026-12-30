@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "编译器"
-    ],
-    "breakdown": [
-      "Com: /kəm/",
-      "pi: /paɪ/",
-      "ler: /lər/"
-    ],
-    "ipa": "/kəmˈpaɪlər/",
-    "meaning": "编译器，把源代码翻译成机器码或中间代码的程序。",
-    "notes": "重音在 pi 上。",
-    "term": "Compiler",
-    "zhApprox": "克姆-派-勒"
-  },
-  {
-    "aliases": [
       "解释器"
     ],
     "breakdown": [

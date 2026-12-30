@@ -378,5 +378,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "和 colonel（上校）同音。",
     aliases: ["内核"],
   },
+  {
+    term: "Compiler",
+    ipa: "/kəmˈpaɪlər/",
+    zhApprox: "克姆-派-勒",
+    meaning:
+      "编译器，把源代码翻译成机器码或中间代码的程序。",
+    breakdown: ["Com: /kəm/", "pi: /paɪ/", "ler: /lər/"],
+    notes: "重音在 pi 上。",
+    aliases: ["编译器"],
+  },
   // __DAILY_TERM_MARKER__
 ];
