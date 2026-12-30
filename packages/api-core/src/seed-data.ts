@@ -408,5 +408,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "run + time 直接拼读。",
     aliases: ["运行时"],
   },
+  {
+    term: "Framework",
+    ipa: "/ˈfreɪmwɜːrk/",
+    zhApprox: "福瑞姆-沃克",
+    meaning:
+      "框架，提供基础结构和约定的开发骨架。",
+    breakdown: ["Frame: /freɪm/", "work: /wɜːrk/"],
+    notes: "frame 的 a 是双元音 /eɪ/。",
+    aliases: ["框架"],
+  },
   // __DAILY_TERM_MARKER__
 ];
