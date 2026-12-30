@@ -398,5 +398,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "重音在 ter 上。",
     aliases: ["解释器"],
   },
+  {
+    term: "Runtime",
+    ipa: "/ˈrʌntaɪm/",
+    zhApprox: "让-泰姆",
+    meaning:
+      "运行时，程序运行所需的环境或阶段。",
+    breakdown: ["Run: /rʌn/", "time: /taɪm/"],
+    notes: "run + time 直接拼读。",
+    aliases: ["运行时"],
+  },
   // __DAILY_TERM_MARKER__
 ];
