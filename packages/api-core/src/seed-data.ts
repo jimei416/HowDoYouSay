@@ -468,5 +468,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "a 读 /eɪ/。",
     aliases: ["状态"],
   },
+  {
+    term: "Hook",
+    ipa: "/hʊk/",
+    zhApprox: "胡克",
+    meaning:
+      "钩子，React 中在函数组件里使用状态和副作用的机制。",
+    breakdown: ["Hook: /hʊk/"],
+    notes: "oo 是短音 /ʊ/。",
+    aliases: ["钩子"],
+  },
   // __DAILY_TERM_MARKER__
 ];

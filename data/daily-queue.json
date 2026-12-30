@@ -1,19 +1,6 @@
 [
   {
     "aliases": [
-      "钩子"
-    ],
-    "breakdown": [
-      "Hook: /hʊk/"
-    ],
-    "ipa": "/hʊk/",
-    "meaning": "钩子，React 中在函数组件里使用状态和副作用的机制。",
-    "notes": "oo 是短音 /ʊ/。",
-    "term": "Hook",
-    "zhApprox": "胡克"
-  },
-  {
-    "aliases": [
       "渲染"
     ],
     "breakdown": [
