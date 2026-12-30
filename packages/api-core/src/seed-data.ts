@@ -388,5 +388,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "重音在 pi 上。",
     aliases: ["编译器"],
   },
+  {
+    term: "Interpreter",
+    ipa: "/ɪnˈtɜːrprɪtər/",
+    zhApprox: "因-特-普瑞-特",
+    meaning:
+      "解释器，逐行执行源代码的程序。",
+    breakdown: ["In: /ɪn/", "ter: /tɜːr/", "pre: /prɪ/", "ter: /tər/"],
+    notes: "重音在 ter 上。",
+    aliases: ["解释器"],
+  },
   // __DAILY_TERM_MARKER__
 ];

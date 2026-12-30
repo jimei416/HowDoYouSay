@@ -1,22 +1,6 @@
 [
   {
     "aliases": [
-      "解释器"
-    ],
-    "breakdown": [
-      "In: /ɪn/",
-      "ter: /tɜːr/",
-      "pre: /prɪ/",
-      "ter: /tər/"
-    ],
-    "ipa": "/ɪnˈtɜːrprɪtər/",
-    "meaning": "解释器，逐行执行源代码的程序。",
-    "notes": "重音在 ter 上。",
-    "term": "Interpreter",
-    "zhApprox": "因-特-普瑞-特"
-  },
-  {
-    "aliases": [
       "运行时"
     ],
     "breakdown": [
