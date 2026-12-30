@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "库"
-    ],
-    "breakdown": [
-      "Li: /laɪ/",
-      "bra: /brə/",
-      "ry: /ri/"
-    ],
-    "ipa": "/ˈlaɪbreri/",
-    "meaning": "程序库，可复用的代码集合。",
-    "notes": "口语里常弱化成两个音节。",
-    "term": "Library",
-    "zhApprox": "莱-布瑞-瑞"
-  },
-  {
-    "aliases": [
       "模块"
     ],
     "breakdown": [

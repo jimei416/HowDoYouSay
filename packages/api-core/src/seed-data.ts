@@ -418,5 +418,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "frame 的 a 是双元音 /eɪ/。",
     aliases: ["框架"],
   },
+  {
+    term: "Library",
+    ipa: "/ˈlaɪbreri/",
+    zhApprox: "莱-布瑞-瑞",
+    meaning:
+      "程序库，可复用的代码集合。",
+    breakdown: ["Li: /laɪ/", "bra: /brə/", "ry: /ri/"],
+    notes: "口语里常弱化成两个音节。",
+    aliases: ["库"],
+  },
   // __DAILY_TERM_MARKER__
 ];
