@@ -488,5 +488,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "重音在前。",
     aliases: ["渲染"],
   },
+  {
+    term: "Virtual DOM",
+    ipa: "/ˈvɜːrtʃuəl dɑːm/",
+    zhApprox: "沃-丘-欧-达姆",
+    meaning:
+      "虚拟 DOM，内存中的 UI 结构副本，用于高效更新界面。",
+    breakdown: ["Vir: /vɜːr/", "tu: /tʃu/", "al: /əl/", "DOM: /dɑːm/"],
+    notes: "DOM 通常读作一个词 dom。",
+    aliases: ["vdom", "虚拟dom"],
+  },
   // __DAILY_TERM_MARKER__
 ];

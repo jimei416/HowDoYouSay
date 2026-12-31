@@ -1,23 +1,6 @@
 [
   {
     "aliases": [
-      "vdom",
-      "虚拟dom"
-    ],
-    "breakdown": [
-      "Vir: /vɜːr/",
-      "tu: /tʃu/",
-      "al: /əl/",
-      "DOM: /dɑːm/"
-    ],
-    "ipa": "/ˈvɜːrtʃuəl dɑːm/",
-    "meaning": "虚拟 DOM，内存中的 UI 结构副本，用于高效更新界面。",
-    "notes": "DOM 通常读作一个词 dom。",
-    "term": "Virtual DOM",
-    "zhApprox": "沃-丘-欧-达姆"
-  },
-  {
-    "aliases": [
       "webpack"
     ],
     "breakdown": [
