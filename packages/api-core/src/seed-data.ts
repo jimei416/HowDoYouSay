@@ -508,5 +508,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "pack 的 a 是 /æ/。",
     aliases: ["webpack"],
   },
+  {
+    term: "Vite",
+    ipa: "/viːt/",
+    zhApprox: "维特",
+    meaning:
+      "新一代前端构建工具，以极快的开发服务器著称。",
+    breakdown: ["Vite: /viːt/"],
+    notes: "源自法语“快”，读 veet，不是 /vaɪt/。",
+    aliases: ["vite"],
+  },
   // __DAILY_TERM_MARKER__
 ];

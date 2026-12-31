@@ -1,19 +1,6 @@
 [
   {
     "aliases": [
-      "vite"
-    ],
-    "breakdown": [
-      "Vite: /viːt/"
-    ],
-    "ipa": "/viːt/",
-    "meaning": "新一代前端构建工具，以极快的开发服务器著称。",
-    "notes": "源自法语“快”，读 veet，不是 /vaɪt/。",
-    "term": "Vite",
-    "zhApprox": "维特"
-  },
-  {
-    "aliases": [
       "babel"
     ],
     "breakdown": [
