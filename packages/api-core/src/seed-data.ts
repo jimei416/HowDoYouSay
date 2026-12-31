@@ -498,5 +498,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "DOM 通常读作一个词 dom。",
     aliases: ["vdom", "虚拟dom"],
   },
+  {
+    term: "Webpack",
+    ipa: "/ˈwebˌpæk/",
+    zhApprox: "韦布-派克",
+    meaning:
+      "前端模块打包工具。",
+    breakdown: ["Web: /web/", "pack: /pæk/"],
+    notes: "pack 的 a 是 /æ/。",
+    aliases: ["webpack"],
+  },
   // __DAILY_TERM_MARKER__
 ];

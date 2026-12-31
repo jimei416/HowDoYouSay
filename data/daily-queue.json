@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "webpack"
-    ],
-    "breakdown": [
-      "Web: /web/",
-      "pack: /pæk/"
-    ],
-    "ipa": "/ˈwebˌpæk/",
-    "meaning": "前端模块打包工具。",
-    "notes": "pack 的 a 是 /æ/。",
-    "term": "Webpack",
-    "zhApprox": "韦布-派克"
-  },
-  {
-    "aliases": [
       "vite"
     ],
     "breakdown": [
