@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "babel"
-    ],
-    "breakdown": [
-      "Ba: /beɪ/",
-      "bel: /bəl/"
-    ],
-    "ipa": "/ˈbeɪbəl/",
-    "meaning": "JavaScript 编译器，把新语法转译成兼容旧环境的代码。",
-    "notes": "名字来自巴别塔，读 bay-bel。",
-    "term": "Babel",
-    "zhApprox": "贝-伯"
-  },
-  {
-    "aliases": [
       "eslint"
     ],
     "breakdown": [

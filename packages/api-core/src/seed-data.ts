@@ -518,5 +518,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "源自法语“快”，读 veet，不是 /vaɪt/。",
     aliases: ["vite"],
   },
+  {
+    term: "Babel",
+    ipa: "/ˈbeɪbəl/",
+    zhApprox: "贝-伯",
+    meaning:
+      "JavaScript 编译器，把新语法转译成兼容旧环境的代码。",
+    breakdown: ["Ba: /beɪ/", "bel: /bəl/"],
+    notes: "名字来自巴别塔，读 bay-bel。",
+    aliases: ["babel"],
+  },
   // __DAILY_TERM_MARKER__
 ];
