@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **Babel** /ˈbeɪbəl/ · 贝-伯
+> **ESLint** /ˈiː es lɪnt/ · E-S-林特
 >
-> JavaScript 编译器，把新语法转译成兼容旧环境的代码。
+> JavaScript 代码规范检查工具。
 >
 > _更新于 2027-01-02，词库持续扩充中。_
 <!-- DAILY_TERM:END -->

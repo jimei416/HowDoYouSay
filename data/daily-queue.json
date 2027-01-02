@@ -1,20 +1,6 @@
 [
   {
     "aliases": [
-      "eslint"
-    ],
-    "breakdown": [
-      "ES: /ˈiː es/",
-      "Lint: /lɪnt/"
-    ],
-    "ipa": "/ˈiː es lɪnt/",
-    "meaning": "JavaScript 代码规范检查工具。",
-    "notes": "ES 逐字母读，lint 是一个词。",
-    "term": "ESLint",
-    "zhApprox": "E-S-林特"
-  },
-  {
-    "aliases": [
       "prettier"
     ],
     "breakdown": [

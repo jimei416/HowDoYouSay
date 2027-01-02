@@ -528,5 +528,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "名字来自巴别塔，读 bay-bel。",
     aliases: ["babel"],
   },
+  {
+    term: "ESLint",
+    ipa: "/ˈiː es lɪnt/",
+    zhApprox: "E-S-林特",
+    meaning:
+      "JavaScript 代码规范检查工具。",
+    breakdown: ["ES: /ˈiː es/", "Lint: /lɪnt/"],
+    notes: "ES 逐字母读，lint 是一个词。",
+    aliases: ["eslint"],
+  },
   // __DAILY_TERM_MARKER__
 ];
