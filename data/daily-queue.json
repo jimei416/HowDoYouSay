@@ -1,21 +1,6 @@
 [
   {
     "aliases": [
-      "prettier"
-    ],
-    "breakdown": [
-      "Pret: /prɪt/",
-      "ti: /ti/",
-      "er: /ər/"
-    ],
-    "ipa": "/ˈprɪtiər/",
-    "meaning": "代码格式化工具，统一团队代码风格。",
-    "notes": "就是 pretty 的比较级读音。",
-    "term": "Prettier",
-    "zhApprox": "普瑞-提-尔"
-  },
-  {
-    "aliases": [
       "axios"
     ],
     "breakdown": [

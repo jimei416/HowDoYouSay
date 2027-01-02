@@ -538,5 +538,15 @@ export const seedPronunciationEntries: PronunciationEntry[] = [
     notes: "ES 逐字母读，lint 是一个词。",
     aliases: ["eslint"],
   },
+  {
+    term: "Prettier",
+    ipa: "/ˈprɪtiər/",
+    zhApprox: "普瑞-提-尔",
+    meaning:
+      "代码格式化工具，统一团队代码风格。",
+    breakdown: ["Pret: /prɪt/", "ti: /ti/", "er: /ər/"],
+    notes: "就是 pretty 的比较级读音。",
+    aliases: ["prettier"],
+  },
   // __DAILY_TERM_MARKER__
 ];

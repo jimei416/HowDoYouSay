@@ -12,9 +12,9 @@
 ## 今日一词
 
 <!-- DAILY_TERM:START -->
-> **ESLint** /ˈiː es lɪnt/ · E-S-林特
+> **Prettier** /ˈprɪtiər/ · 普瑞-提-尔
 >
-> JavaScript 代码规范检查工具。
+> 代码格式化工具，统一团队代码风格。
 >
 > _更新于 2027-01-02，词库持续扩充中。_
 <!-- DAILY_TERM:END -->
